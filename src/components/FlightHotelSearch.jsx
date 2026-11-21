@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import AirportAutocomplete from './AirportAutocomplete'
 import { supabase } from './supabaseClient'
+import { sourceInscription } from './attribution'
 
 // Clé Web3Forms définie dans le fichier .env (VITE_WEB3FORMS_KEY)
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
@@ -90,6 +91,8 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
       type: mode,
       source, // accueil | dashboard | vols-hebergements : d'où vient la demande
       ...form,
+      // Provenance (TikTok, Instagram…) : usage interne, jamais affichée au visiteur
+      provenance: sourceInscription(),
     }
 
     try {

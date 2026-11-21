@@ -81,6 +81,7 @@ Deno.serve(async (req) => {
       `${nom} (${email})`,
       ...lignes,
       `Source : ${source}`,
+      `Provenance : ${clean(b.provenance, 120) || "Inconnue"}`,
     ].filter(Boolean).join("\n");
 
     const baseUrl = Deno.env.get("NTFY_URL");
