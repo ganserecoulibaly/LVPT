@@ -7,7 +7,7 @@ export default function CGV() {
       <p>Les présentes CGV encadrent les ventes réalisées par Le Voyage Pour Tous (LVPT) auprès des consommateurs pour les offres payantes proposées sur le site.</p>
 
       <h2>1. Vendeur</h2>
-      <p>Le vendeur est <strong>NOM PRÉNOM</strong>, entrepreneur individuel, éditeur et exploitant de LVPT. Les coordonnées complètes figurent dans les <a href="/mentions-legales" className="text-coral hover:underline">mentions légales</a>.</p>
+      <p>Le vendeur est <strong>COULIBALY GANSERE</strong>, entrepreneur individuel, éditeur et exploitant de LVPT. Les coordonnées complètes figurent dans les <a href="/mentions-legales" className="text-coral hover:underline">mentions légales</a>.</p>
 
       <h2>2. Offres et prix</h2>
       <p>Les fonctionnalités payantes, leurs prix, leur périodicité et leurs éventuelles conditions particulières sont présentés au moment de la souscription. Le prix applicable est celui affiché avant la validation de la commande.</p>
