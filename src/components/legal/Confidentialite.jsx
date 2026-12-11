@@ -6,8 +6,8 @@ export default function Confidentialite() {
     <LegalPageLayout title="Politique de confidentialité" updatedAt="17 septembre 2026">
       <p>La présente politique décrit les traitements de données personnelles mis en œuvre dans le cadre de Le Voyage Pour Tous (LVPT).</p>
       <h2>1. Responsable du traitement</h2>
-      <p>Le responsable du traitement est <strong>NOM PRÉNOM</strong>, entrepreneur individuel et éditeur de LVPT.</p>
-      <p>Contact : <a href="mailto:EMAIL" className="text-coral hover:underline">EMAIL</a>.</p>
+      <p>Le responsable du traitement est <strong>COULIBALY GANSERE</strong>, entrepreneur individuel et éditeur de LVPT.</p>
+      <p>Contact : <a href="mailto:levoyagepourtous@gmail.com" className="text-coral hover:underline">EMAIL</a>.</p>
       <h2>2. Données concernées</h2>
       <ul>
         <li><strong>Compte et profil :</strong> nom, prénom, adresse email, téléphone lorsqu'il est renseigné, préférences et informations de profil.</li>
