@@ -35,7 +35,7 @@ export default function CGU() {
       <h2>12. Modification des CGU</h2>
       <p>Les CGU peuvent être mises à jour pour tenir compte de l'évolution du service ou des obligations applicables. La date de dernière mise à jour est indiquée sur cette page.</p>
       <h2>13. Contact</h2>
-      <p>Pour toute question relative aux présentes CGU : <a href="mailto:EMAIL" className="text-coral hover:underline">EMAIL</a>.</p>
+      <p>Pour toute question relative aux présentes CGU : <a href="mailto:levoyagepourtous@gmail.com" className="text-coral hover:underline">levoyagepourtous@gmail.com</a>.</p>
     </LegalPageLayout>
   )
 }
