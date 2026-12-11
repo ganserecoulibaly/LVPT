@@ -7,21 +7,20 @@ export default function MentionsLegales() {
       <h2>1. Éditeur du site</h2>
       <p>Le site <strong>Le Voyage Pour Tous (LVPT)</strong> est édité et exploité par une personne physique exerçant sous le statut d'entrepreneur individuel.</p>
       <ul>
-        <li><strong>Nom et prénom :</strong> NOM PRÉNOM</li>
+        <li><strong>Nom et prénom :</strong> COULIBALY GANSERE</li>
         <li><strong>Statut :</strong> ENTREPRENEUR INDIVIDUEL (EI)</li>
         <li><strong>Nom commercial :</strong> LE VOYAGE POUR TOUS</li>
-        <li><strong>Adresse professionnelle :</strong> ADRESSE, CODE POSTAL VILLE, PAYS</li>
-        <li><strong>SIREN :</strong> SIREN</li>
-        <li><strong>SIRET :</strong> SIRET</li>
+        <li><strong>Adresse professionnelle :</strong> 106 boulevard de stalingrad 94500 Champigny sur marne</li>
+        <li><strong>SIREN :</strong> 901795583</li>
+        <li><strong>SIRET :</strong> 90179558300029</li>
         <li><strong>RNE :</strong> RNE</li>
         <li><strong>RCS :</strong> RCS — VILLE, SI APPLICABLE</li>
         <li><strong>TVA intracommunautaire :</strong> NUMÉRO TVA INTRACOMMUNAUTAIRE, SI APPLICABLE</li>
-        <li><strong>Email :</strong> EMAIL</li>
-        <li><strong>Téléphone :</strong> TÉLÉPHONE</li>
+        <li><strong>Email :</strong> levoyagepourtous@gmail.com</li>
       </ul>
 
       <h2>2. Directeur de la publication</h2>
-      <p><strong>NOM PRÉNOM</strong>, en qualité de représentant légal de l'entreprise individuelle éditrice du site.</p>
+      <p><strong>COULIBALY GANSERE</strong>, en qualité de représentant légal de l'entreprise individuelle éditrice du site.</p>
 
       <h2>3. Hébergement</h2>
       <p>Le site est hébergé par <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis.</p>
@@ -39,7 +38,7 @@ export default function MentionsLegales() {
       <p>Les utilisateurs peuvent publier notamment des itinéraires, conseils, bons plans, alertes et autres contenus communautaires. Ils restent responsables des contenus qu'ils publient. Les modalités applicables sont précisées dans les CGU.</p>
 
       <h2>7. Signalement</h2>
-      <p>Tout contenu susceptible de porter atteinte aux droits d'un tiers ou de contrevenir à la loi peut être signalé à <a href="mailto:EMAIL" className="text-coral hover:underline">EMAIL</a>.</p>
+      <p>Tout contenu susceptible de porter atteinte aux droits d'un tiers ou de contrevenir à la loi peut être signalé à <a href="mailto:levoyagepourtous@gmail.com" className="text-coral hover:underline">levoyagepourtous@gmail.com</a>.</p>
     </LegalPageLayout>
   )
 }
