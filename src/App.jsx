@@ -21,6 +21,7 @@ import ContentEditEnhancer from './components/ContentEditEnhancer'
 import DisplayLabelEnhancer from './components/DisplayLabelEnhancer'
 import SpaContentEnhancer from './components/SpaContentEnhancer'
 
+const PageDecouvrir = lazy(() => import('./components/PageDecouvrir'))
 const Dashboard = lazy(() => import('./components/Dashboard'))
 const VolsHebergements = lazy(() => import('./components/VolsHebergements'))
 const Itineraires = lazy(() => import('./components/Itineraires'))
@@ -113,6 +114,7 @@ export default function App() {
         <DisplayLabelEnhancer>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/decouvrir" element={<PageDecouvrir />} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/vols-hebergements" element={<ProtectedRoute><VolsHebergements /></ProtectedRoute>} />
             <Route path="/itineraires" element={<ProtectedRoute><Itineraires /></ProtectedRoute>} />

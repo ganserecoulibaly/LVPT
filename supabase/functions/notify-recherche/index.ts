@@ -44,6 +44,7 @@ const SOURCES: Record<string, string> = {
   accueil: "Accueil (visiteur)",
   dashboard: "Dashboard (connecté)",
   "vols-hebergements": "Vols & hébergements (connecté)",
+  decouvrir: "Page /decouvrir (visiteur)",
 };
 
 Deno.serve(async (req) => {
