@@ -5,8 +5,8 @@ import Footer from './Footer'
 
 // Page réservée à l'admin (lien AdminOnlyNavItem dans la Sidebar + AdminRoute
 // dans App.jsx). Schéma des status matchs possibles à partir des statuts
-// actuels : à gauche les chaînes d'hôtels, au centre les statuts détenus, à
-// droite les compagnies aériennes. Infos vérifiées le 20/12/2026 : les offres
+// actuels : vos statuts à gauche (point de départ), à droite les chaînes d'hôtels
+// puis les compagnies aériennes. Infos vérifiées le 20/12/2026 : les offres
 // changent souvent, mettre à jour OWNED / TARGETS ci-dessous.
 
 const VERIFIED_ON = '20 décembre 2026'
@@ -206,40 +206,42 @@ const TARGETS = [
 ]
 
 // ---------- Géométrie du schéma (desktop) ----------
-const COL_W = 250
-const GAP = 110
-const NODE_H = 96
-const ROW = 116
-const X_HOTEL = 0
-const X_OWNED = COL_W + GAP
-const X_AIR = 2 * (COL_W + GAP)
-const WIDTH = X_AIR + COL_W
-const HEIGHT = 5 * ROW - 20
+// Vos statuts à gauche (point de départ), toutes les passerelles à droite :
+// chaînes d'hôtels en haut, compagnies aériennes en dessous.
+const OWNED_W = 240
+const OWNED_H = 96
+const GAP = 180
+const X_OWNED = 0
+const X_TARGET = OWNED_W + GAP
+const TARGET_W = 400
+const TARGET_H = 72
+const T_ROW = 84
+const LABEL_H = 28
+const HOTELS_TOP = LABEL_H
+const AIR_LABEL_TOP = HOTELS_TOP + 5 * T_ROW + 22
+const AIR_TOP = AIR_LABEL_TOP + LABEL_H
+const WIDTH = X_TARGET + TARGET_W
+const HEIGHT = AIR_TOP + 5 * T_ROW - (T_ROW - TARGET_H)
 
-const OWNED_Y = { radisson: 40, hilton: 180, marriott: 320, accor: 444 }
-const TARGET_Y = {
-  wyndham: 0, bestwestern: ROW, choice: 2 * ROW, sonesta: 3 * ROW, gha: 4 * ROW,
-  kenya: 0, vietnam: ROW, rj: 2 * ROW, paid: 3 * ROW, qatar: 4 * ROW,
+const OWNED_Y = { radisson: 70, hilton: 300, marriott: 530, accor: 760 }
+const TARGET_ORDER = {
+  hotel: ['wyndham', 'bestwestern', 'choice', 'sonesta', 'gha'],
+  air: ['kenya', 'vietnam', 'rj', 'paid', 'qatar'],
 }
+const TARGET_Y = Object.fromEntries([
+  ...TARGET_ORDER.hotel.map((id, i) => [id, HOTELS_TOP + i * T_ROW]),
+  ...TARGET_ORDER.air.map((id, i) => [id, AIR_TOP + i * T_ROW]),
+])
 const ALLIANCES = {
   skyteam: { label: 'SkyTeam', color: '#2b5fa8', bg: '#eef3fb' },
   oneworld: { label: 'oneworld', color: '#6b3a8c', bg: '#f4eef8' },
 }
 
-function centerY(y) {
-  return y + NODE_H / 2
-}
-
 function linkPath(source, target) {
-  const sy = centerY(OWNED_Y[source])
-  const ty = centerY(TARGET_Y[target.id])
-  if (target.side === 'hotel') {
-    const x1 = X_OWNED
-    const x2 = X_HOTEL + COL_W
-    return `M ${x1} ${sy} C ${x1 - GAP / 2} ${sy}, ${x2 + GAP / 2} ${ty}, ${x2} ${ty}`
-  }
-  const x1 = X_OWNED + COL_W
-  const x2 = X_AIR
+  const sy = OWNED_Y[source] + OWNED_H / 2
+  const ty = TARGET_Y[target.id] + TARGET_H / 2
+  const x1 = X_OWNED + OWNED_W
+  const x2 = X_TARGET
   return `M ${x1} ${sy} C ${x1 + GAP / 2} ${sy}, ${x2 - GAP / 2} ${ty}, ${x2} ${ty}`
 }
 
@@ -296,19 +298,19 @@ function TargetNode({ target, active, dimmed, onClick, style, highlightOn }) {
       type="button"
       onClick={onClick}
       style={hl ? { ...style, borderColor: hl.color, backgroundColor: hl.bg } : style}
-      className={`text-left rounded-xl px-4 py-3 bg-white transition-all ${hl ? 'border-2' : 'border'} ${
+      className={`text-left rounded-xl px-4 py-2.5 bg-white transition-all flex items-center justify-between gap-3 ${hl ? 'border-2' : 'border'} ${
         active ? 'border-navy shadow-md ring-2 ring-navy/10' : 'border-navy/10 hover:border-navy/30'
       } ${dimmed ? 'opacity-35' : ''}`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <p className="font-serif text-[15px] leading-tight text-navy">{target.program}</p>
-        {hl && <AllianceBadge group={target.group} />}
+      <div className="min-w-0">
+        <p className="font-serif text-[15px] leading-tight text-navy truncate">{target.program}</p>
+        <p className="text-[13px] text-navy/70 leading-snug mt-0.5 truncate">
+          {target.tier}
+          {target.alliance ? ` · ${hl ? target.alliance.replace(/^(SkyTeam|oneworld) /, '') : target.alliance}` : ''}
+        </p>
       </div>
-      <p className="text-[13px] text-navy/70 leading-snug mt-0.5 line-clamp-2">
-        {target.tier}
-        {target.alliance ? ` · ${hl ? target.alliance.replace(/^(SkyTeam|oneworld) /, '') : target.alliance}` : ''}
-      </p>
-      <div className="mt-1.5">
+      <div className="flex flex-col items-end gap-1 shrink-0">
+        {hl && <AllianceBadge group={target.group} />}
         <KindBadge kind={target.kind} />
       </div>
     </button>
@@ -336,17 +338,20 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
     <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
       <div className="relative mx-auto" style={{ width: WIDTH, height: HEIGHT + 36 }}>
         {/* Titres de colonnes */}
-        <p className="absolute text-[11px] tracking-[0.2em] uppercase text-navy/45" style={{ left: X_HOTEL, top: 0 }}>
-          Chaînes d&apos;hôtels
-        </p>
         <p className="absolute text-[11px] tracking-[0.2em] uppercase text-coral" style={{ left: X_OWNED, top: 0 }}>
-          Vos statuts
+          Vos statuts · point de départ
         </p>
-        <p className="absolute text-[11px] tracking-[0.2em] uppercase text-navy/45" style={{ left: X_AIR, top: 0 }}>
-          Compagnies aériennes
+        <p className="absolute text-[11px] tracking-[0.2em] uppercase text-navy/45" style={{ left: X_TARGET, top: 0 }}>
+          Où ils mènent
         </p>
 
         <div className="absolute inset-x-0" style={{ top: 36, height: HEIGHT }}>
+          <p className="absolute text-[10px] tracking-[0.18em] uppercase text-navy/40" style={{ left: X_TARGET, top: 4 }}>
+            Chaînes d&apos;hôtels
+          </p>
+          <p className="absolute text-[10px] tracking-[0.18em] uppercase text-navy/40" style={{ left: X_TARGET, top: AIR_LABEL_TOP + 4 }}>
+            Compagnies aériennes
+          </p>
           <svg className="absolute inset-0 pointer-events-none" width={WIDTH} height={HEIGHT} aria-hidden="true">
             {TARGETS.flatMap((target) =>
               target.from.map((sourceId) => {
@@ -376,7 +381,7 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
               active={selectedOwned === status.id}
               dimmed={ownedDimmed(status.id)}
               onClick={() => onSelectOwned(status.id)}
-              style={{ position: 'absolute', left: X_OWNED, top: OWNED_Y[status.id], width: COL_W, height: NODE_H }}
+              style={{ position: 'absolute', left: X_OWNED, top: OWNED_Y[status.id], width: OWNED_W, height: OWNED_H }}
             />
           ))}
 
@@ -390,10 +395,10 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
               onClick={() => onSelectTarget(target.id)}
               style={{
                 position: 'absolute',
-                left: target.side === 'hotel' ? X_HOTEL : X_AIR,
+                left: X_TARGET,
                 top: TARGET_Y[target.id],
-                width: COL_W,
-                height: NODE_H,
+                width: TARGET_W,
+                height: TARGET_H,
               }}
             />
           ))}
