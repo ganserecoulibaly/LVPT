@@ -504,6 +504,27 @@ const NEXT_STEPS = [
   },
 ]
 
+const ABOVE_GOLD = [
+  {
+    chain: 'Hilton',
+    target: 'Diamond',
+    text: 'Le status match Hilton (qui mène à Diamond avec 12 nuits en 90 jours) est réservé aux membres Base ou Silver : avec votre Gold, la demande est refusée. Diamond ne s\u2019obtient qu\u2019avec les nuits habituelles.',
+    url: 'https://hilton.com/en/p/hilton-honors/status-match/faq',
+  },
+  {
+    chain: 'Marriott',
+    target: 'Platinum',
+    text: 'Pas de status match public. Marriott propose un challenge non publié, à demander par téléphone au service client : environ 16 nuits en 3 mois pour Platinum, sans avoir à prouver un autre statut.',
+    url: 'https://onemileatatime.com/guides/marriott-bonvoy-status-challenge/',
+  },
+  {
+    chain: 'Accor',
+    target: 'Platinum',
+    text: 'Pas de status match. Offre ciblée « Push to Upgrade » : si vous êtes à moins de 10 % des points du niveau suivant, vous pouvez payer la différence en points Reward via le service client, jusqu\u2019au 31 décembre 2026.',
+    url: 'https://thepointsparty.com/articles/all-accor-push-to-upgrade-reward-points-status-december-2026',
+  },
+]
+
 export default function StatusMatch() {
   const [selectedOwned, setSelectedOwned] = useState(null)
   const [selectedTarget, setSelectedTarget] = useState(null)
@@ -649,6 +670,34 @@ export default function StatusMatch() {
               Sapphire pour y entrer. Un statut oneworld est reconnu sur British Airways, Iberia et Qatar, où vous
               cumulez déjà des Avios.
             </p>
+          </div>
+
+          {/* ---------- Au-dessus de Gold chez Hilton, Marriott, Accor ---------- */}
+          <div className="mb-14">
+            <p className="text-[11px] tracking-[0.2em] text-coral uppercase mb-2">Au-dessus de Gold</p>
+            <h2 className="font-serif text-2xl text-navy">Hilton, Marriott, Accor : Radisson VIP ne fait pas monter plus haut</h2>
+            <p className="text-sm text-navy/65 mt-2 max-w-2xl">
+              Aucune de ces trois chaînes n&apos;accepte Radisson VIP pour donner plus que Gold. Les seules pistes passent
+              par des nuits ou des offres ciblées :
+            </p>
+            <div className="grid sm:grid-cols-3 gap-4 mt-5">
+              {ABOVE_GOLD.map((c) => (
+                <div key={c.chain} className="bg-white rounded-2xl border border-navy/10 p-5">
+                  <p className="font-serif text-lg text-navy">
+                    {c.chain} <span className="text-coral">{c.target}</span>
+                  </p>
+                  <p className="text-[13px] text-navy/75 leading-relaxed mt-2">{c.text}</p>
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-coral hover:underline mt-3"
+                  >
+                    En savoir plus
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* ---------- Détail des passerelles ---------- */}
