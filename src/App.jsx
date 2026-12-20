@@ -48,6 +48,7 @@ const GuidePage = lazy(() => import('./components/GuidePage'))
 const DefisCommunaute = lazy(() => import('./components/DefisCommunaute'))
 const AdminOffres = lazy(() => import('./components/AdminOffres'))
 const EspacePro = lazy(() => import('./components/EspacePro'))
+const StatusMatch = lazy(() => import('./components/StatusMatch'))
 const SpaBienEtre = lazy(() => import('./components/SpaBienEtre'))
 const ContentManager = lazy(() => import('./components/ContentManager'))
 
@@ -127,6 +128,7 @@ export default function App() {
             <Route path="/defis-communaute" element={<AdminRoute><DefisCommunaute /></AdminRoute>} />
             <Route path="/admin-offres" element={<AdminRoute><AdminOffres /></AdminRoute>} />
             <Route path="/espace-pro" element={<AdminRoute><EspacePro /></AdminRoute>} />
+            <Route path="/status-match" element={<AdminRoute><StatusMatch /></AdminRoute>} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/cgu" element={<CGU />} />
             <Route path="/cgv" element={<CGV />} />
