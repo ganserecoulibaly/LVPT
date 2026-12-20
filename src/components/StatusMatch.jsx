@@ -47,6 +47,7 @@ const TARGETS = [
       'Un Diamond obtenu par match ne permet pas de passer chez Caesars Rewards.',
     ],
     url: 'https://help.wyndhamrewards.com/s/status-match',
+    apply: [{ label: 'Faire la demande', href: 'https://help.wyndhamrewards.com/s/status-match' }],
   },
   {
     id: 'bestwestern',
@@ -63,6 +64,7 @@ const TARGETS = [
       'Best Western Rewards devient WorldHotels Rewards le 5 janvier 2027 (3 niveaux au lieu de 5).',
     ],
     url: 'https://www.bestwestern.com/de_DE/best-western-rewards/status-match.html',
+    apply: [{ label: 'Faire la demande', href: 'https://www.bestwestern.com/en_US/best-western-rewards/status-match.html' }],
   },
   {
     id: 'choice',
@@ -78,6 +80,7 @@ const TARGETS = [
       'Un seul match possible par membre : à garder pour une période avec des séjours Choice (Comfort, Quality, Clarion).',
     ],
     url: 'https://awardwallet.com/blog/choice-privileges-status-match/',
+    apply: [{ label: "Écrire à Choice (Europe)", href: 'mailto:Status_Match_EU@choicehotels.com?subject=Choice%20Privileges%20Status%20Match' }],
   },
   {
     id: 'sonesta',
@@ -92,6 +95,7 @@ const TARGETS = [
       'Hôtels surtout aux États-Unis : utile seulement pour un voyage là-bas.',
     ],
     url: 'https://sonesta.com/travel-pass/status-match',
+    apply: [{ label: 'Faire la demande', href: 'https://sonesta.com/travel-pass/status-match' }],
   },
   {
     id: 'gha',
@@ -107,6 +111,7 @@ const TARGETS = [
       'La dernière édition allait du 1er mai au 1er septembre 2026 ; GHA la relance régulièrement.',
     ],
     url: 'https://ghadiscovery.statusmatch.com/',
+    apply: [{ label: "Page de la demande (fermée)", href: 'https://ghadiscovery.statusmatch.com' }],
   },
   // ---------- Compagnies aériennes ----------
   {
@@ -126,6 +131,7 @@ const TARGETS = [
       'Sur Air France et KLM : salons, SkyPriority, bagage en plus. Ne donne pas d\u2019XP Flying Blue.',
     ],
     url: 'https://milesopedia.fr/aerien/status-match-kenya-airways-asante/',
+    apply: [{ label: "1. Créer le compte Asante", href: 'https://asante.kenya-airways.com/enrollment/quick' }, { label: '2. Faire la demande', href: 'https://kenya-airways.statusmatch.com' }],
   },
   {
     id: 'vietnam',
@@ -144,22 +150,24 @@ const TARGETS = [
       'Moins intéressant que Kenya Airways si vous visez les salons.',
     ],
     url: 'https://awardwallet.com/news/airlines/vietnam-airlines-status-match/',
+    apply: [{ label: 'Faire la demande', href: 'https://vietnamairlines.statusmatch.com' }],
   },
   {
     id: 'rj',
     side: 'air',
     program: 'Royal Jordanian',
-    tier: 'Gold Sparrow',
-    alliance: 'oneworld Sapphire',
-    kind: 'closed',
+    tier: 'Silver Jay',
+    alliance: 'oneworld Ruby',
+    kind: 'paid',
     from: ALL_OWNED,
-    summary: 'oneworld Sapphire (salons) à partir d\u2019un statut hôtelier.',
+    summary: 'oneworld Ruby toute l\u2019année ; Sapphire (salons) seulement pendant certaines campagnes.',
     conditions: [
-      'Campagne d\u2019une semaine, terminée le 5 novembre 2026.',
-      'Acceptait Radisson Premium et VIP, Accor, Hilton, Marriott, entre autres.',
-      'Revient de temps en temps : à surveiller.',
+      'Offre permanente : un statut hôtelier donne Silver Jay (oneworld Ruby), sans salons.',
+      'Gold Sparrow (oneworld Sapphire, salons) depuis un statut hôtelier : seulement pendant des campagnes ponctuelles, la dernière terminée le 5 novembre 2026 (199 $ lors de l\u2019édition de décembre 2025).',
+      'Réservé aux résidents de certains pays ; statut valable 12 mois.',
     ],
     url: 'https://www.headforpoints.com/2026/11/03/british-airways-status-from-hotel-match/',
+    apply: [{ label: 'Faire la demande', href: 'https://rj.statusmatch.com' }],
   },
   {
     id: 'paid',
@@ -171,9 +179,10 @@ const TARGETS = [
     summary: 'Hors alliance ; acceptent un statut hôtelier contre des frais.',
     conditions: [
       'Air Astana Nomad Club Silver ou Gold : 49 $ de frais de dossier, résidents Europe, Moyen-Orient et Asie.',
-      'KM Malta Airlines KM Rewards : payant, prix non affiché.',
+      'KM Malta Airlines KM Rewards : payant, prix non affiché ; pas de lien de demande officiel trouvé. Exclut les membres Flying Blue (partenaire de KM Malta).',
     ],
     url: 'https://awardtravelfinder.com/status-match/hotel-to-airline',
+    apply: [{ label: 'Air Astana : faire la demande', href: 'https://airastana.statusmatch.com' }],
   },
   {
     id: 'qatar',
@@ -190,6 +199,7 @@ const TARGETS = [
       'Places limitées (6 600 Silver en 2026).',
     ],
     url: 'https://awardwallet.com/hotels/accor-live-limitless/qatar-airways-partnership/',
+    apply: [{ label: 'Lier ALL et Privilege Club', href: 'https://www.qatarairways.com/en-gb/Privilege-Club/our-partners/accor.html' }],
   },
 ]
 
@@ -423,13 +433,33 @@ function TargetCard({ target, highlight, skyteamOn }) {
           </span>
         ))}
       </div>
+      {target.apply?.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-4">
+          {target.apply.map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              target={a.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
+                target.kind === 'closed' ? 'border border-navy/15 text-navy/60 hover:bg-navy/5' : 'bg-navy text-white hover:bg-navy-light'
+              }`}
+            >
+              {a.label}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          ))}
+        </div>
+      )}
       <a
         href={target.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-xs text-coral hover:underline mt-4"
+        className="inline-flex items-center gap-1 text-xs text-coral hover:underline mt-3"
       >
-        Voir l&apos;offre
+        En savoir plus
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M7 17 17 7M8 7h9v9" />
         </svg>
@@ -457,7 +487,7 @@ const NEXT_STEPS = [
   },
   {
     title: 'Surveiller Royal Jordanian et GHA',
-    text: 'Fermés aujourd\u2019hui mais relancés régulièrement. Royal Jordanian donne oneworld Sapphire, utile avec vos Avios.',
+    text: 'La campagne hôtels de Royal Jordanian (oneworld Sapphire, utile avec vos Avios) et le match GHA sont fermés aujourd\u2019hui mais reviennent régulièrement.',
     kind: 'closed',
   },
 ]
