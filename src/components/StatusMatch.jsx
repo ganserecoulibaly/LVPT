@@ -27,8 +27,12 @@ const KINDS = {
   closed: { label: 'Fermé, revient parfois', dot: 'bg-navy/25', badge: 'bg-navy/5 text-navy/50', stroke: '#1e2d3d', dash: '6 6' },
 }
 
-// Passerelles possibles (colonnes gauche et droite du schéma)
+// Passerelles possibles (colonnes gauche et droite du schéma).
+// skyteam: true = compagnie de l'alliance SkyTeam (Air France-KLM), mise en évidence.
+const ALL_OWNED = ['radisson', 'hilton', 'marriott', 'accor']
+
 const TARGETS = [
+  // ---------- Hôtels ----------
   {
     id: 'wyndham',
     side: 'hotel',
@@ -45,6 +49,51 @@ const TARGETS = [
     url: 'https://help.wyndhamrewards.com/s/status-match',
   },
   {
+    id: 'bestwestern',
+    side: 'hotel',
+    program: 'Best Western Rewards',
+    tier: 'Jusqu\u2019à Diamond Select',
+    kind: 'free',
+    from: ALL_OWNED,
+    summary: 'Gratuit, sans nuit à faire, valable jusqu\u2019à fin 2027.',
+    conditions: [
+      'Accepte le statut élite de n\u2019importe quelle chaîne : niveau équivalent, jamais au-dessus.',
+      'Des membres Marriott Gold ou Hilton Gold ont obtenu Diamond ou Diamond Select.',
+      'Un match fait en 2026 reste valable jusqu\u2019au 31 décembre 2027.',
+      'Best Western Rewards devient WorldHotels Rewards le 5 janvier 2027 (3 niveaux au lieu de 5).',
+    ],
+    url: 'https://www.bestwestern.com/de_DE/best-western-rewards/status-match.html',
+  },
+  {
+    id: 'choice',
+    side: 'hotel',
+    program: 'Choice Privileges',
+    tier: 'Jusqu\u2019à Platinum',
+    kind: 'free',
+    from: ALL_OWNED,
+    summary: 'Gratuit, sans séjour, une seule fois dans sa vie.',
+    conditions: [
+      'Accepte les statuts des autres chaînes ; plafonné à Platinum (pas Diamond ni Titanium).',
+      'Demande par e-mail pour l\u2019Europe : Status_Match_EU@choicehotels.com (nom, numéro de membre, preuve du statut).',
+      'Un seul match possible par membre : à garder pour une période avec des séjours Choice (Comfort, Quality, Clarion).',
+    ],
+    url: 'https://awardwallet.com/blog/choice-privileges-status-match/',
+  },
+  {
+    id: 'sonesta',
+    side: 'hotel',
+    program: 'Sonesta Travel Pass',
+    tier: 'Silver, Gold ou Platinum',
+    kind: 'free',
+    from: ALL_OWNED,
+    summary: 'Gratuit, niveau équivalent à votre statut actuel.',
+    conditions: [
+      'Accepte les statuts des autres chaînes, à demander avant le premier séjour.',
+      'Hôtels surtout aux États-Unis : utile seulement pour un voyage là-bas.',
+    ],
+    url: 'https://sonesta.com/travel-pass/status-match',
+  },
+  {
     id: 'gha',
     side: 'hotel',
     program: 'GHA Discovery',
@@ -59,6 +108,43 @@ const TARGETS = [
     ],
     url: 'https://ghadiscovery.statusmatch.com/',
   },
+  // ---------- Compagnies aériennes ----------
+  {
+    id: 'kenya',
+    side: 'air',
+    program: 'Kenya Airways',
+    tier: 'Asante Platinum',
+    alliance: 'SkyTeam Elite Plus',
+    skyteam: true,
+    kind: 'paid',
+    from: ['radisson', 'accor'],
+    summary: 'Le plus haut niveau SkyTeam (salons) depuis Accor Gold ou Radisson VIP.',
+    conditions: [
+      '299 $ de frais, statut valable 12 mois ; frais remboursés si la demande est refusée.',
+      'Accor Gold et Radisson VIP donnent Asante Platinum = SkyTeam Elite Plus.',
+      '2 500 points Asante en bonus pour un match approuvé d\u2019ici le 31 décembre 2026 ; nombre de matchs limité.',
+      'Sur Air France et KLM : salons, SkyPriority, bagage en plus. Ne donne pas d\u2019XP Flying Blue.',
+    ],
+    url: 'https://milesopedia.fr/aerien/status-match-kenya-airways-asante/',
+  },
+  {
+    id: 'vietnam',
+    side: 'air',
+    program: 'Vietnam Airlines',
+    tier: 'Lotusmiles Titanium',
+    alliance: 'SkyTeam Elite',
+    skyteam: true,
+    kind: 'paid',
+    from: ALL_OWNED,
+    summary: 'SkyTeam Elite depuis un statut hôtelier, sans accès aux salons.',
+    conditions: [
+      '149 $ pour Titanium, 239 $ pour Gold ; les deux donnent SkyTeam Elite. 12 mois.',
+      'Accepte Accor, Hilton, Marriott, Radisson, Wyndham, Hyatt et IHG.',
+      'Impossible depuis un statut hôtelier d\u2019aller jusqu\u2019à Platinum (SkyTeam Elite Plus).',
+      'Moins intéressant que Kenya Airways si vous visez les salons.',
+    ],
+    url: 'https://awardwallet.com/news/airlines/vietnam-airlines-status-match/',
+  },
   {
     id: 'rj',
     side: 'air',
@@ -66,7 +152,7 @@ const TARGETS = [
     tier: 'Gold Sparrow',
     alliance: 'oneworld Sapphire',
     kind: 'closed',
-    from: ['radisson', 'hilton', 'marriott', 'accor'],
+    from: ALL_OWNED,
     summary: 'oneworld Sapphire (salons) à partir d\u2019un statut hôtelier.',
     conditions: [
       'Campagne d\u2019une semaine, terminée le 5 novembre 2026.',
@@ -78,15 +164,14 @@ const TARGETS = [
   {
     id: 'paid',
     side: 'air',
-    program: 'Matchs payants',
-    tier: 'Vietnam, Air Astana, Kenya, KM Malta',
+    program: 'Autres matchs payants',
+    tier: 'Air Astana, KM Malta',
     kind: 'paid',
-    from: ['radisson', 'hilton', 'marriott', 'accor'],
-    summary: 'Acceptent un statut hôtelier, contre des frais.',
+    from: ALL_OWNED,
+    summary: 'Hors alliance ; acceptent un statut hôtelier contre des frais.',
     conditions: [
-      'Vietnam Airlines Lotusmiles Titanium (SkyTeam Elite) : 149 $, 12 mois. Liste des 7 programmes hôteliers acceptés à vérifier ; peut exclure les membres SkyTeam.',
       'Air Astana Nomad Club Silver ou Gold : 49 $ de frais de dossier, résidents Europe, Moyen-Orient et Asie.',
-      'Kenya Airways Asante Rewards et KM Malta : payant, prix non affiché.',
+      'KM Malta Airlines KM Rewards : payant, prix non affiché.',
     ],
     url: 'https://awardtravelfinder.com/status-match/hotel-to-airline',
   },
@@ -112,14 +197,19 @@ const TARGETS = [
 const COL_W = 250
 const GAP = 110
 const NODE_H = 96
+const ROW = 116
 const X_HOTEL = 0
 const X_OWNED = COL_W + GAP
 const X_AIR = 2 * (COL_W + GAP)
 const WIDTH = X_AIR + COL_W
-const HEIGHT = 470
+const HEIGHT = 5 * ROW - 20
 
-const OWNED_Y = { radisson: 0, hilton: 124, marriott: 248, accor: 372 }
-const TARGET_Y = { wyndham: 70, gha: 300, rj: 0, paid: 170, qatar: 370 }
+const OWNED_Y = { radisson: 40, hilton: 180, marriott: 320, accor: 444 }
+const TARGET_Y = {
+  wyndham: 0, bestwestern: ROW, choice: 2 * ROW, sonesta: 3 * ROW, gha: 4 * ROW,
+  kenya: 0, vietnam: ROW, rj: 2 * ROW, paid: 3 * ROW, qatar: 4 * ROW,
+}
+const SKYTEAM_COLOR = '#2b5fa8'
 
 function centerY(y) {
   return y + NODE_H / 2
@@ -136,6 +226,20 @@ function linkPath(source, target) {
   const x1 = X_OWNED + COL_W
   const x2 = X_AIR
   return `M ${x1} ${sy} C ${x1 + GAP / 2} ${sy}, ${x2 - GAP / 2} ${ty}, ${x2} ${ty}`
+}
+
+function SkyTeamBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full text-white"
+      style={{ backgroundColor: SKYTEAM_COLOR }}
+    >
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+      </svg>
+      SkyTeam
+    </span>
+  )
 }
 
 function KindBadge({ kind }) {
@@ -165,22 +269,24 @@ function OwnedNode({ status, active, dimmed, onClick, style }) {
   )
 }
 
-function TargetNode({ target, active, dimmed, onClick, style }) {
+function TargetNode({ target, active, dimmed, onClick, style, skyteamOn }) {
+  const sky = skyteamOn && target.skyteam
   return (
     <button
       type="button"
       onClick={onClick}
-      style={style}
-      className={`text-left rounded-xl border px-4 py-3 bg-white transition-all ${
+      style={sky ? { ...style, borderColor: SKYTEAM_COLOR, backgroundColor: '#eef3fb' } : style}
+      className={`text-left rounded-xl px-4 py-3 bg-white transition-all ${sky ? 'border-2' : 'border'} ${
         active ? 'border-navy shadow-md ring-2 ring-navy/10' : 'border-navy/10 hover:border-navy/30'
       } ${dimmed ? 'opacity-35' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <p className="font-serif text-[15px] leading-tight text-navy">{target.program}</p>
+        {sky && <SkyTeamBadge />}
       </div>
       <p className="text-[13px] text-navy/70 leading-snug mt-0.5 line-clamp-2">
         {target.tier}
-        {target.alliance ? ` · ${target.alliance}` : ''}
+        {target.alliance ? ` · ${sky ? target.alliance.replace('SkyTeam ', '') : target.alliance}` : ''}
       </p>
       <div className="mt-1.5">
         <KindBadge kind={target.kind} />
@@ -189,7 +295,7 @@ function TargetNode({ target, active, dimmed, onClick, style }) {
   )
 }
 
-function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget }) {
+function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, skyteamOn }) {
   const linkActive = (sourceId, target) => {
     if (selectedTarget) return selectedTarget === target.id
     if (selectedOwned) return selectedOwned === sourceId
@@ -226,13 +332,14 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget }
               target.from.map((sourceId) => {
                 const active = linkActive(sourceId, target)
                 const k = KINDS[target.kind]
+                const sky = skyteamOn && target.skyteam
                 return (
                   <path
                     key={`${sourceId}-${target.id}`}
                     d={linkPath(sourceId, target)}
                     fill="none"
-                    stroke={k.stroke}
-                    strokeWidth={active ? 2 : 1.5}
+                    stroke={sky ? SKYTEAM_COLOR : k.stroke}
+                    strokeWidth={active ? (sky ? 3 : 2) : 1.5}
                     strokeDasharray={k.dash}
                     strokeOpacity={active ? (target.kind === 'closed' ? 0.45 : 0.85) : 0.08}
                     style={{ transition: 'stroke-opacity 150ms' }}
@@ -259,6 +366,7 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget }
               target={target}
               active={selectedTarget === target.id}
               dimmed={targetDimmed(target)}
+              skyteamOn={skyteamOn}
               onClick={() => onSelectTarget(target.id)}
               style={{
                 position: 'absolute',
@@ -275,10 +383,14 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget }
   )
 }
 
-function TargetCard({ target, highlight }) {
+function TargetCard({ target, highlight, skyteamOn }) {
   const sources = target.from.map((id) => OWNED.find((o) => o.id === id))
+  const sky = skyteamOn && target.skyteam
   return (
-    <div className={`bg-white rounded-2xl border p-5 transition-all ${highlight ? 'border-navy shadow-md' : 'border-navy/10'}`}>
+    <div
+      className={`bg-white rounded-2xl p-5 transition-all ${sky ? 'border-2' : 'border'} ${highlight ? 'border-navy shadow-md' : 'border-navy/10'}`}
+      style={sky && !highlight ? { borderColor: SKYTEAM_COLOR } : undefined}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-[10px] tracking-[0.15em] uppercase text-navy/40">
@@ -289,7 +401,10 @@ function TargetCard({ target, highlight }) {
           </h3>
           {target.alliance && <p className="text-xs text-navy/55 mt-0.5">= {target.alliance}</p>}
         </div>
-        <KindBadge kind={target.kind} />
+        <div className="flex flex-wrap gap-1.5 justify-end">
+          {sky && <SkyTeamBadge />}
+          <KindBadge kind={target.kind} />
+        </div>
       </div>
       <p className="text-sm text-navy/70 mt-3">{target.summary}</p>
       <ul className="mt-3 space-y-1.5">
@@ -325,18 +440,24 @@ function TargetCard({ target, highlight }) {
 
 const NEXT_STEPS = [
   {
+    title: 'SkyTeam Elite Plus via Kenya Airways',
+    text: 'Avec Accor Gold ou Radisson VIP : 299 $ pour 12 mois de SkyTeam Elite Plus, donc les salons et SkyPriority sur Air France et KLM. 2 500 points Asante en bonus si le match est approuvé d\u2019ici le 31 décembre.',
+    kind: 'paid',
+    skyteam: true,
+  },
+  {
     title: 'Qatar Silver avant le 31 décembre',
     text: 'Seulement si un vol Qatar payant est possible d\u2019ici là : liez d\u2019abord ALL et Privilege Club. 2026 est annoncée comme la dernière année du partenariat.',
     kind: 'deadline',
   },
   {
-    title: 'Demander Wyndham Diamond',
-    text: 'Gratuit, avec Radisson VIP, Hilton Gold ou Marriott Gold. À faire quand vous prévoyez 10 nuits Wyndham sur 90 jours, sinon le statut retombe.',
+    title: 'Les matchs hôteliers gratuits',
+    text: 'Best Western (valable jusqu\u2019à fin 2027, sans nuit à faire) et Choice (une seule fois dans sa vie, plafonné à Platinum) se demandent sans contrepartie. Wyndham Diamond est à demander quand vous prévoyez 10 nuits Wyndham sur 90 jours.',
     kind: 'free',
   },
   {
     title: 'Surveiller Royal Jordanian et GHA',
-    text: 'Les deux matchs les plus intéressants sont fermés aujourd\u2019hui mais reviennent régulièrement. Royal Jordanian donne oneworld Sapphire, utile avec vos Avios.',
+    text: 'Fermés aujourd\u2019hui mais relancés régulièrement. Royal Jordanian donne oneworld Sapphire, utile avec vos Avios.',
     kind: 'closed',
   },
 ]
@@ -344,6 +465,7 @@ const NEXT_STEPS = [
 export default function StatusMatch() {
   const [selectedOwned, setSelectedOwned] = useState(null)
   const [selectedTarget, setSelectedTarget] = useState(null)
+  const [skyteamOn, setSkyteamOn] = useState(true)
 
   function selectOwned(id) {
     setSelectedTarget(null)
@@ -385,10 +507,11 @@ export default function StatusMatch() {
               Où mènent vos statuts
             </h1>
             <p className="text-navy/65 text-[15px] leading-relaxed mt-4 max-w-2xl">
-              À partir de Radisson VIP et de vos Gold chez Hilton, Marriott et Accor : le seul match gratuit ouvert
-              est <strong className="text-navy font-medium">Wyndham Diamond</strong>. En aérien,{' '}
-              <strong className="text-navy font-medium">Qatar Silver</strong> reste possible via Accor jusqu&apos;à fin
-              2026, avec un vol Qatar payant. Le reste est payant ou fermé pour l&apos;instant.
+              À partir de Radisson VIP et de vos Gold chez Hilton, Marriott et Accor : quatre chaînes d&apos;hôtels
+              s&apos;obtiennent gratuitement (<strong className="text-navy font-medium">Wyndham Diamond</strong>, Best
+              Western, Choice, Sonesta). Côté SkyTeam, <strong className="text-navy font-medium">Kenya Airways</strong>{' '}
+              donne SkyTeam Elite Plus (salons Air France-KLM) pour 299 $ depuis Accor Gold ou Radisson VIP. En
+              oneworld, Qatar Silver reste possible via Accor jusqu&apos;à fin 2026, avec un vol Qatar payant.
             </p>
             <p className="text-xs text-navy/40 mt-3">Infos vérifiées le {VERIFIED_ON} · les offres changent souvent.</p>
           </div>
@@ -399,10 +522,23 @@ export default function StatusMatch() {
               <p className="text-sm text-navy/60">
                 Cliquez sur un statut pour voir où il mène, ou sur une offre pour voir ce qui y donne accès.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {Object.keys(KINDS).map((k) => (
                   <KindBadge key={k} kind={k} />
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setSkyteamOn((v) => !v)}
+                  aria-pressed={skyteamOn}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors"
+                  style={
+                    skyteamOn
+                      ? { backgroundColor: SKYTEAM_COLOR, borderColor: SKYTEAM_COLOR, color: 'white' }
+                      : { borderColor: SKYTEAM_COLOR, color: SKYTEAM_COLOR }
+                  }
+                >
+                  {skyteamOn ? 'SkyTeam en évidence' : 'Mettre SkyTeam en évidence'}
+                </button>
               </div>
             </div>
             <Schema
@@ -410,11 +546,36 @@ export default function StatusMatch() {
               selectedTarget={selectedTarget}
               onSelectOwned={selectOwned}
               onSelectTarget={selectTarget}
+              skyteamOn={skyteamOn}
             />
           </div>
-          <p className="text-xs text-navy/45 mb-12">
+          <p className="text-xs text-navy/45 mb-8">
             Vous avez aussi Club Avolta Platinum : c&apos;est lui qui vous a donné Radisson VIP.
           </p>
+
+          {/* ---------- Encadré SkyTeam ---------- */}
+          <div className="rounded-2xl p-5 sm:p-6 mb-12 border-2" style={{ borderColor: SKYTEAM_COLOR, backgroundColor: '#eef3fb' }}>
+            <div className="flex items-center gap-2 mb-2">
+              <SkyTeamBadge />
+              <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: SKYTEAM_COLOR }}>Partenaires d&apos;Air France-KLM</p>
+            </div>
+            <h2 className="font-serif text-xl text-navy">Deux portes d&apos;entrée vers SkyTeam depuis vos statuts hôteliers</h2>
+            <div className="grid sm:grid-cols-2 gap-4 mt-4 text-[13px] text-navy/75 leading-relaxed">
+              <p>
+                <strong className="text-navy font-medium">Kenya Airways, Asante Platinum = SkyTeam Elite Plus.</strong>{' '}
+                Salons SkyTeam en voyage international, SkyPriority, bagage en plus, y compris sur Air France et KLM.
+                299 $ depuis Accor Gold ou Radisson VIP.
+              </p>
+              <p>
+                <strong className="text-navy font-medium">Vietnam Airlines, Titanium = SkyTeam Elite.</strong>{' '}
+                Priorités et bagage en plus, mais pas de salons. 149 $ depuis n&apos;importe lequel de vos statuts.
+              </p>
+            </div>
+            <p className="text-xs text-navy/55 mt-4">
+              Aucun de ces deux matchs ne fait monter votre statut Flying Blue : ils donnent un statut SkyTeam reconnu
+              par Air France et KLM, pas des XP.
+            </p>
+          </div>
 
           {/* ---------- Détail des passerelles ---------- */}
           <div className="mb-14">
@@ -435,7 +596,7 @@ export default function StatusMatch() {
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {visibleTargets.map((t) => (
-                <TargetCard key={t.id} target={t} highlight={selectedTarget === t.id} />
+                <TargetCard key={t.id} target={t} highlight={selectedTarget === t.id} skyteamOn={skyteamOn} />
               ))}
             </div>
           </div>
@@ -451,6 +612,7 @@ export default function StatusMatch() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium text-navy text-[15px]">{step.title}</p>
+                      {step.skyteam && skyteamOn && <SkyTeamBadge />}
                       <KindBadge kind={step.kind} />
                     </div>
                     <p className="text-[13px] text-navy/70 leading-relaxed mt-1">{step.text}</p>
