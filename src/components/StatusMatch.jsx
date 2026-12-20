@@ -28,7 +28,7 @@ const KINDS = {
 }
 
 // Passerelles possibles (colonnes gauche et droite du schéma).
-// skyteam: true = compagnie de l'alliance SkyTeam (Air France-KLM), mise en évidence.
+// group: 'skyteam' | 'oneworld' = alliance de la compagnie, mise en évidence sur la page.
 const ALL_OWNED = ['radisson', 'hilton', 'marriott', 'accor']
 
 const TARGETS = [
@@ -120,7 +120,7 @@ const TARGETS = [
     program: 'Kenya Airways',
     tier: 'Asante Platinum',
     alliance: 'SkyTeam Elite Plus',
-    skyteam: true,
+    group: 'skyteam',
     kind: 'paid',
     from: ['radisson', 'accor'],
     summary: 'Le plus haut niveau SkyTeam (salons) depuis Accor Gold ou Radisson VIP.',
@@ -139,7 +139,7 @@ const TARGETS = [
     program: 'Vietnam Airlines',
     tier: 'Lotusmiles Titanium',
     alliance: 'SkyTeam Elite',
-    skyteam: true,
+    group: 'skyteam',
     kind: 'paid',
     from: ALL_OWNED,
     summary: 'SkyTeam Elite depuis un statut hôtelier, sans accès aux salons.',
@@ -158,6 +158,7 @@ const TARGETS = [
     program: 'Royal Jordanian',
     tier: 'Silver Jay',
     alliance: 'oneworld Ruby',
+    group: 'oneworld',
     kind: 'paid',
     from: ALL_OWNED,
     summary: 'oneworld Ruby toute l\u2019année ; Sapphire (salons) seulement pendant certaines campagnes.',
@@ -190,6 +191,7 @@ const TARGETS = [
     program: 'Qatar Privilege Club',
     tier: 'Silver',
     alliance: 'oneworld Ruby',
+    group: 'oneworld',
     kind: 'deadline',
     from: ['accor'],
     summary: 'Via le partenariat Accor, dernière année annoncée : 2026.',
@@ -219,7 +221,10 @@ const TARGET_Y = {
   wyndham: 0, bestwestern: ROW, choice: 2 * ROW, sonesta: 3 * ROW, gha: 4 * ROW,
   kenya: 0, vietnam: ROW, rj: 2 * ROW, paid: 3 * ROW, qatar: 4 * ROW,
 }
-const SKYTEAM_COLOR = '#2b5fa8'
+const ALLIANCES = {
+  skyteam: { label: 'SkyTeam', color: '#2b5fa8', bg: '#eef3fb' },
+  oneworld: { label: 'oneworld', color: '#6b3a8c', bg: '#f4eef8' },
+}
 
 function centerY(y) {
   return y + NODE_H / 2
@@ -238,18 +243,23 @@ function linkPath(source, target) {
   return `M ${x1} ${sy} C ${x1 + GAP / 2} ${sy}, ${x2 - GAP / 2} ${ty}, ${x2} ${ty}`
 }
 
-function SkyTeamBadge() {
+function AllianceBadge({ group }) {
+  const al = ALLIANCES[group]
   return (
     <span
-      className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full text-white"
-      style={{ backgroundColor: SKYTEAM_COLOR }}
+      className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full text-white whitespace-nowrap"
+      style={{ backgroundColor: al.color }}
     >
       <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
       </svg>
-      SkyTeam
+      {al.label}
     </span>
   )
+}
+
+function highlightOf(target, highlightOn) {
+  return target.group && highlightOn[target.group] ? ALLIANCES[target.group] : null
 }
 
 function KindBadge({ kind }) {
@@ -279,24 +289,24 @@ function OwnedNode({ status, active, dimmed, onClick, style }) {
   )
 }
 
-function TargetNode({ target, active, dimmed, onClick, style, skyteamOn }) {
-  const sky = skyteamOn && target.skyteam
+function TargetNode({ target, active, dimmed, onClick, style, highlightOn }) {
+  const hl = highlightOf(target, highlightOn)
   return (
     <button
       type="button"
       onClick={onClick}
-      style={sky ? { ...style, borderColor: SKYTEAM_COLOR, backgroundColor: '#eef3fb' } : style}
-      className={`text-left rounded-xl px-4 py-3 bg-white transition-all ${sky ? 'border-2' : 'border'} ${
+      style={hl ? { ...style, borderColor: hl.color, backgroundColor: hl.bg } : style}
+      className={`text-left rounded-xl px-4 py-3 bg-white transition-all ${hl ? 'border-2' : 'border'} ${
         active ? 'border-navy shadow-md ring-2 ring-navy/10' : 'border-navy/10 hover:border-navy/30'
       } ${dimmed ? 'opacity-35' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <p className="font-serif text-[15px] leading-tight text-navy">{target.program}</p>
-        {sky && <SkyTeamBadge />}
+        {hl && <AllianceBadge group={target.group} />}
       </div>
       <p className="text-[13px] text-navy/70 leading-snug mt-0.5 line-clamp-2">
         {target.tier}
-        {target.alliance ? ` · ${sky ? target.alliance.replace('SkyTeam ', '') : target.alliance}` : ''}
+        {target.alliance ? ` · ${hl ? target.alliance.replace(/^(SkyTeam|oneworld) /, '') : target.alliance}` : ''}
       </p>
       <div className="mt-1.5">
         <KindBadge kind={target.kind} />
@@ -305,7 +315,7 @@ function TargetNode({ target, active, dimmed, onClick, style, skyteamOn }) {
   )
 }
 
-function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, skyteamOn }) {
+function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, highlightOn }) {
   const linkActive = (sourceId, target) => {
     if (selectedTarget) return selectedTarget === target.id
     if (selectedOwned) return selectedOwned === sourceId
@@ -342,14 +352,14 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
               target.from.map((sourceId) => {
                 const active = linkActive(sourceId, target)
                 const k = KINDS[target.kind]
-                const sky = skyteamOn && target.skyteam
+                const hl = highlightOf(target, highlightOn)
                 return (
                   <path
                     key={`${sourceId}-${target.id}`}
                     d={linkPath(sourceId, target)}
                     fill="none"
-                    stroke={sky ? SKYTEAM_COLOR : k.stroke}
-                    strokeWidth={active ? (sky ? 3 : 2) : 1.5}
+                    stroke={hl ? hl.color : k.stroke}
+                    strokeWidth={active ? (hl ? 3 : 2) : 1.5}
                     strokeDasharray={k.dash}
                     strokeOpacity={active ? (target.kind === 'closed' ? 0.45 : 0.85) : 0.08}
                     style={{ transition: 'stroke-opacity 150ms' }}
@@ -376,7 +386,7 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
               target={target}
               active={selectedTarget === target.id}
               dimmed={targetDimmed(target)}
-              skyteamOn={skyteamOn}
+              highlightOn={highlightOn}
               onClick={() => onSelectTarget(target.id)}
               style={{
                 position: 'absolute',
@@ -393,13 +403,13 @@ function Schema({ selectedOwned, selectedTarget, onSelectOwned, onSelectTarget, 
   )
 }
 
-function TargetCard({ target, highlight, skyteamOn }) {
+function TargetCard({ target, highlight, highlightOn }) {
   const sources = target.from.map((id) => OWNED.find((o) => o.id === id))
-  const sky = skyteamOn && target.skyteam
+  const hl = highlightOf(target, highlightOn)
   return (
     <div
-      className={`bg-white rounded-2xl p-5 transition-all ${sky ? 'border-2' : 'border'} ${highlight ? 'border-navy shadow-md' : 'border-navy/10'}`}
-      style={sky && !highlight ? { borderColor: SKYTEAM_COLOR } : undefined}
+      className={`bg-white rounded-2xl p-5 transition-all ${hl ? 'border-2' : 'border'} ${highlight ? 'border-navy shadow-md' : 'border-navy/10'}`}
+      style={hl && !highlight ? { borderColor: hl.color } : undefined}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -412,7 +422,7 @@ function TargetCard({ target, highlight, skyteamOn }) {
           {target.alliance && <p className="text-xs text-navy/55 mt-0.5">= {target.alliance}</p>}
         </div>
         <div className="flex flex-wrap gap-1.5 justify-end">
-          {sky && <SkyTeamBadge />}
+          {hl && <AllianceBadge group={target.group} />}
           <KindBadge kind={target.kind} />
         </div>
       </div>
@@ -473,12 +483,13 @@ const NEXT_STEPS = [
     title: 'SkyTeam Elite Plus via Kenya Airways',
     text: 'Avec Accor Gold ou Radisson VIP : 299 $ pour 12 mois de SkyTeam Elite Plus, donc les salons et SkyPriority sur Air France et KLM. 2 500 points Asante en bonus si le match est approuvé d\u2019ici le 31 décembre.',
     kind: 'paid',
-    skyteam: true,
+    group: 'skyteam',
   },
   {
     title: 'Qatar Silver avant le 31 décembre',
     text: 'Seulement si un vol Qatar payant est possible d\u2019ici là : liez d\u2019abord ALL et Privilege Club. 2026 est annoncée comme la dernière année du partenariat.',
     kind: 'deadline',
+    group: 'oneworld',
   },
   {
     title: 'Les matchs hôteliers gratuits',
@@ -489,13 +500,14 @@ const NEXT_STEPS = [
     title: 'Surveiller Royal Jordanian et GHA',
     text: 'La campagne hôtels de Royal Jordanian (oneworld Sapphire, utile avec vos Avios) et le match GHA sont fermés aujourd\u2019hui mais reviennent régulièrement.',
     kind: 'closed',
+    group: 'oneworld',
   },
 ]
 
 export default function StatusMatch() {
   const [selectedOwned, setSelectedOwned] = useState(null)
   const [selectedTarget, setSelectedTarget] = useState(null)
-  const [skyteamOn, setSkyteamOn] = useState(true)
+  const [highlightOn, setHighlightOn] = useState({ skyteam: true, oneworld: true })
 
   function selectOwned(id) {
     setSelectedTarget(null)
@@ -556,19 +568,22 @@ export default function StatusMatch() {
                 {Object.keys(KINDS).map((k) => (
                   <KindBadge key={k} kind={k} />
                 ))}
-                <button
-                  type="button"
-                  onClick={() => setSkyteamOn((v) => !v)}
-                  aria-pressed={skyteamOn}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors"
-                  style={
-                    skyteamOn
-                      ? { backgroundColor: SKYTEAM_COLOR, borderColor: SKYTEAM_COLOR, color: 'white' }
-                      : { borderColor: SKYTEAM_COLOR, color: SKYTEAM_COLOR }
-                  }
-                >
-                  {skyteamOn ? 'SkyTeam en évidence' : 'Mettre SkyTeam en évidence'}
-                </button>
+                {Object.entries(ALLIANCES).map(([key, al]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setHighlightOn((h) => ({ ...h, [key]: !h[key] }))}
+                    aria-pressed={highlightOn[key]}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors"
+                    style={
+                      highlightOn[key]
+                        ? { backgroundColor: al.color, borderColor: al.color, color: 'white' }
+                        : { borderColor: al.color, color: al.color }
+                    }
+                  >
+                    {highlightOn[key] ? `${al.label} en évidence` : `Mettre ${al.label} en évidence`}
+                  </button>
+                ))}
               </div>
             </div>
             <Schema
@@ -576,7 +591,7 @@ export default function StatusMatch() {
               selectedTarget={selectedTarget}
               onSelectOwned={selectOwned}
               onSelectTarget={selectTarget}
-              skyteamOn={skyteamOn}
+              highlightOn={highlightOn}
             />
           </div>
           <p className="text-xs text-navy/45 mb-8">
@@ -584,10 +599,10 @@ export default function StatusMatch() {
           </p>
 
           {/* ---------- Encadré SkyTeam ---------- */}
-          <div className="rounded-2xl p-5 sm:p-6 mb-12 border-2" style={{ borderColor: SKYTEAM_COLOR, backgroundColor: '#eef3fb' }}>
+          <div className="rounded-2xl p-5 sm:p-6 mb-6 border-2" style={{ borderColor: ALLIANCES.skyteam.color, backgroundColor: ALLIANCES.skyteam.bg }}>
             <div className="flex items-center gap-2 mb-2">
-              <SkyTeamBadge />
-              <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: SKYTEAM_COLOR }}>Partenaires d&apos;Air France-KLM</p>
+              <AllianceBadge group="skyteam" />
+              <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: ALLIANCES.skyteam.color }}>Partenaires d&apos;Air France-KLM</p>
             </div>
             <h2 className="font-serif text-xl text-navy">Deux portes d&apos;entrée vers SkyTeam depuis vos statuts hôteliers</h2>
             <div className="grid sm:grid-cols-2 gap-4 mt-4 text-[13px] text-navy/75 leading-relaxed">
@@ -604,6 +619,35 @@ export default function StatusMatch() {
             <p className="text-xs text-navy/55 mt-4">
               Aucun de ces deux matchs ne fait monter votre statut Flying Blue : ils donnent un statut SkyTeam reconnu
               par Air France et KLM, pas des XP.
+            </p>
+          </div>
+
+          {/* ---------- Encadré oneworld ---------- */}
+          <div className="rounded-2xl p-5 sm:p-6 mb-12 border-2" style={{ borderColor: ALLIANCES.oneworld.color, backgroundColor: ALLIANCES.oneworld.bg }}>
+            <div className="flex items-center gap-2 mb-2">
+              <AllianceBadge group="oneworld" />
+              <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: ALLIANCES.oneworld.color }}>
+                Partenaires de British Airways, Iberia et Qatar
+              </p>
+            </div>
+            <h2 className="font-serif text-xl text-navy">Comment accéder à oneworld depuis vos statuts hôteliers</h2>
+            <div className="grid sm:grid-cols-2 gap-4 mt-4 text-[13px] text-navy/75 leading-relaxed">
+              <p>
+                <strong className="text-navy font-medium">Qatar Privilege Club Silver = oneworld Ruby.</strong>{' '}
+                Le seul accès sans frais de dossier : liez ALL Accor et Privilege Club, puis faites un vol Qatar payant.
+                2026 est annoncée comme la dernière année du partenariat.
+              </p>
+              <p>
+                <strong className="text-navy font-medium">Royal Jordanian Silver Jay = oneworld Ruby.</strong>{' '}
+                Match payant depuis n&apos;importe lequel de vos statuts hôteliers, toute l&apos;année. Gold Sparrow
+                (oneworld Sapphire, avec les salons) n&apos;est ouvert aux statuts hôteliers que pendant des campagnes
+                ponctuelles : à guetter.
+              </p>
+            </div>
+            <p className="text-xs text-navy/55 mt-4">
+              oneworld Ruby donne l&apos;enregistrement prioritaire et le choix du siège, mais pas les salons : il faut
+              Sapphire pour y entrer. Un statut oneworld est reconnu sur British Airways, Iberia et Qatar, où vous
+              cumulez déjà des Avios.
             </p>
           </div>
 
@@ -626,7 +670,7 @@ export default function StatusMatch() {
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {visibleTargets.map((t) => (
-                <TargetCard key={t.id} target={t} highlight={selectedTarget === t.id} skyteamOn={skyteamOn} />
+                <TargetCard key={t.id} target={t} highlight={selectedTarget === t.id} highlightOn={highlightOn} />
               ))}
             </div>
           </div>
@@ -642,7 +686,7 @@ export default function StatusMatch() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium text-navy text-[15px]">{step.title}</p>
-                      {step.skyteam && skyteamOn && <SkyTeamBadge />}
+                      {step.group && highlightOn[step.group] && <AllianceBadge group={step.group} />}
                       <KindBadge kind={step.kind} />
                     </div>
                     <p className="text-[13px] text-navy/70 leading-relaxed mt-1">{step.text}</p>
