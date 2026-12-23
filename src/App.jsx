@@ -21,6 +21,7 @@ import ContentEditEnhancer from './components/ContentEditEnhancer'
 import DisplayLabelEnhancer from './components/DisplayLabelEnhancer'
 import SpaContentEnhancer from './components/SpaContentEnhancer'
 
+const ChatVoyageurs = lazy(() => import('./components/ChatVoyageurs'))
 const PageDecouvrir = lazy(() => import('./components/PageDecouvrir'))
 const Dashboard = lazy(() => import('./components/Dashboard'))
 const VolsHebergements = lazy(() => import('./components/VolsHebergements'))
@@ -147,6 +148,9 @@ export default function App() {
             <Route path="/guide" element={<ProtectedRoute><GuidePage /></ProtectedRoute>} />
           </Routes>
         </DisplayLabelEnhancer>
+      </Suspense>
+      <Suspense fallback={null}>
+        <ChatVoyageurs />
       </Suspense>
       <CookieConsent />
     </BrowserRouter>
