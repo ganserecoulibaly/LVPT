@@ -84,7 +84,7 @@ function HomePage() {
 
   return (
     <div className="min-h-screen">
-      <Navbar />
+      <Navbar showDecouvrir />
       <Hero />
       <FlightHotelSearch />
       <Services />

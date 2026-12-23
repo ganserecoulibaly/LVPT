@@ -9,8 +9,19 @@ const NAV_LINKS = [
   { label: 'Communauté', href: '#communaute' },
 ]
 
-export default function Navbar({ forceOpaque = false }) {
+// Lien vers la page publique /decouvrir : affiché uniquement quand la
+// barre est utilisée sur l'accueil (prop showDecouvrir), jamais dans le
+// Dashboard ni sur les pages légales.
+const DECOUVRIR_LINK = { label: 'Découvrir', href: '/decouvrir', page: true }
+
+export default function Navbar({ forceOpaque = false, showDecouvrir = false }) {
   const navigate = useNavigate()
+  const navLinks = showDecouvrir ? [...NAV_LINKS, DECOUVRIR_LINK] : NAV_LINKS
+  const goTo = (e, link) => {
+    if (!link.page) return
+    e.preventDefault()
+    navigate(link.href)
+  }
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -152,8 +163,8 @@ export default function Navbar({ forceOpaque = false }) {
 
           {/* Nav links — desktop uniquement */}
           <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
-              <a key={link.label} href={link.href} className="font-sans text-navy/70 hover:text-coral transition-colors text-sm">
+            {navLinks.map((link) => (
+              <a key={link.label} href={link.href} onClick={(e) => goTo(e, link)} className="font-sans text-navy/70 hover:text-coral transition-colors text-sm">
                 {link.label}
               </a>
             ))}
@@ -243,12 +254,12 @@ export default function Navbar({ forceOpaque = false }) {
             id="mobile-navigation"
             className="md:hidden bg-cream border-t border-navy/10 px-6 py-4 flex flex-col gap-1"
           >
-            {NAV_LINKS.map((link, index) => (
+            {navLinks.map((link, index) => (
               <a
                 key={link.label}
                 ref={index === 0 ? firstMobileLinkRef : undefined}
                 href={link.href}
-                onClick={() => setMobileNavOpen(false)}
+                onClick={(e) => { setMobileNavOpen(false); goTo(e, link) }}
                 className="font-sans text-navy/70 hover:text-coral transition-colors text-sm py-2.5"
               >
                 {link.label}
