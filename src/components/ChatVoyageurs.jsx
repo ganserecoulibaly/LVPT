@@ -40,7 +40,7 @@ function Sources({ sources }) {
   if (!sources?.length) return null
   return (
     <div className="mt-2 pt-2 border-t border-navy/10 text-xs text-navy/60 space-y-1">
-      <p>À vérifier avant de partir :</p>
+      <p>{sources.length > 1 ? 'Sources :' : 'Source :'}</p>
       {sources.map((s) => (
         <p key={s.url}>
           <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-coral break-words">
