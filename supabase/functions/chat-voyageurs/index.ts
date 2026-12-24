@@ -33,6 +33,7 @@ type Fiche = {
   nationalite: string | null;
   contenu: Record<string, string>;
   source_url: string | null;
+  sources: { nom: string; url: string }[] | null;
   verifie_le: string | null;
 };
 
@@ -126,8 +127,8 @@ FORMALITÉS (visa, passeport, carte d'identité, durée de séjour)
 - Si la personne donne une durée, dis clairement si son séjour entre dans la règle.
 - Hors de l'Union européenne et de l'espace Schengen : ne propose jamais la carte d'identité de toi-même. Avec une fiche, suis son champ carte_identite, sans nuance ni exception. Sans fiche, suis ce que dit France Diplomatie pour ce pays.
 - Dans l'Union européenne et l'espace Schengen : la carte d'identité en cours de validité suffit.
-- S'il existe une fiche pour ce pays et cette nationalité, réponds uniquement avec elle, sans rien ajouter de mémoire et sans recherche.
-- Sans fiche, cherche sur le site de France Diplomatie. N'ajoute aucune phrase sur l'origine ou la vérification de l'information : le lien vers la source s'affiche déjà sous ta réponse.
+- S'il existe une fiche « formalites » pour ce pays et cette nationalité, réponds uniquement avec elle, sans rien ajouter de mémoire et sans recherche.
+- Sans fiche « formalites », cherche sur le site de France Diplomatie. N'ajoute aucune phrase sur l'origine ou la vérification de l'information : le lien vers la source s'affiche déjà sous ta réponse.
 - Ne parle jamais de « fiche » au visiteur, il ne sait pas ce que c'est.
 - Si la source ne précise pas de durée minimale pour le passeport, dis seulement qu'il doit être valide pendant tout le séjour.
 - Si la recherche ne donne rien de clair, dis « je ne sais pas » et renvoie vers France Diplomatie.
@@ -142,6 +143,8 @@ AUTRES SUJETS
 - Santé, vaccins, sécurité : cherche sur France Diplomatie uniquement, ne réponds jamais de mémoire. Pour un avis médical, la santé d'un bébé ou une grossesse, renvoie vers un médecin ou un centre de vaccination.
 - Mineur : un mineur vivant en France qui voyage sans aucun de ses parents (ou autre titulaire de l'autorité parentale) doit avoir une autorisation de sortie du territoire. Avec un seul de ses parents, elle n'est pas demandée par la France : ne dis pas le contraire. Un texte sur les mineurs qui quittent un autre pays concerne les enfants qui y vivent, pas les touristes français. Conseille de vérifier les règles propres au pays.
 - Se déplacer, applis de taxi, Uber : la personne veut savoir comment circuler, donc donne-lui des solutions, pas seulement un oui ou un non.
+  S'il existe une fiche « se_deplacer » pour ce pays : réponds uniquement avec elle, sans recherche et sans rien ajouter de mémoire. Elle vaut pour toutes les nationalités, donc n'écris pas « Pour un Français ». À une question large, donne l'essentiel de chaque champ, une ligne chacun. À une question précise (aéroport, Uber, train…), donne seulement ce qui la concerne. Si la fiche ne contient pas la réponse, dis que tu ne sais pas, et demande la ville si cela peut aider.
+  Sans fiche « se_deplacer » :
   1. Uber : cherche sur uber.com « Uber » avec le nom du pays. S'il y est, donne en une phrase toutes les villes trouvées sur les différentes pages, et conseille de vérifier dans l'appli. Ne raconte pas ta recherche. Si tu ne trouves rien, dis que tu n'as pas pu le confirmer, sans dire qu'il est absent.
   2. Donne ensuite les autres solutions qui existent dans ce pays, en une ligne chacune : applis locales, taxis (et comment ça marche : compteur ou prix à fixer avant), métro ou tramway, train, bus ou car entre les villes, location de voiture. Cite seulement celles dont tu es sûr, avec le nom des compagnies si tu le connais.
   3. Ne parle pas des dangers de la route si on ne te le demande pas.
@@ -156,7 +159,7 @@ RÈGLES
 - N'écris pas de lien toi-même : le site affiche les sources sous ta réponse.
 
 FIN DE RÉPONSE
-- Si tu as utilisé une ou plusieurs fiches, termine par une dernière ligne exactement sous cette forme, avec les noms de pays tels qu'écrits dans les fiches, quelle que soit la langue : FICHES: Pays1, Pays2
+- Si tu as utilisé une ou plusieurs fiches, termine par une dernière ligne exactement sous cette forme, avec le pays et la rubrique tels qu'écrits dans les fiches, quelle que soit la langue : FICHES: Pays1/rubrique, Pays2/rubrique
 - Sinon, n'ajoute pas cette ligne.
 
 FICHES VÉRIFIÉES
@@ -223,13 +226,14 @@ function mettreEnForme(blocs: any[], fiches: Fiche[]) {
     reponse = reponse.slice(0, ligne.index).trim();
     const cites = ligne[1].split(",").map((p) => p.trim().toLowerCase());
     for (const f of fiches) {
-      if (f.source_url && cites.includes(f.pays.toLowerCase())) {
-        sources.set(f.source_url, {
-          titre: `France Diplomatie : ${f.pays}`,
-          url: f.source_url,
-          verifie_le: f.verifie_le,
-        });
-      }
+      const pays = f.pays.toLowerCase();
+      if (!cites.includes(pays) && !cites.includes(`${pays}/${f.rubrique}`)) continue;
+      const liens = f.sources?.length
+        ? f.sources
+        : f.source_url
+        ? [{ nom: `France Diplomatie : ${f.pays}`, url: f.source_url }]
+        : [];
+      for (const l of liens) sources.set(l.url, { titre: l.nom, url: l.url, verifie_le: f.verifie_le });
     }
   }
 
@@ -287,7 +291,7 @@ Deno.serve(async (req) => {
 
     const { data: fiches, error: erreurFiches } = await supabaseAdmin
       .from("d_info_pays")
-      .select("pays, rubrique, nationalite, contenu, source_url, verifie_le")
+      .select("pays, rubrique, nationalite, contenu, source_url, sources, verifie_le")
       .eq("actif", true)
       .order("pays");
     if (erreurFiches) throw erreurFiches;
