@@ -155,6 +155,12 @@ export default function ChatVoyageurs() {
     if (!saisi || envoi || limite) return
     const question = categorie ? `${categorie.nom} : ${saisi}` : saisi
 
+    // Trop long : on répond ici, sans appeler le chat ni compter de question.
+    if (question.length > MAX_CARACTERES) {
+      setErreur(`Ton message est trop long : ${question.length} caractères, pour ${MAX_CARACTERES} maximum. Raccourcis-le et renvoie-le.`)
+      return
+    }
+
     const avant = messages
     const suite = [...avant, { role: 'user', content: question }]
     setMessages(suite)
@@ -327,8 +333,7 @@ export default function ChatVoyageurs() {
             <input
               ref={champRef}
               value={saisie}
-              onChange={(e) => setSaisie(e.target.value)}
-              maxLength={MAX_CARACTERES}
+              onChange={(e) => { setSaisie(e.target.value); setErreur('') }}
               placeholder={categorie ? 'Écris le pays' : 'Écris ta question'}
               disabled={Boolean(limite)}
               aria-label="Ta question"
