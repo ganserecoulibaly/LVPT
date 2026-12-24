@@ -26,12 +26,9 @@ const CLE_VISITEUR = 'lvpt_chat_visiteur'
 // il ne compte donc pas dans les questions du jour.
 const CATEGORIES = [
   { emoji: '🛂', nom: 'Visa et passeport', pays: ['Égypte', 'Sénégal', 'Espagne'] },
-  { emoji: '🚕', nom: 'Se déplacer', pays: ['Maroc', 'Égypte', 'Espagne'] },
-  { emoji: '💉', nom: 'Santé et vaccins', pays: ['Sénégal', 'Thaïlande', 'Égypte'] },
-  { emoji: '🛡️', nom: 'Sécurité', pays: ['Égypte', 'Maroc', 'Mexique'] },
-  { emoji: '💶', nom: 'Argent sur place', pays: ['Sénégal', 'Japon', 'Maroc'] },
-  { emoji: '👶', nom: 'Avec un bébé', pays: ['Espagne', 'Maroc', 'Portugal'] },
-  { emoji: '📱', nom: 'Téléphone et internet', pays: ['Égypte', 'Sénégal', 'Espagne'] },
+  { emoji: '☀️', nom: 'Quand partir', pays: ['Sénégal', 'Égypte', 'Espagne'] },
+  { emoji: '🚕', nom: 'Se déplacer', pays: ['Égypte', 'Sénégal', 'Espagne'] },
+  { emoji: '💶', nom: 'Argent sur place', pays: ['Sénégal', 'Égypte', 'Espagne'] },
 ]
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR')

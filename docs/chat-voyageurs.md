@@ -73,6 +73,14 @@ Contenus en service :
 | --- | --- | --- |
 | `formalites` | `française` | `visa`, `duree`, `passeport`, `carte_identite`, `long_sejour`, et selon le pays `prix_visa`, `a_savoir` |
 | `se_deplacer` | (vide) | `applis`, `taxis`, `en_ville`, `entre_villes`, `location_voiture`, et `aeroport` (texte) ou `aeroports` (une entrée par ville) |
+| `argent` | (vide) | `monnaie`, `carte_ou_especes`, `retrait_change`, `pourboire`, `a_savoir` |
+| `sante` | (vide) | `vaccins_obligatoires`, `vaccins_conseilles`, `paludisme`, `moustiques`, `eau_repas`, `assurance`, `fievre`, `urgence` |
+| `securite` | (vide) | `niveau`, `zones_a_eviter`, `risques`, `lois`, `urgence` |
+| `bebe` | (vide) | `papiers`, `sante`, `moustiques`, et `sur_place` ou `voiture` et `chaleur` |
+| `telephone` | (vide) | `operateur`, `esim`, `compatibilite`, `reglage`, `appels`, `sim_locale` |
+| `quand_partir` | (vide) | `meilleure_periode`, `a_eviter`, `a_savoir` |
+| `fetes` | (vide) | `annee`, `dates` (une entrée par fête), `a_savoir`. À refaire chaque année |
+| `pratique` | (vide) | `langue`, `decalage_horaire`, `prises`. Le décalage de l'Égypte contient des dates 2027 |
 
 Pour ajouter une fiche : insérer une ligne avec un administrateur (la table n'est accessible qu'aux administrateurs), en renseignant `verifie_le` et au moins une source. Une source rattachée à une `ville` ne s'affiche que quand la réponse concerne cette ville.
 
