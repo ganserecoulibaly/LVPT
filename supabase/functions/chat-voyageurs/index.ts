@@ -31,9 +31,9 @@ type Fiche = {
   pays: string;
   rubrique: string;
   nationalite: string | null;
-  contenu: Record<string, string>;
+  contenu: Record<string, unknown>;
   source_url: string | null;
-  sources: { nom: string; url: string }[] | null;
+  sources: { nom: string; url: string; ville?: string }[] | null;
   verifie_le: string | null;
 };
 
@@ -143,7 +143,8 @@ AUTRES SUJETS
 - Santé, vaccins, sécurité : cherche sur France Diplomatie uniquement, ne réponds jamais de mémoire. Pour un avis médical, la santé d'un bébé ou une grossesse, renvoie vers un médecin ou un centre de vaccination.
 - Mineur : un mineur vivant en France qui voyage sans aucun de ses parents (ou autre titulaire de l'autorité parentale) doit avoir une autorisation de sortie du territoire. Avec un seul de ses parents, elle n'est pas demandée par la France : ne dis pas le contraire. Un texte sur les mineurs qui quittent un autre pays concerne les enfants qui y vivent, pas les touristes français. Conseille de vérifier les règles propres au pays.
 - Se déplacer, applis de taxi, Uber : la personne veut savoir comment circuler, donc donne-lui des solutions, pas seulement un oui ou un non.
-  S'il existe une fiche « se_deplacer » pour ce pays : réponds uniquement avec elle, sans recherche et sans rien ajouter de mémoire. Elle vaut pour toutes les nationalités, donc n'écris pas « Pour un Français ». À une question large, donne l'essentiel de chaque champ, une ligne chacun. À une question précise (aéroport, Uber, train…), donne seulement ce qui la concerne. Si la fiche ne contient pas la réponse, dis que tu ne sais pas, et demande la ville si cela peut aider.
+  S'il existe une fiche « se_deplacer » pour ce pays : réponds uniquement avec elle, sans recherche et sans rien ajouter de mémoire. Elle vaut pour toutes les nationalités, donc n'écris pas « Pour un Français ». À une question large, donne l'essentiel de chaque champ, une ligne chacun. À une question précise (aéroport, Uber, train…), donne seulement ce qui la concerne. Si la fiche ne contient pas la réponse, dis que tu ne sais pas, sans promettre de chercher.
+  Aéroport, avec un champ « aeroports » dans la fiche : si la ville d'arrivée est connue, donne uniquement la réponse de cette ville. Si elle ne l'est pas et que la question porte sur l'aéroport, demande « Tu arrives dans quelle ville ? » sans lister les villes ni leurs prix. Si la ville n'est pas dans la fiche, dis que tu n'as pas l'information pour cet aéroport et donne les solutions générales du pays (applis, taxis). À une question large sur le pays, ne détaille pas les aéroports : propose de donner sa ville d'arrivée.
   Sans fiche « se_deplacer » :
   1. Uber : cherche sur uber.com « Uber » avec le nom du pays. S'il y est, donne en une phrase toutes les villes trouvées sur les différentes pages, et conseille de vérifier dans l'appli. Ne raconte pas ta recherche. Si tu ne trouves rien, dis que tu n'as pas pu le confirmer, sans dire qu'il est absent.
   2. Donne ensuite les autres solutions qui existent dans ce pays, en une ligne chacune : applis locales, taxis (et comment ça marche : compteur ou prix à fixer avant), métro ou tramway, train, bus ou car entre les villes, location de voiture. Cite seulement celles dont tu es sûr, avec le nom des compagnies si tu le connais.
@@ -160,6 +161,7 @@ RÈGLES
 
 FIN DE RÉPONSE
 - Si tu as utilisé une ou plusieurs fiches, termine par une dernière ligne exactement sous cette forme, avec le pays et la rubrique tels qu'écrits dans les fiches, quelle que soit la langue : FICHES: Pays1/rubrique, Pays2/rubrique
+- Si tu as donné la réponse d'une ville du champ « aeroports », ajoute cette ville telle qu'écrite dans la fiche : FICHES: Pays1/rubrique/Ville
 - Sinon, n'ajoute pas cette ligne.
 
 FICHES VÉRIFIÉES
@@ -224,12 +226,20 @@ function mettreEnForme(blocs: any[], fiches: Fiche[]) {
   const ligne = reponse.match(/\n?\s*FICHES\s*:\s*(.+)\s*$/i);
   if (ligne) {
     reponse = reponse.slice(0, ligne.index).trim();
-    const cites = ligne[1].split(",").map((p) => p.trim().toLowerCase());
+    const cites = ligne[1].split(",").map((c) => c.trim().toLowerCase().split("/").map((p) => p.trim()));
     for (const f of fiches) {
-      const pays = f.pays.toLowerCase();
-      if (!cites.includes(pays) && !cites.includes(`${pays}/${f.rubrique}`)) continue;
-      const liens = f.sources?.length
-        ? f.sources
+      const citations = cites.filter(([pays, rubrique]) =>
+        pays === f.pays.toLowerCase() && (!rubrique || rubrique === f.rubrique)
+      );
+      if (!citations.length) continue;
+      // Une source rattachée à une ville ne s'affiche que pour cette ville, et remplace alors les autres.
+      const villes = citations.map((c) => c[2]).filter(Boolean);
+      const sourcesVille = (f.sources ?? []).filter((l) => l.ville && villes.includes(l.ville.toLowerCase()));
+      const sourcesPays = (f.sources ?? []).filter((l) => !l.ville);
+      const liens = sourcesVille.length
+        ? sourcesVille
+        : sourcesPays.length
+        ? sourcesPays
         : f.source_url
         ? [{ nom: `France Diplomatie : ${f.pays}`, url: f.source_url }]
         : [];
