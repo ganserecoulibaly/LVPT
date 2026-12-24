@@ -70,9 +70,6 @@ Un utilisateur connecté qui ouvre `/` ou `/decouvrir` est redirigé vers `/dash
 ### Réservées aux utilisateurs connectés (`ProtectedRoute`)
 `/dashboard`, `/vols-hebergements`, `/itineraires` (+ `/:id`), `/spa-bien-etre`, `/voyage-commun` (+ `/:id`, le « Comptoir »), `/mes-contenus`, `/sejours`, `/depenses`, `/playlist`, `/activites`, `/carnet-gastronomique` (+ `/:id`), `/ateliers` (+ `/:id`, `/confirmation`), `/miles-vs-euros`, `/guide`.
 
-### Réservées à l'administrateur (`AdminRoute`)
-`/feuille-de-route`, `/defis-communaute`, `/admin-offres`, `/espace-pro`, `/status-match` (comparatif des status matchs entre programmes de fidélité).
-
 ## Structure du projet
 
 ```
@@ -89,7 +86,6 @@ src/
 │   ├── FlightHotelSearch.jsx  # Formulaire vol / hébergement (Web3Forms + ntfy)
 │   ├── AuthModal.jsx       # Inscription / connexion (e-mail, Google, Turnstile)
 │   ├── ChatVoyageurs.jsx   # Assistant IA (phase de test, visible par l'admin)
-│   ├── StatusMatch.jsx     # Page admin des status matchs
 │   ├── atelier/            # Ateliers : liste, détail, confirmation de paiement
 │   ├── legal/              # Pages légales + mise en page partagée
 │   ├── attribution.js      # Provenance du visiteur (utm / referrer), soumise au consentement
@@ -120,16 +116,16 @@ supabase/
 | `atelier-date-choisie` | Enregistre la date Calendly d'un atelier payé et notifie l'admin | Connecté |
 | `nouvelle-inscription` | Notification (ntfy) à chaque inscription | Webhook |
 | `notify-recherche` | Notification (ntfy) à chaque demande vol / hébergement, avec la provenance ; validation stricte et limite d'envois | Public (`verify_jwt: false`) |
-| `chat-voyageurs` | Assistant IA : répond d'abord avec la table `d_info_pays`, sinon recherche limitée à diplomatie.gouv.fr et uber.com ; répond dans la langue du visiteur | Connecté |
+| `chat-voyageurs` | Assistant IA : répond d'abord avec les fiches pays de la base, sinon recherche limitée à diplomatie.gouv.fr et uber.com ; répond dans la langue du visiteur | Connecté |
 | `delete-account` | Suppression du compte et des données | Connecté |
 
 ## Base de données (Supabase)
 
 - **Row Level Security** sur toutes les tables de contenu : un utilisateur ne lit / modifie que ce qu'il a le droit de voir.
-- **Contenu communautaire** : posts du Comptoir (`s_voyage_commun`, avec modération), itinéraires et étapes, plats, lieux, activités, spas, commentaires, votes, favoris.
+- **Contenu communautaire** : posts du Comptoir (avec modération), itinéraires et étapes, plats, lieux, activités, spas, commentaires, votes, favoris.
 - **Vues publiques** pour la page `/decouvrir` (accès anonyme en lecture seule, colonnes limitées, aucun accès direct aux tables) :
-  - `v_public_itineraire_vedette` : un itinéraire de l'administrateur (≥ 5 étapes, le plus récent, tirage au hasard à date égale), **jour 1 uniquement** ;
-  - `v_public_posts_vedette` : le dernier post modéré de l'administrateur pour chaque catégorie (Conseil, Bon plan, Arnaque).
+  - une vue « itinéraire vedette » : un itinéraire (≥ 5 étapes, le plus récent, tirage au hasard à date égale), **jour 1 uniquement** ;
+  - une vue « posts vedettes » : le dernier post modéré pour chaque catégorie (Conseil, Bon plan, Arnaque).
 - **Provenance** : la source d'inscription (utm / referrer, après consentement) est enregistrée avec le profil.
 
 ## Intégrations et conformité
