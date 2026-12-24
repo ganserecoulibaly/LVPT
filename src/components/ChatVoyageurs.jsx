@@ -4,36 +4,71 @@ import { useLocation } from 'react-router-dom'
 import { MessageCircle, Send, X } from 'lucide-react'
 import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
+import PricingModal from './PricingModal'
 
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
+// Affichée sur l'accueil pour les visiteurs, et sur le tableau de bord pour
+// les inscrits (l'accueil y renvoie les personnes connectées).
 //
-// Phase de test : la bulle n'apparaît que pour un compte admin, sur le
-// tableau de bord, car l'accueil redirige les personnes connectées.
-// À l'ouverture : passer MODE_TEST à false ici ET dans l'Edge Function
-// (après y avoir ajouté la limite par visiteur). La bulle s'affichera
-// alors sur l'accueil, pour tout le monde.
-const MODE_TEST = true
-const PAGES = MODE_TEST ? ['/dashboard'] : ['/']
+// MODE_TEST à true : seul un compte admin voit la bulle. À changer ici ET
+// dans l'Edge Function.
+const MODE_TEST = false
+const PAGES = ['/', '/dashboard']
 
 const MAX_CARACTERES = 1000
 const ECHANGES_AVANT_INVITATION = 3
+const CLE_VISITEUR = 'lvpt_chat_visiteur'
 
-const SUGGESTIONS = [
-  "Il me faut un visa pour l'Égypte ?",
-  'Je pars 2 semaines au Sénégal, visa ?',
-  "La carte d'identité suffit pour l'Espagne ?",
+// Le choix d'une catégorie se fait dans la page, sans appeler le chat :
+// il ne compte donc pas dans les questions du jour.
+const CATEGORIES = [
+  { emoji: '🛂', nom: 'Visa et passeport', pays: ['Égypte', 'Sénégal', 'Espagne'] },
+  { emoji: '🚕', nom: 'Se déplacer', pays: ['Maroc', 'Égypte', 'Espagne'] },
+  { emoji: '💉', nom: 'Santé et vaccins', pays: ['Sénégal', 'Thaïlande', 'Égypte'] },
+  { emoji: '🛡️', nom: 'Sécurité', pays: ['Égypte', 'Maroc', 'Mexique'] },
+  { emoji: '💶', nom: 'Argent sur place', pays: ['Sénégal', 'Japon', 'Maroc'] },
+  { emoji: '👶', nom: 'Avec un bébé', pays: ['Espagne', 'Maroc', 'Portugal'] },
 ]
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR')
 
+// Identifiant aléatoire du navigateur, pour compter les questions d'un visiteur sans compte.
+let visiteurEnMemoire = null
+function lireVisiteur() {
+  if (visiteurEnMemoire) return visiteurEnMemoire
+  try {
+    visiteurEnMemoire = localStorage.getItem(CLE_VISITEUR)
+    if (!visiteurEnMemoire) {
+      visiteurEnMemoire = crypto.randomUUID()
+      localStorage.setItem(CLE_VISITEUR, visiteurEnMemoire)
+    }
+  } catch {
+    // Stockage bloqué : le serveur comptera par connexion.
+  }
+  return visiteurEnMemoire
+}
+
 async function lireErreur(error) {
   try {
     const corps = await error.context.json()
-    if (corps?.error) return corps.error
+    if (corps?.limite) return { limite: corps.limite }
+    if (corps?.error) return { texte: corps.error }
   } catch {
     // Réponse illisible ou réseau coupé : message générique ci-dessous.
   }
-  return 'Le chat ne répond pas. Réessaie dans un instant.'
+  return { texte: 'Le chat ne répond pas. Réessaie dans un instant.' }
+}
+
+function Puce({ children, ...props }) {
+  return (
+    <button
+      type="button"
+      className="text-left border border-navy/20 bg-white rounded-full px-4 py-2 hover:border-coral hover:text-coral transition-colors"
+      {...props}
+    >
+      {children}
+    </button>
+  )
 }
 
 function Sources({ sources }) {
@@ -62,10 +97,24 @@ export default function ChatVoyageurs() {
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
   const [inscription, setInscription] = useState(false)
+  const [tarifs, setTarifs] = useState(false)
+  const [connecte, setConnecte] = useState(false)
+  const [categorie, setCategorie] = useState(null)
+  const [choix, setChoix] = useState(true) // les catégories sont affichées
+  const [limite, setLimite] = useState(null) // 'visiteur' | 'inscrit'
   const champRef = useRef(null)
   const filRef = useRef(null)
 
   const surLaPage = PAGES.includes(pathname)
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_evenement, session) => {
+      setConnecte(Boolean(session?.user))
+      // Nouvelle inscription : la limite des visiteurs ne s'applique plus.
+      if (session?.user) setLimite((l) => (l === 'visiteur' ? null : l))
+    })
+    return () => subscription.unsubscribe()
+  }, [])
 
   // En phase de test, seul un admin voit la bulle. L'Edge Function refait
   // la même vérification côté serveur.
@@ -94,40 +143,54 @@ export default function ChatVoyageurs() {
 
   useEffect(() => {
     if (filRef.current) filRef.current.scrollTop = filRef.current.scrollHeight
-  }, [messages, envoi, erreur, ouvert])
+  }, [messages, envoi, erreur, ouvert, categorie, choix, limite])
 
   if (!autorise || !surLaPage) return null
 
   const envoyer = async (texte) => {
-    const question = texte.trim()
-    if (!question || envoi) return
+    const saisi = texte.trim()
+    if (!saisi || envoi || limite) return
+    const question = categorie ? `${categorie.nom} : ${saisi}` : saisi
 
     const avant = messages
     const suite = [...avant, { role: 'user', content: question }]
     setMessages(suite)
     setSaisie('')
+    setCategorie(null)
+    setChoix(false)
     setErreur('')
     setEnvoi(true)
 
-    let probleme = ''
+    let probleme = null
     try {
       const { data, error } = await supabase.functions.invoke('chat-voyageurs', {
-        body: { messages: suite.map(({ role, content }) => ({ role, content })) },
+        body: { messages: suite.map(({ role, content }) => ({ role, content })), visiteur: lireVisiteur() },
       })
       if (error) probleme = await lireErreur(error)
-      else if (!data?.reponse) probleme = 'Je n\'ai pas réussi à répondre. Réessaie dans un instant.'
+      else if (!data?.reponse) probleme = { texte: 'Je n\'ai pas réussi à répondre. Réessaie dans un instant.' }
       else setMessages([...suite, { role: 'assistant', content: data.reponse, sources: data.sources }])
     } catch {
-      probleme = 'Le chat ne répond pas. Réessaie dans un instant.'
+      probleme = { texte: 'Le chat ne répond pas. Réessaie dans un instant.' }
     }
 
     // En cas d'échec, la question revient dans le champ pour être renvoyée.
     if (probleme) {
       setMessages(avant)
-      setSaisie(question)
-      setErreur(probleme)
+      setSaisie(saisi)
+      setCategorie(categorie)
+      if (probleme.limite) setLimite(probleme.limite)
+      else setErreur(probleme.texte)
     }
     setEnvoi(false)
+    champRef.current?.focus()
+  }
+
+  const choisirCategorie = (c) => {
+    setCategorie(c)
+    setChoix(false)
+    setErreur('')
+    // Présent seulement si le visiteur a accepté la mesure d'audience.
+    window.gtag?.('event', 'chat_categorie', { categorie: c.nom })
     champRef.current?.focus()
   }
 
@@ -169,24 +232,8 @@ export default function ChatVoyageurs() {
 
           <div ref={filRef} aria-live="polite" className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-cream text-sm text-navy">
             <p className="max-w-[85%] bg-white rounded-2xl rounded-tl-sm px-4 py-3">
-              Salut ! Dans quel pays pars-tu ? Pose-moi ta question sur le visa ou le passeport.
+              Salut ! Tu prépares un voyage ? Choisis un sujet ou pose-moi ta question.
             </p>
-
-            {messages.length === 0 && (
-              <div className="flex flex-col items-start gap-2">
-                {SUGGESTIONS.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => envoyer(s)}
-                    disabled={envoi}
-                    className="text-left border border-navy/20 rounded-full px-4 py-2 hover:border-coral hover:text-coral transition-colors"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            )}
 
             {messages.map((m, i) => (
               <div
@@ -206,9 +253,57 @@ export default function ChatVoyageurs() {
 
             {erreur && <p role="alert" className="text-red-700">{erreur}</p>}
 
-            {nbReponses >= ECHANGES_AVANT_INVITATION && !envoi && (
+            {choix && !limite && !envoi && (
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((c) => (
+                  <Puce key={c.nom} onClick={() => choisirCategorie(c)}>
+                    <span aria-hidden="true">{c.emoji}</span> {c.nom}
+                  </Puce>
+                ))}
+              </div>
+            )}
+
+            {categorie && !limite && !envoi && (
+              <div className="space-y-2">
+                <p className="w-fit max-w-[85%] bg-white rounded-2xl rounded-tl-sm px-4 py-3">
+                  {categorie.emoji} {categorie.nom} : pour quel pays ?
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {categorie.pays.map((p) => <Puce key={p} onClick={() => envoyer(p)}>{p}</Puce>)}
+                </div>
+              </div>
+            )}
+
+            {!choix && !limite && !envoi && (messages.length > 0 || categorie) && (
+              <button
+                type="button"
+                onClick={() => { setCategorie(null); setChoix(true) }}
+                className="text-navy/60 underline underline-offset-4 hover:text-coral"
+              >
+                Choisir un autre sujet
+              </button>
+            )}
+
+            {limite === 'inscrit' && (
               <div className="border border-coral/40 rounded-2xl px-4 py-3">
-                <p>Crée ton compte gratuit pour préparer la suite de ton voyage.</p>
+                <p>Tu as utilisé tes 15 questions du jour. Reviens demain, ou passe à un abonnement pour ne plus avoir de limite.</p>
+                <button
+                  type="button"
+                  onClick={() => setTarifs(true)}
+                  className="mt-2 font-medium text-coral underline underline-offset-4"
+                >
+                  Voir les abonnements
+                </button>
+              </div>
+            )}
+
+            {!connecte && !envoi && (limite === 'visiteur' || nbReponses >= ECHANGES_AVANT_INVITATION) && (
+              <div className="border border-coral/40 rounded-2xl px-4 py-3">
+                <p>
+                  {limite === 'visiteur'
+                    ? 'Tu as utilisé tes 5 questions du jour. Crée ton compte gratuit pour en avoir 15 par jour.'
+                    : 'Crée ton compte gratuit pour préparer la suite de ton voyage, avec 15 questions par jour.'}
+                </p>
                 <button
                   type="button"
                   onClick={() => setInscription(true)}
@@ -229,13 +324,14 @@ export default function ChatVoyageurs() {
               value={saisie}
               onChange={(e) => setSaisie(e.target.value)}
               maxLength={MAX_CARACTERES}
-              placeholder="Écris ta question"
+              placeholder={categorie ? 'Écris le pays' : 'Écris ta question'}
+              disabled={Boolean(limite)}
               aria-label="Ta question"
               className="flex-1 min-w-0 text-base sm:text-sm text-navy bg-cream border border-navy/10 rounded-full px-4 py-2.5 focus:outline-none focus:border-coral"
             />
             <button
               type="submit"
-              disabled={envoi || !saisie.trim()}
+              disabled={envoi || Boolean(limite) || !saisie.trim()}
               aria-label="Envoyer"
               className="w-11 h-11 shrink-0 rounded-full bg-coral text-white flex items-center justify-center disabled:opacity-40 hover:bg-coral/90 transition-colors"
             >
@@ -246,6 +342,7 @@ export default function ChatVoyageurs() {
       )}
 
       {inscription && <AuthModal onClose={() => setInscription(false)} initialMode="signup" />}
+      {tarifs && <PricingModal onClose={() => setTarifs(false)} currentPlan="free" />}
     </>,
     document.body,
   )

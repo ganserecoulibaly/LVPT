@@ -4,9 +4,15 @@
 // Secret requis : ANTHROPIC_API_KEY
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-// Phase de test : seul un compte admin peut utiliser le chat.
-// À passer à false à l'ouverture, APRÈS avoir ajouté une limite par visiteur.
-const MODE_TEST = true;
+// Interrupteur : à true, seul un compte admin peut utiliser le chat.
+const MODE_TEST = false;
+
+// Questions par jour. Un abonné payant ou un admin n'a pas de limite.
+const LIMITE_VISITEUR = 5;
+const LIMITE_INSCRIT = 15;
+const LIMITE_PAR_IP = 30; // visiteurs non inscrits derrière une même connexion
+const LIMITE_SITE = 300; // visiteurs et inscrits gratuits réunis
+const PLANS_PAYANTS = ["occasional", "frequent"];
 
 const MODELE = "claude-haiku-5-5";
 const MAX_MESSAGES = 20; // messages d'historique envoyés à Claude
@@ -55,6 +61,41 @@ function lireMessages(brut: unknown): Message[] | null {
   return messages;
 }
 
+// Empreinte illisible, différente chaque jour : l'adresse IP n'est jamais enregistrée.
+async function empreinte(valeur: string) {
+  const encodeur = new TextEncoder();
+  const secret = `${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}:${new Date().toISOString().slice(0, 10)}`;
+  const cle = await crypto.subtle.importKey(
+    "raw",
+    encodeur.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", cle, encodeur.encode(valeur));
+  return [...new Uint8Array(signature)].slice(0, 16).map((o) => o.toString(16).padStart(2, "0")).join("");
+}
+
+type Compteur = { cle: string; limite: number };
+
+// Compteurs à vérifier, du plus personnel au plus large.
+async function choisirCompteurs(req: Request, idInscrit: string | null, idVisiteur: unknown): Promise<Compteur[]> {
+  const site = { cle: "site", limite: LIMITE_SITE };
+  if (idInscrit) return [{ cle: `inscrit:${idInscrit}`, limite: LIMITE_INSCRIT }, site];
+
+  const ip = req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "inconnue";
+  const compteurs: Compteur[] = [];
+  if (typeof idVisiteur === "string" && /^[0-9a-f-]{36}$/i.test(idVisiteur)) {
+    compteurs.push({ cle: `visiteur:${idVisiteur.toLowerCase()}`, limite: LIMITE_VISITEUR });
+    compteurs.push({ cle: `ip:${await empreinte(ip)}`, limite: LIMITE_PAR_IP });
+  } else {
+    // Sans identifiant de navigateur, seule l'adresse compte.
+    compteurs.push({ cle: `ip-seule:${await empreinte(ip)}`, limite: LIMITE_VISITEUR });
+  }
+  return [...compteurs, site];
+}
+
 function construireConsignes(fiches: Fiche[]) {
   const texteFiches = fiches
     .map((f) =>
@@ -90,8 +131,14 @@ FORMALITÉS (visa, passeport, carte d'identité, durée de séjour)
 - Si la source ne précise pas de durée minimale pour le passeport, dis seulement qu'il doit être valide pendant tout le séjour.
 - Si la recherche ne donne rien de clair, dis « je ne sais pas » et renvoie vers France Diplomatie.
 
+CATÉGORIES
+- Un message comme « Se déplacer : Sénégal » vient d'un bouton du site : la personne veut l'essentiel sur ce sujet pour ce pays. Donne-le directement.
+- Si aucun pays n'est donné et que la conversation n'en contient pas, demande lequel en une phrase.
+
 AUTRES SUJETS
-- Santé, vaccins, sécurité : cherche sur France Diplomatie uniquement, ne réponds jamais de mémoire. Pour un avis médical, un bébé ou une grossesse, renvoie vers un médecin ou un centre de vaccination.
+- Argent sur place : la monnaie, si on paie plutôt en carte ou en espèces, où retirer ou changer, les pourboires. Pas de taux de change ni de montant précis.
+- Avec un bébé : le bébé a besoin de sa propre pièce d'identité. Cherche sur France Diplomatie ce qui concerne les enfants dans ce pays, puis donne quelques conseils pratiques simples. Pour les bagages et la poussette, renvoie vers la compagnie aérienne. Pour la santé, renvoie vers le pédiatre.
+- Santé, vaccins, sécurité : cherche sur France Diplomatie uniquement, ne réponds jamais de mémoire. Pour un avis médical, la santé d'un bébé ou une grossesse, renvoie vers un médecin ou un centre de vaccination.
 - Mineur : un mineur vivant en France qui voyage sans titulaire de l'autorité parentale doit avoir une autorisation de sortie du territoire. Conseille de vérifier les règles propres au pays.
 - Se déplacer, applis de taxi, Uber : la personne veut savoir comment circuler, donc donne-lui des solutions, pas seulement un oui ou un non.
   1. Uber : cherche sur uber.com « Uber » avec le nom du pays. S'il y est, dis dans quelles villes. Si tu ne trouves rien, dis que tu n'as pas pu le confirmer, sans dire qu'il est absent.
@@ -210,18 +257,20 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    if (MODE_TEST) {
-      const jeton = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-      const { data: { user } } = await supabaseAdmin.auth.getUser(jeton);
-      if (!user) return repondre({ error: "Utilisateur non authentifié" }, 401);
+    // Un visiteur sans compte envoie la clé publique du site : getUser ne trouve alors personne.
+    const jeton = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+    const { data: { user } } = await supabaseAdmin.auth.getUser(jeton);
 
-      const { data: profil } = await supabaseAdmin
+    let profil: { is_admin: boolean | null; abonnement: string | null } | null = null;
+    if (user) {
+      const { data } = await supabaseAdmin
         .from("lvpt")
-        .select("is_admin")
+        .select("is_admin, abonnement")
         .eq("id", user.id)
         .maybeSingle();
-      if (!profil?.is_admin) return repondre({ error: "Chat en cours de test" }, 403);
+      profil = data;
     }
+    if (MODE_TEST && !profil?.is_admin) return repondre({ error: "Chat en cours de test" }, 403);
 
     const cle = Deno.env.get("ANTHROPIC_API_KEY");
     if (!cle) {
@@ -242,15 +291,44 @@ Deno.serve(async (req) => {
       .order("pays");
     if (erreurFiches) throw erreurFiches;
 
-    const { blocs, fin } = await appelerClaude(cle, construireConsignes(fiches ?? []), messages);
-    const { reponse, sources } = mettreEnForme(blocs, fiches ?? []);
+    const illimite = profil?.is_admin === true || PLANS_PAYANTS.includes(profil?.abonnement ?? "");
+    const compteurs = illimite ? [] : await choisirCompteurs(req, user?.id ?? null, corps?.visiteur);
 
-    if (!reponse || fin === "max_tokens" || fin === "pause_turn") {
-      console.error("chat-voyageurs : réponse incomplète, fin =", fin);
-      return repondre({ error: "Je n'ai pas réussi à répondre, réessaie dans un instant" }, 502);
+    if (compteurs.length) {
+      const { data: bloquee, error: erreurCompteur } = await supabaseAdmin.rpc("chat_consommer", {
+        p_cles: compteurs.map((c) => c.cle),
+        p_limites: compteurs.map((c) => c.limite),
+      });
+      if (erreurCompteur) throw erreurCompteur;
+      if (bloquee === "site") {
+        console.warn("chat-voyageurs : plafond quotidien du site atteint");
+        return repondre({ error: "Le chat a reçu beaucoup de questions aujourd'hui. Reviens demain !" }, 429);
+      }
+      if (bloquee) return repondre({ error: "Limite atteinte", limite: user ? "inscrit" : "visiteur" }, 429);
     }
 
-    return repondre({ reponse, sources });
+    // Une question sans réponse est rendue au visiteur, mais reste comptée pour le site.
+    const rendre = async () => {
+      const cles = compteurs.map((c) => c.cle).filter((c) => c !== "site");
+      if (!cles.length) return;
+      const { error } = await supabaseAdmin.rpc("chat_rendre", { p_cles: cles });
+      if (error) console.error("chat-voyageurs : question non rendue", error);
+    };
+
+    try {
+      const { blocs, fin } = await appelerClaude(cle, construireConsignes(fiches ?? []), messages);
+      const { reponse, sources } = mettreEnForme(blocs, fiches ?? []);
+
+      if (!reponse || fin === "max_tokens" || fin === "pause_turn") {
+        console.error("chat-voyageurs : réponse incomplète, fin =", fin);
+        await rendre();
+        return repondre({ error: "Je n'ai pas réussi à répondre, réessaie dans un instant" }, 502);
+      }
+      return repondre({ reponse, sources });
+    } catch (error) {
+      await rendre();
+      throw error;
+    }
   } catch (error) {
     console.error("Erreur chat-voyageurs :", error);
     return repondre({ error: "Le chat est indisponible pour le moment" }, 500);

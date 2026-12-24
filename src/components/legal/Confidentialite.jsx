@@ -3,7 +3,7 @@ import LegalPageLayout from './LegalPageLayout'
 
 export default function Confidentialite() {
   return (
-    <LegalPageLayout title="Politique de confidentialité" updatedAt="17 septembre 2026">
+    <LegalPageLayout title="Politique de confidentialité" updatedAt="24 décembre 2026">
       <p>La présente politique décrit les traitements de données personnelles mis en œuvre dans le cadre de Le Voyage Pour Tous (LVPT).</p>
       <h2>1. Responsable du traitement</h2>
       <p>Le responsable du traitement est <strong>COULIBALY GANSERE</strong>, entrepreneur individuel et éditeur de LVPT.</p>
@@ -16,6 +16,7 @@ export default function Confidentialite() {
         <li><strong>Interactions :</strong> favoris, votes, commentaires, propositions et signalements lorsqu'ils sont proposés par le service.</li>
         <li><strong>Abonnement et paiement :</strong> informations relatives au plan souscrit et à la transaction. Les coordonnées bancaires sont traitées par Stripe et ne sont pas stockées par LVPT.</li>
         <li><strong>Données techniques :</strong> informations nécessaires au fonctionnement, à la sécurité et à la prévention des abus, selon les services techniques utilisés.</li>
+        <li><strong>Assistant voyage :</strong> questions posées dans le chat, transmises à notre prestataire d'intelligence artificielle pour produire la réponse. LVPT n'enregistre pas le contenu des conversations. Pour limiter le nombre de questions par jour, un identifiant aléatoire est conservé dans votre navigateur et des compteurs anonymisés ou liés à votre compte sont conservés environ deux jours. N'indiquez pas de données personnelles ou de santé dans vos questions.</li>
         <li><strong>Communications :</strong> données nécessaires à l'envoi des emails de service et, lorsque vous y avez consenti, des communications marketing.</li>
       </ul>
       <h2>3. Finalités et bases légales</h2>
@@ -23,6 +24,7 @@ export default function Confidentialite() {
         <li><strong>Compte et fonctionnalités LVPT :</strong> exécution du contrat ou mesures précontractuelles.</li>
         <li><strong>Gestion des abonnements et paiements :</strong> exécution du contrat et obligations légales applicables.</li>
         <li><strong>Sécurité, prévention de la fraude et protection du service :</strong> intérêt légitime de l'éditeur, sous réserve des règles applicables.</li>
+        <li><strong>Assistant voyage :</strong> réponse à votre demande et, pour les limites d'utilisation, intérêt légitime de l'éditeur à protéger le service contre les abus.</li>
         <li><strong>Emails strictement nécessaires au service :</strong> exécution du contrat.</li>
         <li><strong>Newsletter et communications marketing :</strong> consentement lorsqu'il est requis.</li>
         <li><strong>Analytics et mesure d'audience non exemptés :</strong> consentement lorsqu'il est requis.</li>
@@ -38,6 +40,7 @@ export default function Confidentialite() {
         <li><strong>Stripe :</strong> paiement et gestion technique des abonnements.</li>
         <li><strong>Google :</strong> authentification Google lorsque vous choisissez cette option.</li>
         <li><strong>Resend :</strong> envoi d'emails lorsque ce service est utilisé par LVPT.</li>
+        <li><strong>Anthropic (Claude) :</strong> génération des réponses de l'assistant voyage.</li>
         <li><strong>Cloudflare Turnstile :</strong> protection contre les inscriptions automatisées et abus.</li>
         <li><strong>Google Analytics / Hotjar / Metricool :</strong> analyse et compréhension de l'utilisation du site lorsque ces outils sont activés conformément à votre consentement et aux règles applicables.</li>
       </ul>
@@ -48,7 +51,7 @@ export default function Confidentialite() {
       <p>Lorsqu'un compte est supprimé, LVPT applique les règles techniques prévues pour la suppression ou l'anonymisation du compte et la conservation éventuelle des contenus communautaires lorsque celle-ci est nécessaire au maintien des échanges.</p>
       <h2>9. Vos droits</h2>
       <p>Vous disposez, dans les conditions prévues par le RGPD, de droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Lorsque le traitement repose sur votre consentement, vous pouvez le retirer à tout moment pour l'avenir.</p>
-      <p>Vous pouvez exercer vos droits depuis les fonctionnalités disponibles dans votre compte ou en écrivant à <a href="mailto:EMAIL" className="text-coral hover:underline">EMAIL</a>.</p>
+      <p>Vous pouvez exercer vos droits depuis les fonctionnalités disponibles dans votre compte ou en écrivant à <a href="mailto:levoyagepourtous@gmail.com" className="text-coral hover:underline">levoyagepourtous@gmail.com</a>.</p>
       <p>Vous pouvez également introduire une réclamation auprès de la CNIL.</p>
       <h2>10. Cookies et technologies similaires</h2>
       <p>Les cookies et technologies similaires sont détaillés dans la <a href="/cookies" className="text-coral hover:underline">politique cookies</a>. Les outils soumis au consentement ne sont pas activés avant celui-ci lorsque le consentement est requis.</p>

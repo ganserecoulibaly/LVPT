@@ -35,7 +35,7 @@ export default function CGV() {
       <p>Lorsque la loi impose une fonctionnalité de résiliation en ligne, LVPT met à disposition le parcours permettant au consommateur d'exercer sa résiliation selon les modalités légalement requises. La résiliation en ligne ne modifie pas les règles de facturation de la période déjà commencée, sous réserve des droits légaux applicables.</p>
 
       <h2>8. Garanties et réclamations</h2>
-      <p>Les garanties légales applicables aux consommateurs demeurent applicables. Pour toute question ou réclamation, contactez <a href="mailto:EMAIL" className="text-coral hover:underline">EMAIL</a>.</p>
+      <p>Les garanties légales applicables aux consommateurs demeurent applicables. Pour toute question ou réclamation, contactez <a href="mailto:levoyagepourtous@gmail.com" className="text-coral hover:underline">levoyagepourtous@gmail.com</a>.</p>
 
       <h2>9. Ateliers</h2>
       <p>Les futurs ateliers pourront faire l'objet d'une réservation et d'un paiement spécifiques. Leurs tarifs, modalités de réservation, conditions d'annulation, de report, de remboursement et, le cas échéant, conditions liées au format de l'atelier seront présentés avant toute commande. Tant que cette offre n'est pas ouverte à la vente, aucune réservation d'atelier n'est constituée par les présentes CGV.</p>
