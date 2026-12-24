@@ -1,5 +1,5 @@
 // Edge Function "chat-voyageurs" : répond aux questions pratiques des voyageurs.
-// Sources : la table d_info_pays, sinon une recherche limitée à
+// Sources : les tables d_info_pays et d_info_compagnies, sinon une recherche limitée à
 // diplomatie.gouv.fr et uber.com (disponibilité d'Uber).
 // Secret requis : ANTHROPIC_API_KEY
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -28,12 +28,13 @@ const ALLOWED_ORIGINS = [
 type Message = { role: "user" | "assistant"; content: string };
 type Source = { titre: string; url: string; verifie_le?: string | null };
 type Fiche = {
-  pays: string;
+  pays: string; // nom de la compagnie pour une fiche de d_info_compagnies
+  compagnie?: boolean;
   rubrique: string;
   nationalite: string | null;
   contenu: Record<string, unknown>;
   source_url: string | null;
-  sources: { nom: string; url: string; ville?: string }[] | null;
+  sources: { nom: string; url: string; ville?: string; champs?: string[] }[] | null;
   verifie_le: string | null;
 };
 
@@ -100,7 +101,9 @@ async function choisirCompteurs(req: Request, idInscrit: string | null, idVisite
 function construireConsignes(fiches: Fiche[]) {
   const texteFiches = fiches
     .map((f) =>
-      `<fiche pays="${f.pays}" rubrique="${f.rubrique}" nationalite="${f.nationalite ?? "toutes"}" verifie_le="${f.verifie_le ?? "?"}">\n` +
+      (f.compagnie
+        ? `<fiche compagnie="${f.pays}" rubrique="${f.rubrique}" verifie_le="${f.verifie_le ?? "?"}">\n`
+        : `<fiche pays="${f.pays}" rubrique="${f.rubrique}" nationalite="${f.nationalite ?? "toutes"}" verifie_le="${f.verifie_le ?? "?"}">\n`) +
       `${JSON.stringify(f.contenu)}\n</fiche>`
     )
     .join("\n");
@@ -142,7 +145,7 @@ AUTRES SUJETS
 - S'il existe une fiche de la bonne rubrique pour ce pays, réponds uniquement avec elle, sans recherche et sans rien ajouter de mémoire. À une question large, donne l'essentiel de chaque champ utile, une ligne chacun, sans répéter le nom des champs. À une question précise, donne seulement ce qui la concerne. Exception pour la santé et la sécurité : si la question porte sur un lieu, une maladie ou un risque absent de la fiche, cherche sur France Diplomatie.
 - Les consignes ci-dessous complètent la fiche, ou s'appliquent sans elle.
 - Argent sur place : la monnaie, si on paie plutôt en carte ou en espèces, où retirer ou changer, les pourboires. Pas de taux de change ni de montant précis, sauf s'ils sont dans la fiche.
-- Avec un bébé : dis en une seule courte phrase quel document il lui faut à son nom, sans écrire « pièce d'identité » (par exemple « Ton bébé doit avoir sa propre carte d'identité ou son passeport. »). Hors de l'Union européenne et de l'espace Schengen, c'est son propre passeport. Sans fiche, cherche sur France Diplomatie ce qui concerne les enfants dans ce pays, puis donne quelques conseils pratiques simples. Pour les bagages et la poussette, renvoie vers la compagnie aérienne. Pour la santé, renvoie vers le pédiatre.
+- Avec un bébé : dis en une seule courte phrase quel document il lui faut à son nom, sans écrire « pièce d'identité » (par exemple « Ton bébé doit avoir sa propre carte d'identité ou son passeport. »). Hors de l'Union européenne et de l'espace Schengen, c'est son propre passeport. Sans fiche, cherche sur France Diplomatie ce qui concerne les enfants dans ce pays, puis donne quelques conseils pratiques simples. Pour les bagages et la poussette, suis la partie COMPAGNIES AÉRIENNES. Pour la santé, renvoie vers le pédiatre.
 - Santé, vaccins, sécurité : sans fiche, cherche sur France Diplomatie uniquement, ne réponds jamais de mémoire. Ne donne jamais de nom ni de dose de médicament à prendre. Pour un avis médical, la santé d'un bébé ou une grossesse, renvoie vers un médecin ou un centre de vaccination.
 - Santé : à une question large, termine en conseillant de voir un médecin ou un centre de vaccination avant le départ.
 - Sécurité : ne minimise jamais une zone déconseillée. Termine toujours en conseillant de regarder les alertes du jour sur France Diplomatie avant de partir.
@@ -164,6 +167,13 @@ AUTRES SUJETS
 - Autres infos pratiques (monnaie, transports, etc.) : tu peux donner une information générale et stable. Si tu n'es pas sûr d'un point, ne le donne pas. Pas de prix ni d'horaire inventé.
 - Hors voyage : refuse poliment en une phrase et propose ton aide pour un voyage.
 
+COMPAGNIES AÉRIENNES (bagages, XP)
+- Certaines fiches portent sur une compagnie et non sur un pays : rubriques bagages (bagages en cabine et en soute, bébé, liquides, batteries, bagage perdu ou abîmé) et xp (points d'expérience Flying Blue).
+- Bagages : si la compagnie n'est pas connue, demande « Tu voyages avec quelle compagnie ? » et rien d'autre. S'il n'y a pas de fiche pour cette compagnie, dis que tu n'as pas encore ses règles et renvoie vers son site. Ne donne jamais une règle de bagages de mémoire et n'applique pas la fiche d'une compagnie à une autre.
+- Réponds seulement à ce qui est demandé, avec les chiffres de la fiche, sans rien ajouter de mémoire. À une question large sur les bagages : la cabine, puis la soute, puis demande la destination et le tarif s'ils manquent.
+- Nombre de valises en soute : « soute_par_destination » vaut pour un départ de Paris, seulement pour les villes citées (Dakar pour le Sénégal, Le Caire pour l'Égypte). Pour toute autre ville, y compris une autre ville du même pays, dis que cela dépend du vol et du tarif, et que c'est affiché au moment de choisir le tarif. Quand tu donnes un nombre de valises, conseille de vérifier sur le billet.
+- XP : ils se gagnent avec Flying Blue. Pour une ville de « par_destination », donne ce nombre par aller simple, et le double pour un aller-retour. Sinon, donne la ligne du barème si la distance ne laisse aucun doute ; si elle est proche d'une limite, dis-le et cite les deux possibilités. Ne propose pas de prix de billet.
+
 RÈGLES
 - N'écris jamais qu'une information est « vérifiée », « pas encore vérifiée », « relue » ou « générale », et ne parle pas de « notre équipe ».
 - N'invente jamais. « Je ne sais pas » vaut mieux qu'une erreur.
@@ -174,6 +184,7 @@ RÈGLES
 FIN DE RÉPONSE
 - Si tu as utilisé une ou plusieurs fiches, termine par une dernière ligne exactement sous cette forme, avec le pays et la rubrique tels qu'écrits dans les fiches, quelle que soit la langue : FICHES: Pays1/rubrique, Pays2/rubrique
 - Si tu as donné la réponse d'une ville du champ « aeroports », ajoute cette ville telle qu'écrite dans la fiche : FICHES: Pays1/rubrique/Ville
+- Pour une fiche de compagnie, écris le nom de la compagnie à la place du pays. Pour la rubrique bagages, ajoute le nom exact de chaque champ utilisé, avec une citation par champ : FICHES: Air France/bagages/cabine, Air France/bagages/soute
 - Sinon, n'ajoute pas cette ligne.
 
 FICHES VÉRIFIÉES
@@ -244,14 +255,18 @@ function mettreEnForme(blocs: any[], fiches: Fiche[]) {
         pays === f.pays.toLowerCase() && (!rubrique || rubrique === f.rubrique)
       );
       if (!citations.length) continue;
-      // Une source rattachée à une ville ne s'affiche que pour cette ville, et remplace alors les autres.
-      const villes = citations.map((c) => c[2]).filter(Boolean);
-      const sourcesVille = (f.sources ?? []).filter((l) => l.ville && villes.includes(l.ville.toLowerCase()));
-      const sourcesPays = (f.sources ?? []).filter((l) => !l.ville);
-      const liens = sourcesVille.length
-        ? sourcesVille
-        : sourcesPays.length
-        ? sourcesPays
+      // Une source rattachée à une ville ou à des champs ne s'affiche que pour eux, et remplace alors les autres.
+      const precisions = citations.map((c) => c[2]).filter(Boolean);
+      const sourcesPrecises = (f.sources ?? []).filter((l) =>
+        (l.ville && precisions.includes(l.ville.toLowerCase())) || l.champs?.some((c) => precisions.includes(c))
+      );
+      const sourcesGenerales = (f.sources ?? []).filter((l) => !l.ville && !l.champs);
+      const liens = sourcesPrecises.length
+        ? sourcesPrecises
+        : sourcesGenerales.length
+        ? sourcesGenerales
+        : f.compagnie
+        ? (f.sources ?? []).slice(0, 1)
         : f.source_url
         ? [{ nom: `France Diplomatie : ${f.pays}`, url: f.source_url }]
         : [];
@@ -311,12 +326,32 @@ Deno.serve(async (req) => {
       return repondre({ error: `Message vide, mal formé ou de plus de ${MAX_CARACTERES} caractères` }, 400);
     }
 
-    const { data: fiches, error: erreurFiches } = await supabaseAdmin
-      .from("d_info_pays")
-      .select("pays, rubrique, nationalite, contenu, source_url, sources, verifie_le")
-      .eq("actif", true)
-      .order("pays");
+    const [{ data: fichesPays, error: erreurFiches }, { data: fichesCompagnies, error: erreurCompagnies }] =
+      await Promise.all([
+        supabaseAdmin
+          .from("d_info_pays")
+          .select("pays, rubrique, nationalite, contenu, source_url, sources, verifie_le")
+          .eq("actif", true)
+          .order("pays"),
+        supabaseAdmin
+          .from("d_info_compagnies")
+          .select("compagnie, rubrique, contenu, sources, verifie_le")
+          .eq("actif", true)
+          .order("compagnie"),
+      ]);
     if (erreurFiches) throw erreurFiches;
+    // Sans les compagnies, le chat répond encore sur les pays.
+    if (erreurCompagnies) console.error("chat-voyageurs : compagnies non lues", erreurCompagnies);
+    const fiches: Fiche[] = [
+      ...(fichesPays ?? []),
+      ...(fichesCompagnies ?? []).map((f) => ({
+        ...f,
+        pays: f.compagnie,
+        compagnie: true,
+        nationalite: null,
+        source_url: null,
+      })),
+    ];
 
     const illimite = profil?.is_admin === true || PLANS_PAYANTS.includes(profil?.abonnement ?? "");
     const compteurs = illimite ? [] : await choisirCompteurs(req, user?.id ?? null, corps?.visiteur);
@@ -343,8 +378,8 @@ Deno.serve(async (req) => {
     };
 
     try {
-      const { blocs, fin } = await appelerClaude(cle, construireConsignes(fiches ?? []), messages);
-      const { reponse, sources } = mettreEnForme(blocs, fiches ?? []);
+      const { blocs, fin } = await appelerClaude(cle, construireConsignes(fiches), messages);
+      const { reponse, sources } = mettreEnForme(blocs, fiches);
 
       if (!reponse || fin === "max_tokens" || fin === "pause_turn") {
         console.error("chat-voyageurs : réponse incomplète, fin =", fin);

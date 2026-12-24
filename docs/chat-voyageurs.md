@@ -11,7 +11,7 @@ Navigateur (ChatVoyageurs.jsx)
 Edge Function chat-voyageurs (Deno)
    ├─ identifie la personne (compte, abonnement, administrateur) via le jeton
    ├─ applique les limites quotidiennes (fonction SQL chat_consommer)
-   ├─ charge les fiches pays actives (table d_info_pays)
+   ├─ charge les fiches pays actives et compagnies (tables d_info_pays et d_info_compagnies)
    ├─ appelle l'API Anthropic (modèle Claude Haiku) avec :
    │     • des consignes qui contiennent les fiches
    │     • l'outil de recherche web, limité à diplomatie.gouv.fr et uber.com
@@ -86,7 +86,18 @@ Contenus en service :
 
 Pour ajouter une fiche : insérer une ligne avec un administrateur (la table n'est accessible qu'aux administrateurs), en renseignant `verifie_le` et au moins une source. Une source rattachée à une `ville` ne s'affiche que quand la réponse concerne cette ville.
 
-Dès qu'une fiche est utilisée, le modèle termine sa réponse par une ligne `FICHES: Pays/rubrique[/Ville]`. La fonction la retire du texte et affiche à la place les sources de la fiche sous la réponse.
+### Fiches compagnies
+
+Table `d_info_compagnies`, accessible seulement aux administrateurs : `compagnie`, `rubrique`, `contenu` (JSON), `sources` (liste de `{ nom, url, champs? }`), `verifie_le`, `actif`. Une seule fiche par couple compagnie / rubrique. Si la lecture de cette table échoue, le chat répond encore sur les pays.
+
+| Rubrique | Clés de `contenu` |
+| --- | --- |
+| `bagages` | `cabine`, `tarif_basic`, `soute`, `soute_par_destination` (départ de Paris, par ville, cabine et tarif), `flying_blue`, `bagage_en_plus`, `trop_lourd_ou_grand`, `bebe`, `poussette_cabine`, `liquides`, `batterie_externe`, `cigarette_electronique`, `bagage_manquant`, `bagage_abime`, `a_savoir` |
+| `xp` | `bareme` (par distance et cabine), `par_destination`, `tarif_economy`, `correspondance`, `statuts`, `a_savoir` |
+
+Compagnie en service : Air France. Les sources sont uniquement les pages officielles de la compagnie. Une source avec `champs` ne s'affiche que si la réponse utilise un de ces champs. Le site d'Air France refuse les lectures automatiques : la mise à jour se fait depuis un vrai navigateur.
+
+Dès qu'une fiche est utilisée, le modèle termine sa réponse par une ligne `FICHES: Pays/rubrique[/Ville]` (ou `Compagnie/rubrique[/champ]`). La fonction la retire du texte et affiche à la place les sources de la fiche sous la réponse.
 
 ## Consignes du modèle
 
