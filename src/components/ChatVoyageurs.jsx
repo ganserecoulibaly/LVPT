@@ -31,6 +31,7 @@ const CATEGORIES = [
   { emoji: '🛡️', nom: 'Sécurité', pays: ['Égypte', 'Maroc', 'Mexique'] },
   { emoji: '💶', nom: 'Argent sur place', pays: ['Sénégal', 'Japon', 'Maroc'] },
   { emoji: '👶', nom: 'Avec un bébé', pays: ['Espagne', 'Maroc', 'Portugal'] },
+  { emoji: '📱', nom: 'Téléphone et internet', pays: ['Égypte', 'Sénégal', 'Espagne'] },
 ]
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR')
