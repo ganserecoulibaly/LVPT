@@ -81,6 +81,8 @@ Contenus en service :
 | `quand_partir` | (vide) | `meilleure_periode`, `a_eviter`, `a_savoir` |
 | `fetes` | (vide) | `annee`, `dates` (une entrée par fête), `a_savoir`. À refaire chaque année |
 | `pratique` | (vide) | `langue`, `decalage_horaire`, `prises`. Le décalage de l'Égypte contient des dates 2027 |
+| `douane` | (vide) | `argent_liquide`, `alcool_tabac`, `medicaments`, `interdits`, `retour_france` |
+| `probleme` | (vide) | `urgences`, `consulat`, `passeport_vole`, `carte_volee`, `avant_de_partir` |
 
 Pour ajouter une fiche : insérer une ligne avec un administrateur (la table n'est accessible qu'aux administrateurs), en renseignant `verifie_le` et au moins une source. Une source rattachée à une `ville` ne s'affiche que quand la réponse concerne cette ville.
 
