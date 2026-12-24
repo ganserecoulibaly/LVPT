@@ -15,6 +15,9 @@ import PricingModal from './PricingModal'
 const MODE_TEST = false
 const PAGES = ['/', '/dashboard']
 
+// Variable posée par CookieConsent tant que son bandeau est affiché.
+const AU_DESSUS_DU_BANDEAU = { marginBottom: 'var(--bandeau-cookies, 0px)' }
+
 const MAX_CARACTERES = 1000
 const ECHANGES_AVANT_INVITATION = 3
 const CLE_VISITEUR = 'lvpt_chat_visiteur'
@@ -202,6 +205,7 @@ export default function ChatVoyageurs() {
         <button
           type="button"
           onClick={() => setOuvert(true)}
+          style={AU_DESSUS_DU_BANDEAU}
           className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 h-14 px-5 rounded-full bg-navy text-white font-sans text-sm font-medium shadow-lg hover:bg-navy-light transition-colors flex items-center gap-2"
         >
           <MessageCircle size={20} aria-hidden="true" />
@@ -213,7 +217,8 @@ export default function ChatVoyageurs() {
         <section
           role="dialog"
           aria-label="Assistant voyage"
-          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 sm:w-96 sm:h-[34rem] sm:max-h-[calc(100vh-3rem)] bg-white sm:rounded-2xl shadow-2xl border border-navy/10 flex flex-col overflow-hidden font-sans"
+          style={AU_DESSUS_DU_BANDEAU}
+          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 sm:w-96 sm:h-[34rem] sm:max-h-[calc(100vh-3rem-var(--bandeau-cookies,0px))] bg-white sm:rounded-2xl shadow-2xl border border-navy/10 flex flex-col overflow-hidden font-sans"
         >
           <header className="bg-navy text-white px-4 py-3 flex items-center justify-between gap-3">
             <div>

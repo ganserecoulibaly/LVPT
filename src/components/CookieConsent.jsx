@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 const STORAGE_KEY = 'lvpt_cookie_consent'
 const OPEN_SETTINGS_EVENT = 'lvpt:open-cookie-settings'
@@ -44,6 +44,21 @@ export default function CookieConsent() {
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, handleOpen)
   }, [])
 
+  // Hauteur du bandeau, pour que la bulle de chat se place au-dessus.
+  const bandeauRef = useRef(null)
+  useEffect(() => {
+    const bandeau = bandeauRef.current
+    if (!bandeau) return undefined
+    const racine = document.documentElement
+    const mesurer = () => racine.style.setProperty('--bandeau-cookies', `${bandeau.offsetHeight}px`)
+    mesurer()
+    window.addEventListener('resize', mesurer)
+    return () => {
+      window.removeEventListener('resize', mesurer)
+      racine.style.removeProperty('--bandeau-cookies')
+    }
+  }, [choice])
+
   const respond = (value) => {
     const previous = localStorage.getItem(STORAGE_KEY)
     localStorage.setItem(STORAGE_KEY, value)
@@ -65,7 +80,7 @@ export default function CookieConsent() {
   if (choice) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[1000] bg-navy text-white px-4 py-4 sm:px-6">
+    <div ref={bandeauRef} className="fixed bottom-0 left-0 right-0 z-[1000] bg-navy text-white px-4 py-4 sm:px-6">
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4">
         <p className="text-xs text-white/80 leading-relaxed flex-1">
           On utilise des cookies strictement nécessaires au fonctionnement du
