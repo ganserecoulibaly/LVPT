@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# LVPTLanding
-Landing Page for LVPT
-=======
 # Le Voyage Pour Tous
 
 Landing page pour **Le Voyage Pour Tous** — ton carnet de voyage moderne.
