@@ -5,12 +5,29 @@ alter table public.lvpt add column if not exists source_inscription text;
 
 create or replace function public.handle_new_lvpt_user()
 returns trigger language plpgsql security definer set search_path to 'public' as $function$
+declare
+  v_full text := nullif(trim(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', '')), '');
+  v_prenom text;
+  v_nom text;
 begin
+  -- Prénom / nom : champs du formulaire, sinon champs Google (given_name, family_name, full_name, name).
+  v_prenom := coalesce(
+    nullif(new.raw_user_meta_data->>'first_name', ''),
+    nullif(new.raw_user_meta_data->>'given_name', ''),
+    case when v_full is not null then split_part(v_full, ' ', 1) end
+  );
+  v_nom := coalesce(
+    nullif(new.raw_user_meta_data->>'last_name', ''),
+    nullif(new.raw_user_meta_data->>'family_name', ''),
+    case when v_full is not null and position(' ' in v_full) > 0
+         then trim(substr(v_full, position(' ' in v_full) + 1)) end
+  );
+
   insert into public.lvpt (id, nom, prenom, email, telephone, optin_newsletter, ville_depart_fav, pays_depart_fav, source_inscription)
   values (
     new.id,
-    new.raw_user_meta_data->>'last_name',
-    new.raw_user_meta_data->>'first_name',
+    v_nom,
+    v_prenom,
     new.email,
     new.raw_user_meta_data->>'phone',
     coalesce((new.raw_user_meta_data->>'newsletter_opt_in')::boolean, false),
@@ -23,5 +40,5 @@ begin
 end;
 $function$;
 
--- 13/11/2026 (migration handle_new_user_noms_google) : prénom / nom lus aussi depuis les champs
--- Google (given_name, family_name, full_name, name). Voir handle_new_lvpt_user() en base.
+-- Branchement : déclencheur on_auth_user_created_lvpt sur auth.users (après insertion).
+-- Version alignée sur la base en production le 24/12/2026.

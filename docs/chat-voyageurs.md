@@ -1,0 +1,89 @@
+# Chat voyageurs — documentation technique
+
+Bulle de chat « infos pratiques » (visa, déplacements, santé, argent…) affichée sur l'accueil pour les visiteurs et sur le tableau de bord pour les inscrits.
+
+## Vue d'ensemble
+
+```
+Navigateur (ChatVoyageurs.jsx)
+   │  supabase.functions.invoke('chat-voyageurs', { messages, visiteur })
+   ▼
+Edge Function chat-voyageurs (Deno)
+   ├─ identifie la personne (compte, abonnement, administrateur) via le jeton
+   ├─ applique les limites quotidiennes (fonction SQL chat_consommer)
+   ├─ charge les fiches pays actives (table d_info_pays)
+   ├─ appelle l'API Anthropic (modèle Claude Haiku) avec :
+   │     • des consignes qui contiennent les fiches
+   │     • l'outil de recherche web, limité à diplomatie.gouv.fr et uber.com
+   └─ renvoie { reponse, sources } (ou rend la question si l'appel échoue)
+```
+
+Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme secret de l'Edge Function.
+
+## Fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `src/components/ChatVoyageurs.jsx` | Bulle, catégories, historique, invitation à s'inscrire, gestion des erreurs 429 |
+| `supabase/functions/chat-voyageurs/index.ts` | Edge Function : consignes, limites, appel Claude, mise en forme des sources |
+| `supabase/chat_voyageurs_limites.sql` | Compteurs quotidiens et fonctions `chat_consommer` / `chat_rendre` |
+| `supabase/info_pays.sql` | Table des fiches pays, règles d'accès |
+
+## Secrets et déploiement
+
+- Secret requis : `ANTHROPIC_API_KEY` (Supabase, Edge Functions, Secrets). `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis par Supabase.
+- La fonction est déployée avec la vérification JWT activée (valeur par défaut, rien dans `config.toml`). Un visiteur sans compte envoie la clé publique du site : la fonction ne trouve alors aucun utilisateur et le traite comme visiteur.
+- Origines autorisées (CORS) : `levoyagepourtous.com`, `www.levoyagepourtous.com` et `localhost:5173`. Pour un autre domaine, modifier `ALLOWED_ORIGINS`.
+- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 12) au 24/12/2026.
+
+## Réglages dans le code
+
+Dans `index.ts` :
+
+| Constante | Valeur | Effet |
+| --- | --- | --- |
+| `MODE_TEST` | `false` | À `true`, seul un administrateur peut utiliser le chat |
+| `LIMITE_VISITEUR` | 5 | Questions par jour pour un visiteur (par navigateur) |
+| `LIMITE_INSCRIT` | 15 | Questions par jour pour un inscrit gratuit |
+| `LIMITE_PAR_IP` | 30 | Questions par jour derrière une même connexion (visiteurs) |
+| `LIMITE_SITE` | 300 | Plafond quotidien du site (visiteurs et inscrits gratuits) |
+| `PLANS_PAYANTS` | `occasional`, `frequent` | Abonnés sans limite (comme les administrateurs) |
+| `MODELE` | `claude-haiku-5-5` | Modèle utilisé |
+| `MAX_MESSAGES` / `MAX_CARACTERES` | 20 / 1000 | Historique envoyé et longueur d'une question |
+
+Dans `ChatVoyageurs.jsx` : `MODE_TEST` (à garder identique à celui de la fonction), `PAGES` (`/` et `/dashboard`), `CATEGORIES` (boutons et pays proposés), `ECHANGES_AVANT_INVITATION`.
+
+## Limites quotidiennes
+
+- Les compteurs sont dans une table dédiée, remise à zéro chaque jour à minuit (heure de Paris), avec purge des lignes de plus de 2 jours.
+- Clés de compteur : `inscrit:<id>`, `visiteur:<identifiant du navigateur>`, `ip:<empreinte>`, `site`.
+- **L'adresse IP n'est jamais enregistrée** : seule une empreinte, recalculée chaque jour avec un secret différent, sert de clé.
+- Une question est comptée avant l'appel à Claude. Si l'appel échoue, `chat_rendre` la rend à la personne (elle reste comptée pour le plafond du site).
+- Les deux fonctions SQL ne sont exécutables que par la clé de service.
+
+## Fiches pays
+
+La fonction injecte dans les consignes toutes les fiches actives. Le modèle doit répondre uniquement avec la fiche quand elle existe, et ne chercher sur le web que sinon.
+
+Colonnes : `pays`, `rubrique`, `nationalite` (null si valable pour tous), `contenu` (JSON), `source_url`, `sources` (liste de `{ nom, url, ville? }`), `verifie_le`, `actif`. Une seule fiche par couple pays / rubrique / nationalité.
+
+Contenus en service :
+
+| Rubrique | Nationalité | Clés de `contenu` |
+| --- | --- | --- |
+| `formalites` | `française` | `visa`, `duree`, `passeport`, `carte_identite`, `long_sejour`, et selon le pays `prix_visa`, `a_savoir` |
+| `se_deplacer` | (vide) | `applis`, `taxis`, `en_ville`, `entre_villes`, `location_voiture`, et `aeroport` (texte) ou `aeroports` (une entrée par ville) |
+
+Pour ajouter une fiche : insérer une ligne avec un administrateur (la table n'est accessible qu'aux administrateurs), en renseignant `verifie_le` et au moins une source. Une source rattachée à une `ville` ne s'affiche que quand la réponse concerne cette ville.
+
+Dès qu'une fiche est utilisée, le modèle termine sa réponse par une ligne `FICHES: Pays/rubrique[/Ville]`. La fonction la retire du texte et affiche à la place les sources de la fiche sous la réponse.
+
+## Consignes du modèle
+
+Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du visiteur, 120 mots maximum, formalités pour un Français par défaut, règles pour les mineurs, les bébés, la santé (France Diplomatie uniquement), Uber et les déplacements, refus des sujets hors voyage. Toute modification demande un redéploiement de la fonction.
+
+## Confidentialité
+
+- Le texte des questions n'est pas enregistré par LVPT. Il est envoyé à Anthropic pour produire la réponse.
+- Seuls les compteurs (clé, jour, nombre) sont stockés.
+- Le chat se base sur des informations publiques : il ne remplace pas les sources officielles, ce que ses réponses rappellent en cas de doute.

@@ -85,7 +85,7 @@ src/
 │   ├── PageDecouvrir.jsx   # Page publique /decouvrir
 │   ├── FlightHotelSearch.jsx  # Formulaire vol / hébergement (Web3Forms + ntfy)
 │   ├── AuthModal.jsx       # Inscription / connexion (e-mail, Google, Turnstile)
-│   ├── ChatVoyageurs.jsx   # Assistant IA (phase de test, visible par l'admin)
+│   ├── ChatVoyageurs.jsx   # Bulle de chat « infos pratiques » (accueil et tableau de bord)
 │   ├── atelier/            # Ateliers : liste, détail, confirmation de paiement
 │   ├── legal/              # Pages légales + mise en page partagée
 │   ├── attribution.js      # Provenance du visiteur (utm / referrer), soumise au consentement
@@ -94,12 +94,13 @@ src/
 ├── data/                   # Données statiques (aéroports, visas, météo, prises, urgences, guide…)
 └── services/stripe.js      # Appels aux fonctions de paiement
 
+docs/chat-voyageurs.md      # Documentation technique du chat voyageurs
 api/share/voyage-commun.js  # Fonction Vercel : aperçu de lien (Open Graph) des posts du Comptoir
 vercel.json                 # Redirige les robots (WhatsApp, Facebook, X…) vers api/share ; sinon SPA
 
 supabase/
 ├── config.toml
-├── *.sql                   # Scripts SQL (permissions d'édition, notifications, source d'inscription)
+├── *.sql                   # Scripts SQL (permissions d'édition, notifications, inscription, chat voyageurs)
 └── functions/              # Edge Functions (voir ci-dessous) + _shared/
 ```
 
@@ -116,7 +117,7 @@ supabase/
 | `atelier-date-choisie` | Enregistre la date Calendly d'un atelier payé et notifie l'admin | Connecté |
 | `nouvelle-inscription` | Notification (ntfy) à chaque inscription | Webhook |
 | `notify-recherche` | Notification (ntfy) à chaque demande vol / hébergement, avec la provenance ; validation stricte et limite d'envois | Public (`verify_jwt: false`) |
-| `chat-voyageurs` | Assistant IA : répond d'abord avec les fiches pays de la base, sinon recherche limitée à diplomatie.gouv.fr et uber.com ; répond dans la langue du visiteur | Connecté |
+| `chat-voyageurs` | Assistant IA : répond d'abord avec les fiches pays de la base, sinon recherche limitée à diplomatie.gouv.fr et uber.com ; répond dans la langue du visiteur ; limites quotidiennes par visiteur, inscrit et site | Public (visiteurs et inscrits) |
 | `delete-account` | Suppression du compte et des données | Connecté |
 
 ## Base de données (Supabase)
@@ -127,6 +128,10 @@ supabase/
   - une vue « itinéraire vedette » : un itinéraire (≥ 5 étapes, le plus récent, tirage au hasard à date égale), **jour 1 uniquement** ;
   - une vue « posts vedettes » : le dernier post modéré pour chaque catégorie (Conseil, Bon plan, Arnaque).
 - **Provenance** : la source d'inscription (utm / referrer, après consentement) est enregistrée avec le profil.
+
+## Chat voyageurs
+
+Bulle de chat d'informations pratiques (formalités, déplacements, santé, argent sur place), ouverte aux visiteurs et aux inscrits. Elle répond d'abord avec des fiches pays vérifiées stockées en base, puis, à défaut, avec une recherche web limitée à France Diplomatie et Uber. Des limites quotidiennes s'appliquent (visiteur, inscrit gratuit, plafond du site) ; les abonnés payants n'en ont pas. L'adresse IP n'est jamais enregistrée. Le détail (réglages, limites, format des fiches, déploiement) est dans [`docs/chat-voyageurs.md`](docs/chat-voyageurs.md).
 
 ## Intégrations et conformité
 
