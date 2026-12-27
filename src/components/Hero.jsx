@@ -1,7 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BookOpen, Gift } from "lucide-react";
+import AuthModal from './AuthModal'
 
 export default function Hero() {
+  const [showSignup, setShowSignup] = useState(false)
+
   return (
     <section className="min-h-screen bg-cream flex items-center pt-20">
       <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
@@ -60,7 +63,9 @@ export default function Hero() {
                 <path d="M12 19V5M5 12l7-7 7 7"/>
               </svg>
             </a>
-            <a href="#services" className="btn-ghost">Découvrir les modules</a>
+            <button type="button" onClick={() => setShowSignup(true)} className="btn-ghost justify-center whitespace-nowrap">
+              Créer mon compte gratuit
+            </button>
           </div>
 
           {/* Social proof */}
@@ -141,6 +146,8 @@ export default function Hero() {
         </div>
 
       </div>
+
+      {showSignup && <AuthModal onClose={() => setShowSignup(false)} initialMode="signup" />}
     </section>
   )
 }

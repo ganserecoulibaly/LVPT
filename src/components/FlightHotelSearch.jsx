@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import AirportAutocomplete from './AirportAutocomplete'
 import { supabase } from './supabaseClient'
 import { sourceInscription } from './attribution'
+import AuthModal from './AuthModal'
 
 // Clé Web3Forms définie dans le fichier .env (VITE_WEB3FORMS_KEY)
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
@@ -46,6 +47,7 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
   const [form, setForm] = useState(emptyForm)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [showModal, setShowModal] = useState(false)
+  const [showSignup, setShowSignup] = useState(false) // inscription proposée aux visiteurs
 
   // Pré-remplit prénom/nom/email/téléphone depuis le profil connecté quand
   // le formulaire est affiché à un utilisateur déjà loggé — évite de lui
@@ -135,6 +137,16 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
             </p>
             <p className="font-sans text-xl font-bold text-coral/70 mt-2">
                100% gratuit, sans inscription
+            </p>
+            <p className="font-sans text-sm text-navy/60 mt-3">
+              Envie d'aller plus loin ?{' '}
+              <button
+                type="button"
+                onClick={() => setShowSignup(true)}
+                className="text-coral font-medium underline underline-offset-2 hover:text-coral/80 transition-colors"
+              >
+                Crée ton compte gratuit
+              </button>
             </p>
           </div>
         )}
@@ -328,8 +340,13 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
       </div>
 
       {showModal && (
-        <ConfirmationModal onClose={() => setShowModal(false)} />
+        <ConfirmationModal
+          onClose={() => setShowModal(false)}
+          onSignup={hideIntro ? null : () => { setShowModal(false); setShowSignup(true) }}
+        />
       )}
+
+      {showSignup && <AuthModal onClose={() => setShowSignup(false)} initialMode="signup" />}
     </section>
   )
 }
@@ -359,7 +376,7 @@ function SearchButton({ label, sending }) {
   )
 }
 
-function ConfirmationModal({ onClose }) {
+function ConfirmationModal({ onClose, onSignup }) {
   return (
     <div
       className="fixed inset-0 bg-navy/40 flex items-center justify-center px-6 z-50"
@@ -381,9 +398,23 @@ function ConfirmationModal({ onClose }) {
         <p className="font-sans text-navy/60 text-sm mb-6">
           On revient vers toi très vite avec les meilleures options pour ton voyage.
         </p>
-        <button onClick={onClose} className="btn-primary justify-center w-full">
-          Parfait, merci !
-        </button>
+        {onSignup ? (
+          <>
+            <p className="font-sans text-navy/70 text-sm mb-4">
+              Crée un compte gratuit pour accéder aux itinéraires, au Comptoir et au Spa &amp; bien-être.
+            </p>
+            <button onClick={onSignup} className="btn-primary justify-center w-full mb-3">
+              Créer mon compte gratuit
+            </button>
+            <button onClick={onClose} className="font-sans text-navy/50 text-sm hover:text-navy transition-colors">
+              Non merci, c'est tout bon
+            </button>
+          </>
+        ) : (
+          <button onClick={onClose} className="btn-primary justify-center w-full">
+            Parfait, merci !
+          </button>
+        )}
       </div>
     </div>
   )
