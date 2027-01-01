@@ -208,7 +208,7 @@ export default function PageDecouvrir() {
                       <p className="font-sans text-xs uppercase tracking-wider text-navy/50">{e.heure}</p>
                     )}
                     <p className="font-sans text-navy font-medium">{e.nom_etape}</p>
-                    {e.lieu && <p className="font-sans text-sm text-navy/60">{e.lieu}</p>}
+                    {e.lieu && e.lieu.trim().toLowerCase() !== (e.nom_etape || '').trim().toLowerCase() && <p className="font-sans text-sm text-navy/60">{e.lieu}</p>}
                   </div>
                 </li>
               ))}
