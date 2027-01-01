@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { RUBRIQUES, lignes, lireAeroports, lireAnnee, lireNumeros, listeDepart, phrases, premierePhrase, resumer } from '../../data/fichesPays'
 import { trouverDestination } from '../../data/destinationsChat'
-import { chargerFiche, ouvrirChat, paysFixe } from './paysDuMonde'
+import { chargerFiche, ouvrirChat, paysFixe, signalerPays } from './paysDuMonde'
 import PagePays, { Haut, useConnecte, useMeta } from './PagePays'
 
 // Page /pays/:slug. Tout vient de la table d_info_pays : une rubrique absente ne s'affiche pas,
@@ -436,6 +436,11 @@ export default function FichePays() {
   }, [slug])
 
   const { fiche } = etat
+  useEffect(() => {
+    if (!fiche) return undefined
+    signalerPays(fiche.pays)
+    return () => signalerPays(null)
+  }, [fiche])
   useMeta(
     fiche && `${fiche.pays} : visa, argent, santé, transports — Le Voyage Pour Tous`,
     fiche && `${fiche.pays} : visa et passeport, argent sur place, vaccins, sécurité, transports et numéros d'urgence. Les infos pratiques à connaître avant de partir.`,

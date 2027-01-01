@@ -58,6 +58,9 @@ export async function chargerFiche(slug) {
 /** Ouvre la bulle du chat voyageurs (écouté par ChatVoyageurs). */
 export const ouvrirChat = () => window.dispatchEvent(new Event('lvpt:ouvrir-chat'))
 
+/** Indique au chat le pays de la fiche affichée, ou null quand on la quitte. */
+export const signalerPays = (pays) => window.dispatchEvent(new CustomEvent('lvpt:pays-page', { detail: pays }))
+
 /** Pays d'un vol enregistré : « Dakar », « Marrakech », « NRT »… -> sa fiche, ou null. */
 export async function ficheDuVol(arrivee) {
   const voulu = normaliser(arrivee ?? '')

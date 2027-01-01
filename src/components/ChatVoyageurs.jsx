@@ -34,6 +34,18 @@ const CATEGORIES = [
   { emoji: '💶', nom: 'Argent sur place', pays: ['Sénégal', 'Égypte', 'Espagne'] },
 ]
 
+// Question posée depuis une fiche pays : le chat reçoit le pays de la page avec elle, sans que le visiteur le voie.
+// Une seule fois tant que la page ne change pas, et jamais si la question dépasse alors la longueur permise.
+function pourLeChat(messages) {
+  let page = null
+  return messages.map(({ role, content, page: p }) => {
+    if (role !== 'user') return { role, content }
+    const note = p && p !== page ? `\n\n(Je regarde la page « ${p} » du site. Si ma question parle d'un autre pays ou d'un autre lieu, ne tiens pas compte de cette page.)` : ''
+    page = p ?? page
+    return { role, content: content.length + note.length <= MAX_CARACTERES ? content + note : content }
+  })
+}
+
 const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR')
 
 // Identifiant aléatoire du navigateur, pour compter les questions d'un visiteur sans compte.
@@ -97,7 +109,7 @@ export default function ChatVoyageurs() {
   const navigate = useNavigate()
   const [autorise, setAutorise] = useState(!MODE_TEST)
   const [ouvert, setOuvert] = useState(false)
-  const [messages, setMessages] = useState([]) // { role, content, sources?, vol?, itineraires? }
+  const [messages, setMessages] = useState([]) // { role, content, page?, sources?, vol?, itineraires? }
   const [saisie, setSaisie] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
@@ -108,6 +120,7 @@ export default function ChatVoyageurs() {
   const [choix, setChoix] = useState(true) // les catégories sont affichées
   const [limite, setLimite] = useState(null) // 'visiteur' | 'inscrit'
   const [lignesComptoir, setLignesComptoir] = useState(null) // posts du Comptoir par pays
+  const [paysPage, setPaysPage] = useState(null) // pays de la fiche ouverte
   const champRef = useRef(null)
   const filRef = useRef(null)
 
@@ -144,8 +157,13 @@ export default function ChatVoyageurs() {
 
   useEffect(() => {
     const ouvrir = () => setOuvert(true)
+    const changerPays = (e) => setPaysPage(e.detail)
     window.addEventListener('lvpt:ouvrir-chat', ouvrir)
-    return () => window.removeEventListener('lvpt:ouvrir-chat', ouvrir)
+    window.addEventListener('lvpt:pays-page', changerPays)
+    return () => {
+      window.removeEventListener('lvpt:ouvrir-chat', ouvrir)
+      window.removeEventListener('lvpt:pays-page', changerPays)
+    }
   }, [])
 
   useEffect(() => {
@@ -185,7 +203,7 @@ export default function ChatVoyageurs() {
     }
 
     const avant = messages
-    const suite = [...avant, { role: 'user', content: question }]
+    const suite = [...avant, { role: 'user', content: question, page: paysPage }]
     setMessages(suite)
     setSaisie('')
     setCategorie(null)
@@ -196,7 +214,7 @@ export default function ChatVoyageurs() {
     let probleme = null
     try {
       const { data, error } = await supabase.functions.invoke('chat-voyageurs', {
-        body: { messages: suite.map(({ role, content }) => ({ role, content })), visiteur: lireVisiteur() },
+        body: { messages: pourLeChat(suite), visiteur: lireVisiteur() },
       })
       if (error) probleme = await lireErreur(error)
       else if (!data?.reponse) probleme = { texte: 'Je n\'ai pas réussi à répondre. Réessaie dans un instant.' }
@@ -371,7 +389,7 @@ export default function ChatVoyageurs() {
                   {categorie.emoji} {categorie.nom} : pour quel pays ?
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {categorie.pays.map((p) => <Puce key={p} onClick={() => envoyer(p)}>{p}</Puce>)}
+                  {[...new Set([paysPage, ...categorie.pays])].filter(Boolean).map((p) => <Puce key={p} onClick={() => envoyer(p)}>{p}</Puce>)}
                 </div>
               </div>
             )}

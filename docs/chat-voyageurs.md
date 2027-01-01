@@ -2,6 +2,8 @@
 
 Bulle de chat « infos pratiques » (visa, déplacements, santé, argent…) affichée sur l'accueil et la page `/decouvrir` pour les visiteurs et sur le tableau de bord pour les inscrits.
 
+Sur une fiche `/pays/…`, le pays de la page est joint à la question (`pourLeChat` dans `ChatVoyageurs.jsx`), sans être affiché au visiteur. Sans pays reconnu, le chat reçoit seulement la liste des pays qui ont une fiche : il demande le pays, ou nomme celui du lieu cité et la question est alors reposée avec ses fiches.
+
 ## Vue d'ensemble
 
 ```
