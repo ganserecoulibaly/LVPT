@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import Sidebar from './Sidebar'
 import PageHeader from './PageHeader'
@@ -151,6 +151,7 @@ function PostCard({ post, categorie, authorName, score, isFavorite, onToggleFavo
 
 export default function VoyageCommun() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const [user, setUser] = useState(null)
   const [isAdmin, setIsAdmin] = useState(false)
   const [currentPlan, setCurrentPlan] = useState('free')
@@ -175,7 +176,7 @@ export default function VoyageCommun() {
   const [filterMeta, setFilterMeta] = useState([])
 
   const [selectedCategorie, setSelectedCategorie] = useState('')
-  const [selectedPays, setSelectedPays] = useState('')
+  const [selectedPays, setSelectedPays] = useState(searchParams.get('pays') || '') // ?pays= : lien du chat voyageurs
   const [selectedVille, setSelectedVille] = useState('')
   const [sort, setSort] = useState('recent')
   const [search, setSearch] = useState('')

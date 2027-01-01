@@ -62,7 +62,7 @@ const CAPITALES = {
   'Berlin (BER)': ['allemagne', 'germany'],
   'Genève (GVA)': ['suisse', 'switzerland'],
   'Vienne (VIE)': ['autriche', 'austria'],
-  'Prague (PRG)': ['republique tcheque', 'tchequie', 'czech republic'],
+  'Prague (PRG)': ['republique tcheque', 'tchequie', 'prague', 'czech republic'],
   'Budapest (BUD)': ['hongrie', 'hungary'],
   'Varsovie (WAW)': ['pologne', 'poland'],
   'Zagreb (ZAG)': ['croatie', 'croatia'],
@@ -110,6 +110,17 @@ const CAPITALES = {
   'Wellington (WLG)': ['nouvelle zelande', 'new zealand'],
 }
 
+// Pays des villes ci-dessus, tels qu'écrits dans le Comptoir.
+const PAYS_DES_VILLES = {
+  'Égypte': ['CAI', 'HRG', 'LXR', 'SSH'],
+  'Sénégal': ['DSS', 'CSK'],
+  'Espagne': ['MAD', 'BCN', 'AGP', 'VLC', 'SVQ', 'PMI', 'ALC', 'IBZ', 'BIO', 'TFS', 'TFN'],
+  'Maroc': ['RAK', 'CMN'],
+  'États-Unis': ['JFK'],
+  'Turquie': ['IST'],
+  'Émirats arabes unis': ['DXB'],
+}
+
 // Papiers volés, accident, agression… : ce n'est pas le moment de proposer un billet.
 const PROBLEME = /\b(m a vole|ont vole|vole (mon|ma|mes)|vole[es]? (a|au|en)|perdu|perte|accident|agress\w*|bless\w*|hopital|urgence|arnaqu\w*|stolen|lost)\b/
 
@@ -132,16 +143,36 @@ function chercher(phrase, noms) {
   return trouve?.destination ?? null
 }
 
+// Dernière destination citée, en remontant les questions.
+function derniereDestination(questions) {
+  for (const phrase of questions.map(normaliser).reverse()) {
+    const destination = chercher(phrase, VILLES) ?? chercher(phrase, CAPITALES)
+    if (destination) return destination
+  }
+  return null
+}
+
 /**
  * @param {string[]} questions questions du visiteur, de la plus ancienne à la plus récente
  * @returns {string|null} par exemple « Dakar (DSS) », ou null s'il n'y a rien à proposer
  */
 export function trouverDestination(questions) {
-  const phrases = questions.map(normaliser).reverse()
-  if (!phrases.length || PROBLEME.test(phrases[0])) return null
-  for (const phrase of phrases) {
-    const destination = chercher(phrase, VILLES) ?? chercher(phrase, CAPITALES)
-    if (destination) return destination
-  }
-  return null
+  const derniere = questions[questions.length - 1]
+  if (!derniere || PROBLEME.test(normaliser(derniere))) return null
+  return derniereDestination(questions)
+}
+
+/** Nom normalisé du pays dont on parle (« egypte »), ou null. */
+function trouverPays(questions) {
+  const destination = derniereDestination(questions)
+  if (!destination) return null
+  const code = destination.slice(-4, -1)
+  const pays = Object.keys(PAYS_DES_VILLES).find((p) => PAYS_DES_VILLES[p].includes(code))
+  return pays ? normaliser(pays) : CAPITALES[destination][0]
+}
+
+/** Ligne du Comptoir ({ pays, nb_posts, titre }) du pays dont on parle, ou null. */
+export function trouverComptoir(questions, lignes) {
+  const pays = trouverPays(questions)
+  return lignes.find((l) => normaliser(l.pays) === pays) ?? null
 }

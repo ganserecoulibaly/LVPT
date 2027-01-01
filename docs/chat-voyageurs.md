@@ -116,3 +116,10 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 - Pas de bouton après une question sur un vol de papiers, une perte, un accident, une urgence.
 - Visiteur : formulaire de `/decouvrir` déplié. Personne connectée : même formulaire dans le tableau de bord. La destination passe par `location.state.destinationVol`.
 - Pour un nouveau pays, l'ajouter dans `destinationsChat.js`.
+
+## Message du Comptoir
+
+- Après 3 réponses, remplace l'invitation générale si le pays dont on parle a des posts (vue `v_public_comptoir_pays`, script `supabase/v_public_comptoir_pays.sql`).
+- La vue est lisible sans compte : pays, nombre de posts, titre du plus récent. Posts d'un admin ou modérés seulement, sans « Monde ».
+- Visiteur : inscription, puis arrivée sur `/voyage-commun?pays=…` (`returnTo.js`). Personne connectée : lien direct.
+- Pas de post pour le pays, ou vue indisponible : invitation générale.

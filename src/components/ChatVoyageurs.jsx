@@ -5,7 +5,8 @@ import { MessageCircle, Send, X } from 'lucide-react'
 import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
 import PricingModal from './PricingModal'
-import { trouverDestination } from '../data/destinationsChat'
+import { saveReturnTo } from './returnTo'
+import { trouverComptoir, trouverDestination } from '../data/destinationsChat'
 
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
 // Affichée sur l'accueil et /decouvrir pour les visiteurs, et sur le tableau de
@@ -105,6 +106,7 @@ export default function ChatVoyageurs() {
   const [categorie, setCategorie] = useState(null)
   const [choix, setChoix] = useState(true) // les catégories sont affichées
   const [limite, setLimite] = useState(null) // 'visiteur' | 'inscrit'
+  const [lignesComptoir, setLignesComptoir] = useState(null) // posts du Comptoir par pays
   const champRef = useRef(null)
   const filRef = useRef(null)
 
@@ -146,9 +148,19 @@ export default function ChatVoyageurs() {
     return () => window.removeEventListener('keydown', surTouche)
   }, [ouvert])
 
+  const nbReponses = messages.filter((m) => m.role === 'assistant').length
+  const invitation = nbReponses >= ECHANGES_AVANT_INVITATION
+
+  // Nombre de posts par pays (vue publique). Si elle ne répond pas, l'invitation générale reste.
+  useEffect(() => {
+    if (!invitation || lignesComptoir) return
+    supabase.from('v_public_comptoir_pays').select('pays, nb_posts, titre')
+      .then(({ data, error }) => setLignesComptoir(error ? [] : data ?? []))
+  }, [invitation, lignesComptoir])
+
   useEffect(() => {
     if (filRef.current) filRef.current.scrollTop = filRef.current.scrollHeight
-  }, [messages, envoi, erreur, ouvert, categorie, choix, limite])
+  }, [messages, envoi, erreur, ouvert, categorie, choix, limite, lignesComptoir])
 
   if (!autorise || !surLaPage) return null
 
@@ -219,7 +231,22 @@ export default function ChatVoyageurs() {
     champRef.current?.focus()
   }
 
-  const nbReponses = messages.filter((m) => m.role === 'assistant').length
+  const comptoir = invitation && lignesComptoir
+    ? trouverComptoir(messages.filter((m) => m.role === 'user').map((m) => m.content), lignesComptoir)
+    : null
+
+  // Visiteur : après son inscription, il arrive sur les posts du pays.
+  const ouvrirComptoir = () => {
+    const chemin = `/voyage-commun?pays=${encodeURIComponent(comptoir.pays)}`
+    window.gtag?.('event', 'chat_comptoir', { pays: comptoir.pays })
+    if (connecte) {
+      setOuvert(false)
+      navigate(chemin)
+    } else {
+      saveReturnTo(chemin)
+      setInscription(true)
+    }
+  }
 
   return createPortal(
     <>
@@ -334,7 +361,24 @@ export default function ChatVoyageurs() {
               </div>
             )}
 
-            {!connecte && !envoi && (limite === 'visiteur' || nbReponses >= ECHANGES_AVANT_INVITATION) && (
+            {comptoir && !limite && !envoi && (
+              <div className="border border-coral/40 rounded-2xl px-4 py-3">
+                <p>
+                  <span aria-hidden="true">💬</span> {comptoir.pays} : {comptoir.nb_posts > 1
+                    ? `${comptoir.nb_posts} conseils à lire, dont « ${comptoir.titre} ».`
+                    : `un conseil à lire, « ${comptoir.titre} ».`}
+                </p>
+                <button
+                  type="button"
+                  onClick={ouvrirComptoir}
+                  className="mt-2 font-medium text-coral underline underline-offset-4"
+                >
+                  {connecte ? 'Voir les conseils' : 'Les lire avec un compte gratuit'}
+                </button>
+              </div>
+            )}
+
+            {!connecte && !envoi && (limite === 'visiteur' || (invitation && lignesComptoir && !comptoir)) && (
               <div className="border border-coral/40 rounded-2xl px-4 py-3">
                 <p>
                   {limite === 'visiteur'

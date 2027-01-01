@@ -10,6 +10,8 @@ const TTL_MS = 24 * 60 * 60 * 1000
 // Seuls les liens partageables sont mémorisés, pas n'importe quelle page.
 export function isShareablePath(path) {
   return /^\/(voyage-commun|itineraires)\/[^/]+$/.test(path)
+    // Comptoir filtré sur un pays, depuis le chat voyageurs.
+    || /^\/voyage-commun\?pays=[^/&]+$/.test(path)
 }
 
 export function saveReturnTo(path) {
