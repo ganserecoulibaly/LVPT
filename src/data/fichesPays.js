@@ -8,7 +8,7 @@ export const normaliser = (texte) =>
 export const RUBRIQUES = {
   formalites: { titre: 'Visa et papiers', champs: { visa: 'Visa', prix_visa: 'Prix du visa', duree: 'Durée', passeport: 'Passeport', carte_identite: "Carte d'identité", long_sejour: 'Long séjour', a_savoir: 'À savoir' } },
   quand_partir: { titre: 'Quand partir', champs: { meilleure_periode: 'Meilleure période', a_eviter: 'À éviter', a_savoir: 'À savoir' } },
-  fetes: { titre: 'Fêtes', champs: {} },
+  fetes: { titre: 'Fêtes', champs: { annee: 'Année', a_savoir: 'À savoir' } },
   argent: { titre: 'Argent sur place', champs: { monnaie: 'Monnaie', carte_ou_especes: 'Carte ou espèces', retrait_change: 'Retraits et change', pourboire: 'Pourboire', a_savoir: 'À savoir' } },
   se_deplacer: { titre: 'Se déplacer', champs: { aeroport: "Depuis l'aéroport", taxis: 'Taxis', applis: 'Applis', en_ville: 'En ville', entre_villes: 'Entre les villes', location_voiture: 'Louer une voiture' } },
   sante: { titre: 'Santé et vaccins', champs: { vaccins_obligatoires: 'Vaccins obligatoires', vaccins_conseilles: 'Vaccins conseillés', paludisme: 'Paludisme', moustiques: 'Moustiques', eau_repas: 'Eau et repas', assurance: 'Assurance', fievre: 'Fièvre', urgence: 'Urgence' } },

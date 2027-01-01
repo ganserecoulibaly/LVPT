@@ -6,7 +6,7 @@ import { PAYS, chargerPays, nomsDe, ouvrirChat, paysFixe } from './paysDuMonde'
 import './pays.css'
 
 // Globe de /decouvrir : on tape un pays ou une ville, le globe y va et l'essentiel s'affiche.
-// Dessin : cobe (MIT). Sans WebGL, la recherche et le texte marchent quand même.
+// Dessin : cobe (MIT). Sans WebGL, le contour du pays remplace le globe.
 
 const PARIS = [48.86, 2.35]
 // Boutons sous le globe : 3 au maximum, dans cet ordre, s'ils ont une fiche.
@@ -16,6 +16,14 @@ const COURANTS = new Set(['MA', 'TN', 'DZ', 'IT', 'PT', 'GR', 'GB', 'US', 'JP', 
 const angle = ([lat, lng]) => [Math.PI * 1.5 - (lng * Math.PI) / 180, (lat * Math.PI) / 180]
 const rvb = (r, v, b) => [r / 255, v / 255, b / 255]
 const doux = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2)
+const avecWebGL = () => {
+  try {
+    const c = document.createElement('canvas')
+    return Boolean(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function chercher(texte, avecFiche, villes) {
@@ -39,6 +47,8 @@ export default function GlobePays() {
   const [saisie, setSaisie] = useState('')
   const [rang, setRang] = useState(0)
   const [ouvert, setOuvert] = useState(false)
+  const [sansGlobe, setSansGlobe] = useState(false)
+  const [contour, setContour] = useState(null)
   const toile = useRef(null)
   const pin = useRef(null)
   const auto = useRef(true)
@@ -84,6 +94,18 @@ export default function GlobePays() {
   }, [raccourcis])
 
   useEffect(() => {
+    if (!sansGlobe) return undefined
+    let annule = false
+    setContour(null)
+    fetch(`/formes-pays/${choisi.iso}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((f) => { if (!annule) setContour(f) })
+      .catch(() => {})
+    return () => { annule = true }
+  }, [sansGlobe, choisi])
+
+  useEffect(() => {
+    if (!avecWebGL()) { setSansGlobe(true); return undefined }
     const c = toile.current
     let globe = null
     let image = 0
@@ -117,7 +139,7 @@ export default function GlobePays() {
         image = requestAnimationFrame(dessiner)
       }
       image = requestAnimationFrame(dessiner)
-    }).catch((e) => console.error('Globe non affiché', e))
+    }).catch((e) => { console.error('Globe non affiché', e); if (!fini) setSansGlobe(true) })
     return () => { fini = true; cancelAnimationFrame(image); oeil.disconnect(); globe?.destroy() }
   }, [])
 
@@ -194,8 +216,19 @@ export default function GlobePays() {
         </div>
 
         <div className="fp-scene">
-          <canvas ref={toile} aria-hidden="true" onPointerDown={saisir} onPointerMove={tourner} onPointerUp={lacher} onPointerCancel={lacher} />
-          <span ref={pin} className="fp-pin" aria-hidden="true">{choisi.nom}</span>
+          {!sansGlobe && (
+            <>
+              <canvas ref={toile} aria-hidden="true" onPointerDown={saisir} onPointerMove={tourner} onPointerUp={lacher} onPointerCancel={lacher} />
+              <span ref={pin} className="fp-pin" aria-hidden="true">{choisi.nom}</span>
+            </>
+          )}
+          {contour && (
+            <svg key={choisi.iso} className="fp-contour" viewBox={`0 0 300 ${contour.h + 120}`} aria-hidden="true">
+              <path d={contour.d} fill="#e8735a" />
+              <circle cx={contour.x} cy={contour.y} r="9" fill="none" stroke="#fff" strokeWidth="2" />
+              <circle cx={contour.x} cy={contour.y} r="4" fill="#fff" />
+            </svg>
+          )}
         </div>
       </div>
     </div>
