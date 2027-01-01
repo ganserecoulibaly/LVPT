@@ -34,7 +34,7 @@ Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme
 - Secret requis : `ANTHROPIC_API_KEY` (Supabase, Edge Functions, Secrets). `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis par Supabase.
 - La fonction est déployée avec la vérification JWT activée (valeur par défaut, rien dans `config.toml`). Un visiteur sans compte envoie la clé publique du site : la fonction ne trouve alors aucun utilisateur et le traite comme visiteur.
 - Origines autorisées (CORS) : `levoyagepourtous.com`, `www.levoyagepourtous.com` et `localhost:5173`. Pour un autre domaine, modifier `ALLOWED_ORIGINS`.
-- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 20) au 01/01/2027.
+- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 21) au 01/01/2027.
 
 ## Réglages dans le code
 
@@ -129,3 +129,12 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 - Reconnue dans la page (`demandeItineraire`), sans appel à Claude. Claude ne rédige pas de programme.
 - Visiteur : encadré affiché tout de suite sous la réponse (3 derniers itinéraires avec un compte gratuit, abonnement pour tous), puis arrivée sur `/itineraires` après l'inscription. Personne connectée : lien direct.
 - Sur cette réponse, ni bouton billet, ni autre invitation.
+
+## Choix des fiches envoyées à Claude
+
+- `choisirFiches` ne garde que les pays et compagnies cités par le visiteur dans la conversation. Dans le doute, toutes les fiches pays sont envoyées.
+- Un pays est reconnu par son nom, les villes de son champ `aeroports` et la liste `AUTRES_NOMS`. **Pour un nouveau pays, compléter `AUTRES_NOMS`** avec les autres villes, les régions et le nom anglais.
+- Ville présente dans plusieurs pays : l'inscrire dans chacun. Les fiches de tous ces pays sont envoyées, et Claude demande lequel si besoin.
+- Pays sans fiche (Japon…) : aucune fiche, recherche sur France Diplomatie.
+- Bagages sans compagnie citée : toutes les fiches compagnies.
+- Les journaux de la fonction indiquent les fiches envoyées à chaque question.

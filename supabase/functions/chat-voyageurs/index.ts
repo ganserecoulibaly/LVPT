@@ -98,6 +98,103 @@ async function choisirCompteurs(req: Request, idInscrit: string | null, idVisite
   return [...compteurs, site];
 }
 
+// Lieux et noms anglais en plus du nom du pays et des villes du champ « aeroports », reconnus d'office.
+// Un même lieu peut figurer dans plusieurs pays : on envoie alors les fiches de chacun.
+const AUTRES_NOMS: Record<string, string[]> = {
+  "Égypte": [
+    "egypt", "cairo", "luxor", "sharm el sheikh", "charm el sheikh", "assouan", "aswan", "gizeh", "giza",
+    "alexandrie", "marsa alam", "dahab", "siwa", "mer rouge",
+  ],
+  "Sénégal": [
+    "dakar", "diass", "saint louis", "saly", "casamance", "cap skirring", "ziguinchor", "goree", "mbour", "thies", "touba", "lac rose",
+  ],
+  "Espagne": [
+    "spain", "spanish", "barcelona", "sevilla", "valencia", "grenade", "granada", "cordoue", "majorque", "mallorca",
+    "minorque", "canaries", "baleares", "andalousie", "catalogne", "marbella", "saint sebastien", "saragosse",
+    "lanzarote", "fuerteventura", "gran canaria", "benidorm", "salou", "tolede", "gerone",
+  ],
+};
+
+const MOTS_BAGAGES =
+  /\b(bagages?|valises?|soute|cabine|sacs?|poussette|liquides?|batteries?|powerbank|compagnie|luggage|baggage|bags?|suitcases?|stroller|airline|carry on)\b/;
+
+const normaliser = (texte: string) =>
+  texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const contient = (phrase: string, nom: string) => nom !== "" && ` ${phrase} `.includes(` ${nom} `);
+
+// Tous les pays du monde, en français et en anglais, sauf la France (souvent le point de départ).
+let paysDuMonde: string[] | null = null;
+function listerPaysDuMonde() {
+  if (paysDuMonde) return paysDuMonde;
+  const noms = new Set<string>();
+  try {
+    const lettres = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+    for (const langue of ["fr", "en"]) {
+      const affichage = new Intl.DisplayNames([langue], { type: "region", fallback: "none" });
+      for (const a of lettres) {
+        for (const b of lettres) {
+          const nom = a + b === "FR" ? undefined : affichage.of(a + b);
+          if (nom) noms.add(normaliser(nom));
+        }
+      }
+    }
+  } catch {
+    // Liste indisponible : un pays sans fiche sera traité comme un pays non reconnu.
+  }
+  return paysDuMonde = [...noms];
+}
+
+function nomsDuPays(pays: string, fiches: Fiche[]) {
+  const villes = fiches
+    .filter((f) => f.pays === pays && f.rubrique === "se_deplacer")
+    .flatMap((f) => Object.keys((f.contenu?.aeroports as Record<string, unknown>) ?? {}))
+    // « Le Caire » se dit aussi « au Caire », et « Tenerife Sud » « Tenerife ».
+    .flatMap((v) => [v, v.replace(/^(le|la|les) /i, ""), v.replace(/ (nord|sud)$/i, "")]);
+  return [pays, ...villes, ...(AUTRES_NOMS[pays] ?? [])].map(normaliser);
+}
+
+/**
+ * Ne garde que les fiches utiles à la conversation : Claude est payé à la longueur de ce qu'il lit.
+ * Mieux vaut une fiche de trop qu'une fiche qui manque : dans le doute, on garde tout.
+ */
+function choisirFiches(fiches: Fiche[], messages: Message[]) {
+  const phrases = messages.filter((m) => m.role === "user").map((m) => normaliser(m.content));
+  const fichesPays = fiches.filter((f) => !f.compagnie);
+  const fichesCompagnies = fiches.filter((f) => f.compagnie);
+
+  const pays = new Set(
+    [...new Set(fichesPays.map((f) => f.pays))].filter((p) => {
+      // « egypt » reconnaît aussi « égyptien », « senegal » « sénégalais », etc.
+      const racine = normaliser(p).replace(/e$/, "");
+      return phrases.some((phrase) =>
+        nomsDuPays(p, fichesPays).some((nom) => contient(phrase, nom)) ||
+        (racine.length >= 5 && ` ${phrase}`.includes(` ${racine}`))
+      );
+    }),
+  );
+  const compagnies = new Set(
+    [...new Set(fichesCompagnies.map((f) => f.pays))].filter((c) => {
+      const nom = normaliser(c);
+      return phrases.some((phrase) =>
+        contient(phrase, nom) || contient(phrase, nom.replace(/ airways$/, "")) ||
+        (nom.length >= 7 && phrase.replaceAll(" ", "").includes(nom.replaceAll(" ", "")))
+      );
+    }),
+  );
+
+  const bagages = phrases.some((phrase) => MOTS_BAGAGES.test(phrase));
+  const gardees = [
+    ...fichesPays.filter((f) => pays.has(f.pays)),
+    ...fichesCompagnies.filter((f) => compagnies.size ? compagnies.has(f.pays) : bagages),
+  ];
+  // Aucun pays reconnu : soit la question s'en passe (bagages, pays sans fiche), soit on a un doute.
+  const paysSansFiche = !pays.size &&
+    phrases.some((phrase) => listerPaysDuMonde().some((nom) => contient(phrase, nom)));
+  const doute = !pays.size && !paysSansFiche && !compagnies.size && !bagages;
+  return doute ? [...fichesPays, ...gardees] : gardees;
+}
+
 function construireConsignes(fiches: Fiche[]) {
   const texteFiches = fiches
     .map((f) =>
@@ -139,6 +236,7 @@ FORMALITÉS (visa, passeport, carte d'identité, durée de séjour)
 CATÉGORIES
 - Un message comme « Se déplacer : Sénégal » vient d'un bouton du site : la personne veut l'essentiel sur ce sujet pour ce pays. Donne-le directement.
 - Si aucun pays n'est donné et que la conversation n'en contient pas, demande lequel en une phrase.
+- Si une ville existe dans plusieurs pays (Valence en Espagne et en France, Saint-Louis au Sénégal et aux États-Unis…) et que rien dans la conversation ne permet de savoir, demande de quel pays il s'agit avant de répondre. Si l'une des deux est de loin la plus connue, réponds pour elle en nommant le pays.
 
 AUTRES SUJETS
 - Rubriques des fiches : argent (Argent sur place), sante (Santé et vaccins), securite (Sécurité), bebe (Avec un bébé), telephone (Téléphone et internet), se_deplacer (Se déplacer), quand_partir (Quand partir), fetes (Fêtes locales), pratique (langue, décalage horaire, prises électriques), douane (Douane), probleme (En cas de problème).
@@ -380,8 +478,10 @@ Deno.serve(async (req) => {
     };
 
     try {
-      const { blocs, fin } = await appelerClaude(cle, construireConsignes(fiches), messages);
-      const { reponse, sources } = mettreEnForme(blocs, fiches);
+      const utiles = choisirFiches(fiches, messages);
+      console.log("chat-voyageurs fiches :", utiles.length, "sur", fiches.length, [...new Set(utiles.map((f) => f.pays))].join(", "));
+      const { blocs, fin } = await appelerClaude(cle, construireConsignes(utiles), messages);
+      const { reponse, sources } = mettreEnForme(blocs, utiles);
 
       if (!reponse || fin === "max_tokens" || fin === "pause_turn") {
         console.error("chat-voyageurs : réponse incomplète, fin =", fin);
