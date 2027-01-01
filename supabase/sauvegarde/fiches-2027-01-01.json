@@ -2457,6 +2457,1074 @@
    ],
    "verifie_le": "2027-01-01",
    "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "bebe",
+   "contenu": {
+    "chaleur": "Éviter les heures chaudes.",
+    "papiers": "Sa carte d'identité ou son passeport, valable 150 jours après l'arrivée. Sans ses parents : autorisation signée par eux.",
+    "sur_place": "Biberons à l'eau en bouteille scellée.",
+    "moustiques": "Pas de répulsif sur la peau avant 6 mois : moustiquaire et vêtements couvrants."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "France Diplomatie : Turquie, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "Sante.fr : voyager avec un bébé",
+     "url": "https://www.sante.fr/node/1871307"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "fetes",
+   "contenu": {
+    "annee": "2027",
+    "dates": {
+     "Début du Ramadan": "vers le 8 février",
+     "Fête des enfants": "23 avril",
+     "Fête du Sacrifice": "16 au 19 mai",
+     "Fête de la Victoire": "30 août",
+     "Fête de la jeunesse": "19 mai",
+     "Fête de fin du Ramadan": "9 au 11 mars",
+     "Fête de la République": "29 octobre",
+     "Journée de la démocratie": "15 juillet"
+    },
+    "a_savoir": "Pendant les deux grandes fêtes religieuses, beaucoup de monde sur les routes et dans les avions : réserver tôt."
+   },
+   "sources": [
+    {
+     "nom": "Office Holidays : Turquie 2027",
+     "url": "https://www.officeholidays.com/countries/turkey/2027"
+    },
+    {
+     "nom": "Wego : fête du Sacrifice 2027",
+     "url": "https://blog.wego.com/eid-al-adha-turkey-holidays-private-sector/"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "sante",
+   "contenu": {
+    "alcool": "Seulement des bouteilles du commerce officiel : des empoisonnements à l'alcool frelaté sont signalés, même à Istanbul et Ankara.",
+    "tiques": "Vêtements couvrants dans la nature : une fièvre grave est possible en Anatolie centrale, sur la mer Noire et dans les forêts d'Istanbul et d'Ankara.",
+    "animaux": "Ne pas toucher les chiens et les chats errants : risque de rage. Morsure ou griffure : voir un médecin tout de suite.",
+    "urgence": "Ambulance : 112.",
+    "assurance": "Indispensable, avec hospitalisation et rapatriement.",
+    "eau_repas": "Eau en bouteille scellée, pas de crudités ni de buffets froids.",
+    "soins_esthetiques": "Incidents graves signalés : voir un médecin en France avant, et vérifier que l'assurance couvre les complications.",
+    "vaccins_conseilles": "Vaccins français à jour. Selon le séjour : hépatite A, hépatite B, typhoïde, rage.",
+    "vaccins_obligatoires": "Aucun."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "Consulat de France en Turquie : urgences",
+     "url": "https://tr.diplomatie.gouv.fr/fr/en-cas-durgence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "argent",
+   "contenu": {
+    "monnaie": "Livre turque (TRY).",
+    "a_savoir": "Les prix montent vite : ceux lus en ligne sont souvent dépassés. Vérifier le montant avant de payer sans contact.",
+    "pourboire": "Pas obligatoire, mais apprécié : 5 à 10 % au restaurant, en espèces.",
+    "retrait_change": "Au distributeur, refuser la conversion en euros.",
+    "carte_ou_especes": "Carte presque partout dans les grandes villes, espèces pour les marchés, les petits commerces et les pourboires."
+   },
+   "sources": [
+    {
+     "nom": "Holafly : comment payer en Turquie",
+     "url": "https://esim.holafly.com/fr/conseils-voyage/comment-payer-en-turquie/"
+    },
+    {
+     "nom": "Istanbul Tourist Information : pourboires",
+     "url": "https://istanbul-tourist-information.com/fr/pourboires-a-istanbul/"
+    },
+    {
+     "nom": "Loudavým krokem : argent en Turquie",
+     "url": "https://loudavymkrokem.cz/fr/argent-en-turquie-lire/"
+    },
+    {
+     "nom": "France Diplomatie : Turquie, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-securite"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "douane",
+   "contenu": {
+    "interdits": "Cigarettes électroniques : saisie et amende. Objets anciens, fossiles et coquillages. Tapis : garder la facture, ou un certificat de musée s'il est ancien.",
+    "medicaments": "Avec l'ordonnance, pour 3 mois de traitement maximum.",
+    "alcool_tabac": "1 litre d'alcool, ou 2 bouteilles de 70 cl. 200 cigarettes ou 50 cigares.",
+    "retour_france": "Achats jusqu'à 430 € par adulte en avion. 200 cigarettes, 4 litres de vin et 1 litre d'alcool fort. Viande, lait, fromage et contrefaçons interdits. Fruits, légumes et plantes seulement avec un certificat phytosanitaire. Argent liquide à déclarer à partir de 10 000 €."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "France Diplomatie : Turquie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Douane française : quantités autorisées",
+     "url": "https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-valeur-et-en-quantites"
+    },
+    {
+     "nom": "Douane française : produits interdits",
+     "url": "https://www.douane.gouv.fr/fiche/voyagez-en-toute-tranquillite-avec-la-douane"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "pratique",
+   "contenu": {
+    "langue": "Turc. Anglais dans les lieux touristiques.",
+    "prises": "Pas besoin d'adaptateur.",
+    "decalage_horaire": "2 h de plus qu'en France en hiver, 1 h de plus en été."
+   },
+   "sources": [
+    {
+     "nom": "Où et quand : prises en Turquie",
+     "url": "https://www.ou-et-quand.net/preparer-son-voyage/turquie/electricite/"
+    },
+    {
+     "nom": "Consulat de France en Turquie : urgences",
+     "url": "https://tr.diplomatie.gouv.fr/fr/en-cas-durgence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "probleme",
+   "contenu": {
+    "consulat": "Istanbul : Taksim Caddesi 4, Beyoğlu, +90 212 900 36 19. Ankara : +90 312 900 15 33. Ces numéros répondent du lundi au vendredi, de 8 h à 16 h, heure de Paris. Urgence grave en dehors des horaires : +90 532 311 06 19 pour Istanbul, +90 533 721 50 91 pour Ankara.",
+    "urgences": "Ambulance : 112. Police : 155. Pompiers : 110. Gendarmerie : 156.",
+    "carte_volee": "La bloquer tout de suite dans l'appli de la banque, ou appeler le numéro international inscrit au dos. Le 0 892 705 705 passe souvent mal depuis l'étranger.",
+    "passeport_vole": "Déclarer le vol à la police locale, puis aller au consulat avec la déclaration. Le consulat peut donner un laissez-passer, valable seulement pour rentrer en France.",
+    "avant_de_partir": "Garder une photo du passeport et le numéro de sa banque ailleurs que dans son portefeuille."
+   },
+   "sources": [
+    {
+     "nom": "Consulat de France en Turquie : urgences",
+     "url": "https://tr.diplomatie.gouv.fr/fr/en-cas-durgence",
+     "champs": [
+      "urgences",
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Istanbul",
+     "url": "https://tr.diplomatie.gouv.fr/fr/presence-francaise/consulat-general-de-france-istanbul",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : papiers perdus ou volés",
+     "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+     "champs": [
+      "passeport_vole"
+     ]
+    },
+    {
+     "nom": "Service-public : carte bancaire volée",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2",
+     "champs": [
+      "carte_volee"
+     ]
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "securite",
+   "contenu": {
+    "lois": "Insulter le pays, le président ou le drapeau est puni par la loi, aussi sur les réseaux sociaux. Pas de photos de sites militaires. Drogues : peines très lourdes. Sortir un objet ancien : 5 à 10 ans de prison.",
+    "niveau": "Vigilance renforcée dans la plus grande partie du pays.",
+    "risques": "Risque d'attentat, surtout dans les lieux très fréquentés : éviter la foule et les manifestations. Pickpockets à Istanbul. Refuser les boissons et la nourriture offertes par des inconnus. Séismes possibles : installer l'appli AFAD Acil.",
+    "urgence": "Police : 155.",
+    "zones_a_eviter": "Bord des frontières avec la Syrie et l'Irak : ne pas y aller. Hatay, Kilis, Gaziantep, Şanlıurfa, Mardin, Diyarbakır et Batman : déconseillés sauf raison impérative."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "France Diplomatie : Turquie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Consulat de France en Turquie : urgences",
+     "url": "https://tr.diplomatie.gouv.fr/fr/en-cas-durgence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "telephone",
+   "contenu": {
+    "esim": "Si le pays n'est pas inclus : une e-SIM avec seulement de la data, à installer avant le départ.",
+    "appels": "Par WhatsApp avec la data.",
+    "reglage": "Couper l'itinérance des données sur la ligne française, et l'activer seulement sur l'e-SIM.",
+    "operateur": "Vérifier d'abord si la Turquie est incluse dans le forfait : hors Union européenne, elle ne l'est pas par défaut.",
+    "compatibilite": "Téléphone débloqué et compatible e-SIM."
+   },
+   "sources": [
+    {
+     "nom": "Simbye : régler une e-SIM",
+     "url": "https://simbye.com/fr/blogs/blog/install-esim-after-arriving-abroad"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "formalites",
+   "contenu": {
+    "visa": "Non, si moins de 3 mois",
+    "duree": "90 jours maximum sur 180 jours",
+    "a_savoir": "Carte d'identité à la date dépassée, même si elle est prolongée de 5 ans : passeport conseillé. Papiers abîmés : entrée parfois refusée",
+    "passeport": "Valable 150 jours après l'arrivée",
+    "long_sejour": "Plus de 90 jours : voir l'ambassade de Turquie avant le départ",
+    "carte_identite": "Acceptée, valable 150 jours après l'arrivée"
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-entree-sejour"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "se_deplacer",
+   "contenu": {
+    "taxis": "Au compteur. Arnaques de plus en plus fréquentes : prendre une station officielle ou une appli, et vérifier le montant avant de payer par carte.",
+    "applis": "Uber envoie seulement des taxis : Istanbul, Ankara, Izmir, Antalya, la Cappadoce et d'autres villes. BiTaksi est l'appli turque la plus connue.",
+    "en_ville": "Métro, tramway et bateau à Istanbul, avec l'Istanbulkart ou une carte bancaire sans contact. Tramway à Antalya.",
+    "aeroports": {
+     "Antalya": "Tramway T1 : 42 TRY avec l'Antalyakart, 50 TRY par carte bancaire, environ 30 min, de 6 h à 23 h environ. Taxi : environ 700 à 900 TRY.",
+     "Istanbul": "Depuis l'aéroport d'Istanbul (IST), métro M11 puis M2 : environ 90 TRY, 60 à 75 min jusqu'à Taksim, de 6 h à minuit. Bus Havaist : 470 TRY, environ 1 h 30, jour et nuit. Taxi : 2 150 à 2 700 TRY. Depuis Sabiha Gökçen (SAW), côté asiatique, métro M4 : environ 46 TRY, 50 min jusqu'à Kadıköy. Les deux aéroports sont à environ 80 km l'un de l'autre : bien vérifier lequel est sur le billet."
+    },
+    "entre_villes": "Trains rapides entre Istanbul, Ankara, Konya, Eskişehir et Sivas. Avion pour les longues distances.",
+    "location_voiture": "Le permis français suffit jusqu'à 6 mois. Triangle, gilet, trousse de secours et extincteur obligatoires dans la voiture. Alcool au volant : retrait immédiat du permis."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Turquie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Uber : villes en Turquie",
+     "url": "https://www.uber.com/global/en/r/turkey/cities/"
+    },
+    {
+     "nom": "Nomada : applis de taxi en Turquie",
+     "url": "https://nomada.tools/directory/ride-hailing/turkey"
+    },
+    {
+     "nom": "Le Petit Journal : conduire en Turquie",
+     "url": "https://lepetitjournal.com/istanbul/installation/permis-conduire-turquie-etrangers-guide-2026",
+     "champs": [
+      "location_voiture"
+     ]
+    },
+    {
+     "nom": "Airports Transfer Turkey : aéroport d'Istanbul",
+     "url": "https://www.airportstransferturkey.com/guides/istanbul-airport",
+     "ville": "Istanbul"
+    },
+    {
+     "nom": "Istanbul Tourism : de l'aéroport au centre",
+     "url": "https://www.istanbultourism.org/istanbul-airport-to-city-centre/",
+     "ville": "Istanbul"
+    },
+    {
+     "nom": "Welcome Pickups : aéroport d'Antalya",
+     "url": "https://www.welcomepickups.com/antalya/airport-to-city/",
+     "ville": "Antalya"
+    },
+    {
+     "nom": "Airport Transfer Portal : aéroport d'Antalya",
+     "url": "https://www.airporttransferportal.com/ar/airport-guides/ayt/cost-to-city",
+     "ville": "Antalya"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Turquie",
+   "rubrique": "quand_partir",
+   "contenu": {
+    "a_eviter": "Juillet-août : forte chaleur et beaucoup de monde sur les côtes.",
+    "a_savoir": "Incendies possibles en été sur les côtes, inondations dans le nord-est.",
+    "meilleure_periode": "Avril-juin et septembre-octobre."
+   },
+   "sources": [
+    {
+     "nom": "Partir.com : quand partir en Turquie",
+     "url": "https://www.partir.com/Turquie/quand-partir.html"
+    },
+    {
+     "nom": "France Diplomatie : Turquie, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-securite"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "bebe",
+   "contenu": {
+    "sante": "Sa propre carte européenne d'assurance maladie.",
+    "papiers": "Son propre passeport et sa propre ETA, à 20 £."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "Gouvernement britannique : ETA",
+     "url": "https://www.gov.uk/eta"
+    },
+    {
+     "nom": "France Diplomatie : Royaume-Uni, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-sante"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "fetes",
+   "contenu": {
+    "annee": "2027",
+    "dates": {
+     "Noël": "25 décembre",
+     "Boxing Day": "26 décembre",
+     "Vendredi saint": "26 mars",
+     "Lundi de Pâques": "29 mars",
+     "Spring bank holiday": "31 mai",
+     "Summer bank holiday": "30 août",
+     "Early May bank holiday": "3 mai"
+    },
+    "a_savoir": "Dates de l'Angleterre et du pays de Galles : quelques différences en Écosse et en Irlande du Nord. Les 27 et 28 décembre 2027 sont aussi fériés."
+   },
+   "sources": [
+    {
+     "nom": "Gouvernement britannique : jours fériés",
+     "url": "https://www.gov.uk/bank-holidays"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "sante",
+   "contenu": {
+    "soins": "Urgences gratuites à l'hôpital public (NHS). Le privé est très cher et pas remboursé.",
+    "tiques": "Vêtements couvrants en forêt et à la campagne, surtout au printemps et en été.",
+    "urgence": "999. Conseil médical gratuit : 111.",
+    "assurance": "Carte européenne d'assurance maladie (toujours acceptée), à demander 20 jours avant. Assurance avec rapatriement en plus.",
+    "eau_repas": "Eau du robinet potable.",
+    "vaccins_conseilles": "Vaccins français à jour.",
+    "vaccins_obligatoires": "Aucun."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "France Diplomatie : Royaume-Uni, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-securite"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "argent",
+   "contenu": {
+    "monnaie": "Livre sterling (GBP).",
+    "pourboire": "10 à 15 % au restaurant, sauf si le service est déjà sur l'addition (service charge, souvent 12,5 %).",
+    "retrait_change": "Au distributeur, refuser la conversion en euros.",
+    "carte_ou_especes": "Carte sans contact presque partout. Les bus de Londres n'acceptent pas les espèces."
+   },
+   "sources": [
+    {
+     "nom": "Visit Britain : informations utiles",
+     "url": "https://www.visitbritain.com/fr/preparez-votre-voyage/informations-utiles"
+    },
+    {
+     "nom": "UK ETA Visa : pourboires au Royaume-Uni",
+     "url": "https://etavisauk.org/fr/tipping-in-the-uk-guide/"
+    },
+    {
+     "nom": "Airconnect : payer à Londres",
+     "url": "https://airconnect.live/fr/currency-guide/london"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "douane",
+   "contenu": {
+    "interdits": "Viande et produits laitiers, sauf le lait pour bébé. Couteaux, bombes lacrymogènes et drogues.",
+    "medicaments": "Avec l'ordonnance, pour 3 mois de traitement maximum.",
+    "alcool_tabac": "18 litres de vin, 42 litres de bière et 4 litres d'alcool fort. 200 cigarettes.",
+    "retour_france": "Achats jusqu'à 430 € par adulte en avion. 200 cigarettes, 4 litres de vin et 1 litre d'alcool fort. Viande, lait, fromage et contrefaçons interdits. Fruits, légumes et plantes seulement avec un certificat phytosanitaire. Argent liquide à déclarer à partir de 10 000 €.",
+    "argent_liquide": "À déclarer à partir de 10 000 £."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "Douane française : quantités autorisées",
+     "url": "https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-valeur-et-en-quantites"
+    },
+    {
+     "nom": "Douane française : produits interdits",
+     "url": "https://www.douane.gouv.fr/fiche/voyagez-en-toute-tranquillite-avec-la-douane"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "pratique",
+   "contenu": {
+    "langue": "Anglais.",
+    "prises": "Adaptateur obligatoire : prises à 3 broches plates (type G).",
+    "decalage_horaire": "1 h de moins qu'en France, toute l'année."
+   },
+   "sources": [
+    {
+     "nom": "Cellesim : voyager au Royaume-Uni",
+     "url": "https://cellesim.com/fr/blog/royaume-uni-2026-faits-cles-voyager-malin"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "probleme",
+   "contenu": {
+    "consulat": "Londres : 21 Cromwell Road, +44 20 76 60 44 00. Édimbourg : West Parliament Square, +44 13 16 19 28 28. Ces numéros répondent du lundi au vendredi, de 8 h à 16 h. Urgence grave en dehors des horaires : +44 20 7073 1200 pour Londres, +44 77 0225 2555 pour l'Écosse.",
+    "urgences": "Numéro unique : 999. Police, sans urgence : 101. Conseil médical : 111.",
+    "carte_volee": "La bloquer tout de suite dans l'appli de la banque, ou appeler le numéro international inscrit au dos. Le 0 892 705 705 passe souvent mal depuis l'étranger.",
+    "passeport_vole": "Déclarer le vol à la police locale, puis aller au consulat avec la déclaration. Le consulat peut donner un laissez-passer, valable seulement pour rentrer en France.",
+    "avant_de_partir": "Garder une photo du passeport et le numéro de sa banque ailleurs que dans son portefeuille."
+   },
+   "sources": [
+    {
+     "nom": "Consulat de France au Royaume-Uni : urgences",
+     "url": "https://uk.diplomatie.gouv.fr/fr/urgence",
+     "champs": [
+      "urgences",
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Londres",
+     "url": "https://uk.diplomatie.gouv.fr/fr/presence-francaise/consulat-general-de-france-londres",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : papiers perdus ou volés",
+     "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+     "champs": [
+      "passeport_vole"
+     ]
+    },
+    {
+     "nom": "Service-public : carte bancaire volée",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2",
+     "champs": [
+      "carte_volee"
+     ]
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "securite",
+   "contenu": {
+    "lois": "Couteaux de poche et bombes lacrymogènes interdits. Drogues, même douces : amende ou prison. Alcool interdit aux moins de 18 ans.",
+    "niveau": "Vigilance normale partout.",
+    "risques": "Téléphones arrachés par des voleurs en scooter : ne pas le garder à la main près de la route. Risque d'attentat élevé, 4 sur 5 : ne jamais laisser un bagage seul. À pied, regarder d'abord à droite.",
+    "urgence": "Police : 999.",
+    "zones_a_eviter": "Aucune. La nuit, éviter les rues isolées des grandes villes."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "France Diplomatie : Royaume-Uni, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-informations-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "telephone",
+   "contenu": {
+    "esim": "Si le pays n'est pas inclus : une e-SIM avec seulement de la data, à installer avant le départ.",
+    "appels": "Par WhatsApp avec la data.",
+    "reglage": "Couper l'itinérance des données sur la ligne française, et l'activer seulement sur l'e-SIM.",
+    "operateur": "Orange, SFR, Bouygues et Free incluent encore le Royaume-Uni, avec une limite de gigas. Ce n'est plus obligatoire depuis le Brexit : vérifier son forfait avant de partir.",
+    "compatibilite": "Téléphone débloqué et compatible e-SIM."
+   },
+   "sources": [
+    {
+     "nom": "Selectra : forfait français au Royaume-Uni",
+     "url": "https://selectra.info/telecom/international/voyage-royaume-uni"
+    },
+    {
+     "nom": "Echos du Net : forfaits en Angleterre",
+     "url": "https://www.echosdunet.net/comparateur-forfait-mobile/forfait-angleterre"
+    },
+    {
+     "nom": "Simbye : régler une e-SIM",
+     "url": "https://simbye.com/fr/blogs/blog/install-esim-after-arriving-abroad"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "formalites",
+   "contenu": {
+    "visa": "Non, mais autorisation ETA obligatoire : 20 £ par personne",
+    "duree": "6 mois maximum",
+    "a_savoir": "ETA obligatoire aussi pour les bébés. À demander sur gov.uk ou dans l'appli UK ETA, au moins 3 jours ouvrés avant le départ. Attention aux sites qui imitent le site officiel et font payer plus cher. Valable 2 ans pour plusieurs voyages, ou jusqu'à la fin du passeport",
+    "passeport": "En cours de validité",
+    "long_sejour": "Travail, études ou installation : visa à demander avant le départ",
+    "carte_identite": "Non : passeport obligatoire"
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "Gouvernement britannique : ETA",
+     "url": "https://www.gov.uk/eta"
+    },
+    {
+     "nom": "Gouvernement britannique : demander l'ETA",
+     "url": "https://www.gov.uk/eta/apply"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "se_deplacer",
+   "contenu": {
+    "taxis": "Black cabs au compteur, à prendre dans la rue. Les autres voitures (minicabs) se réservent, avec une société agréée seulement.",
+    "applis": "Uber dans les grandes villes : Londres, Birmingham, Manchester, Édimbourg.",
+    "en_ville": "Métro, bus et trains à Londres, avec une carte bancaire sans contact ou l'Oyster. Tramway à Édimbourg et Manchester.",
+    "aeroports": {
+     "Londres": "Depuis Heathrow, métro Piccadilly : 5,90 £, 50 à 60 min, ou Elizabeth line : 15,50 £, environ 30 min. Depuis Gatwick, train Southern : 10,70 à 19,20 £ selon l'heure, 30 à 40 min. Depuis Stansted, Stansted Express : 21 à 23 £, environ 50 min. Depuis Luton, navette puis train : 17,20 à 21,50 £, environ 40 min.",
+     "Manchester": "Train direct jusqu'à Manchester Piccadilly : environ 20 min, toutes les 10 min environ, autour de 4 à 6,50 £. Moins cher en réservant avant. Tramway : 4,60 £, mais plus long.",
+     "Édimbourg": "Tramway : 7,90 £, 30 à 35 min. Bus Airlink 100 : 6 £, environ 30 min."
+    },
+    "entre_villes": "Trains entre toutes les grandes villes, parfois en retard. Billets moins chers en réservant tôt.",
+    "location_voiture": "Le permis français suffit tant qu'il est valide. Conduite à gauche. Londres et plusieurs villes font payer les voitures polluantes. Alcool au volant : 0,8 g/l, et 0,5 g/l en Écosse."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Royaume-Uni, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Royaume-Uni, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "Mappr : pays et villes avec Uber",
+     "url": "https://www.mappr.co/thematic-maps/countries-with-uber/"
+    },
+    {
+     "nom": "Université d'Oxford : permis étrangers",
+     "url": "https://staffimmigration.admin.ox.ac.uk/node/760481",
+     "champs": [
+      "location_voiture"
+     ]
+    },
+    {
+     "nom": "Manchester Tourism : de l'aéroport au centre",
+     "url": "https://www.manchestertourism.org/manchester-airport-to-city-centre/",
+     "ville": "Manchester"
+    },
+    {
+     "nom": "Citorah : se déplacer à Londres",
+     "url": "https://citorah.com/london/guides/getting-around-london-2026"
+    },
+    {
+     "nom": "Abetta : trains des aéroports de Londres",
+     "url": "https://abetta.com/airport-transfer-or-train-london/",
+     "ville": "Londres"
+    },
+    {
+     "nom": "Wander London : de Heathrow au centre",
+     "url": "https://wander.london/heathrow-to-central-london/",
+     "ville": "Londres"
+    },
+    {
+     "nom": "The Better Vacation : aéroport d'Édimbourg",
+     "url": "https://thebettervacation.com/edinburgh/edinburgh-airport-to-city-centre/",
+     "ville": "Édimbourg"
+    },
+    {
+     "nom": "Aéroport de Manchester : trains",
+     "url": "https://www.manchesterairport.co.uk/getting-to-and-from/by-train/",
+     "ville": "Manchester"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Royaume-Uni",
+   "rubrique": "quand_partir",
+   "contenu": {
+    "a_savoir": "Pluie possible toute l'année. En hiver, il fait nuit vers 16 h.",
+    "meilleure_periode": "Mai à septembre."
+   },
+   "sources": [
+    {
+     "nom": "Où et quand : Royaume-Uni",
+     "url": "https://www.ou-et-quand.net/partir/quand/europe/royaume-uni/"
+    },
+    {
+     "nom": "Evaneos : quand partir au Royaume-Uni",
+     "url": "https://www.evaneos.fr/royaume-uni/voyage/quand-partir/"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "bebe",
+   "contenu": {
+    "chaleur": "Éviter les heures chaudes.",
+    "papiers": "Son propre passeport, valable 6 mois après l'arrivée.",
+    "sur_place": "Biberons à l'eau en bouteille scellée."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-sante"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "fetes",
+   "contenu": {
+    "annee": "2027",
+    "dates": {
+     "Mouloud": "vers le 14 août",
+     "Aïd el-Adha": "vers le 16 mai",
+     "Aïd el-Fitr": "vers le 9 mars",
+     "Fête nationale": "2 au 3 décembre",
+     "Début du Ramadan": "vers le 8 février",
+     "Nouvel An musulman": "vers le 6 juin"
+    },
+    "a_savoir": "Les fêtes musulmanes dépendent de la lune et peuvent bouger d'un jour ou deux. Pendant le Ramadan, ne pas manger, boire ou fumer en public dans la journée."
+   },
+   "sources": [
+    {
+     "nom": "Khaleej Times : jours fériés 2027",
+     "url": "https://www.khaleejtimes.com/uae/uae-holidays-2027-possible-6-day-break-multiple-long-weekends-expected"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-informations-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "sante",
+   "contenu": {
+    "chaleur": "Boire beaucoup et éviter les heures chaudes.",
+    "urgence": "Ambulance : 998.",
+    "assurance": "Indispensable, avec hospitalisation et rapatriement : les soins sont très chers, et une facture impayée peut empêcher de quitter le pays.",
+    "eau_repas": "Eau en bouteille scellée, pas de crudités ni de buffets froids.",
+    "vaccins_conseilles": "Vaccins français à jour. Selon le séjour : hépatite A, hépatite B, typhoïde, rage.",
+    "vaccins_obligatoires": "Aucun en venant de France."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "Consulat de France aux Émirats : urgences",
+     "url": "https://ae.diplomatie.gouv.fr/fr/en-cas-durgence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "argent",
+   "contenu": {
+    "monnaie": "Dirham des Émirats (AED).",
+    "a_savoir": "À Dubaï, taxe d'hôtel de 7 à 20 AED par chambre et par nuit, selon le nombre d'étoiles.",
+    "pourboire": "Pas obligatoire : 10 à 15 % au restaurant si le service n'est pas compté. Taxi : arrondir.",
+    "retrait_change": "Au distributeur, refuser la conversion en euros.",
+    "carte_ou_especes": "Carte presque partout, un peu d'espèces pour les souks et les petits achats."
+   },
+   "sources": [
+    {
+     "nom": "Lonely Planet : argent à Dubaï",
+     "url": "https://www.lonelyplanet.fr/destinations/moyen-orient/eau/dubai/argent"
+    },
+    {
+     "nom": "Airconnect : payer à Dubaï",
+     "url": "https://airconnect.live/fr/currency-guide/dubai"
+    },
+    {
+     "nom": "UAE Expert Hub : taxes d'hôtel",
+     "url": "https://www.uaeexperthub.com/?p=4646"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "douane",
+   "contenu": {
+    "interdits": "Drogues, et cigarettes électroniques au CBD. Drones : autorisation obligatoire.",
+    "medicaments": "Avec l'ordonnance, dans la boîte d'origine. Codéine et autres produits contrôlés : autorisation à demander en ligne avant le départ.",
+    "alcool_tabac": "4 litres d'alcool ou 48 canettes de bière. 200 cigarettes : des pages officielles disent 400, rester à 200. À partir de 18 ans.",
+    "retour_france": "Achats jusqu'à 430 € par adulte en avion. 200 cigarettes, 4 litres de vin et 1 litre d'alcool fort. Viande, lait, fromage et contrefaçons interdits. Fruits, légumes et plantes seulement avec un certificat phytosanitaire. Argent liquide à déclarer à partir de 10 000 €.",
+    "argent_liquide": "À déclarer au-dessus de 60 000 AED, soit environ 14 000 €. Bijoux et métaux précieux compris."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "Gouvernement des Émirats : douane",
+     "url": "https://u.ae/en/information-and-services/finance-and-investment/clearing-the-customs-and-paying-customs-duty"
+    },
+    {
+     "nom": "Gouvernement de Dubaï : douane",
+     "url": "https://www.dubai.ae/visit/arriving-to-dubai/customs-guidelines-for-travelers"
+    },
+    {
+     "nom": "Douane française : quantités autorisées",
+     "url": "https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-valeur-et-en-quantites"
+    },
+    {
+     "nom": "Douane française : produits interdits",
+     "url": "https://www.douane.gouv.fr/fiche/voyagez-en-toute-tranquillite-avec-la-douane"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "pratique",
+   "contenu": {
+    "langue": "Arabe. Anglais parlé partout.",
+    "prises": "Adaptateur nécessaire : prises à 3 broches plates (type G), comme au Royaume-Uni.",
+    "decalage_horaire": "3 h de plus qu'en France en hiver, 2 h de plus en été."
+   },
+   "sources": [
+    {
+     "nom": "Où et quand : préparer son voyage aux Émirats",
+     "url": "https://www.ou-et-quand.net/preparer-son-voyage/emirats-arabes-unis/"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "probleme",
+   "contenu": {
+    "consulat": "Dubaï : Al Habtoor Business Tower, 32e étage, Dubai Marina, +971 60 052 16 68. Ce numéro répond du lundi au vendredi, de 8 h à 16 h, heure de Paris. Urgence grave : +971 50 644 6860. Abou Dabi : ambassade, Etihad Towers, Corniche.",
+    "urgences": "Police : 999. Ambulance : 998. Pompiers : 997.",
+    "carte_volee": "La bloquer tout de suite dans l'appli de la banque, ou appeler le numéro international inscrit au dos. Le 0 892 705 705 passe souvent mal depuis l'étranger.",
+    "passeport_vole": "Déclarer le vol à la police locale, puis aller au consulat avec la déclaration. Le consulat peut donner un laissez-passer, valable seulement pour rentrer en France.",
+    "avant_de_partir": "Garder une photo du passeport et le numéro de sa banque ailleurs que dans son portefeuille."
+   },
+   "sources": [
+    {
+     "nom": "Consulat de France aux Émirats : urgences",
+     "url": "https://ae.diplomatie.gouv.fr/fr/en-cas-durgence",
+     "champs": [
+      "urgences",
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Dubaï",
+     "url": "https://ae.diplomatie.gouv.fr/fr/presence-francaise/consulat-general-de-france-dubai",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-sante",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : papiers perdus ou volés",
+     "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+     "champs": [
+      "passeport_vole"
+     ]
+    },
+    {
+     "nom": "Service-public : carte bancaire volée",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2",
+     "champs": [
+      "carte_volee"
+     ]
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "securite",
+   "contenu": {
+    "lois": "Drogues, même une trace : au moins 2 ans de prison. Alcool : plus de 21 ans, dans les lieux autorisés seulement, interdit à Charjah. Être ivre dans la rue : prison possible. Pas de gestes d'affection en public. L'homosexualité est punie par la loi. Ne pas photographier les gens sans leur accord, ni les aéroports, les palais et les bâtiments officiels.",
+    "niveau": "Vigilance renforcée dans tout le pays.",
+    "risques": "Tensions dans la région : suivre les alertes avant et pendant le voyage. En cas d'alerte, se mettre à l'abri, suivre les consignes et ne pas s'approcher des débris. Routes dangereuses, surtout entre Dubaï et Abou Dabi. Accidents graves en quad, buggy et jet-ski.",
+    "urgence": "Police : 999.",
+    "zones_a_eviter": "Îles Grande Tomb, Petite Tomb et Abou Moussa : ne pas s'en approcher à moins de 15 km."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, alertes",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/dernieres-minutes-et-alertes"
+    },
+    {
+     "nom": "Consulat de France aux Émirats : urgences",
+     "url": "https://ae.diplomatie.gouv.fr/fr/en-cas-durgence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "telephone",
+   "contenu": {
+    "esim": "Si le pays n'est pas inclus : une e-SIM avec seulement de la data, à installer avant le départ.",
+    "appels": "Les messages WhatsApp passent, mais les appels WhatsApp et FaceTime sont bloqués sur les réseaux du pays. Applis autorisées : BOTIM, Zoom, Teams.",
+    "reglage": "Couper l'itinérance des données sur la ligne française, et l'activer seulement sur l'e-SIM.",
+    "operateur": "Vérifier d'abord si les Émirats sont inclus dans le forfait : hors Union européenne, ils ne le sont pas par défaut.",
+    "compatibilite": "Téléphone débloqué et compatible e-SIM."
+   },
+   "sources": [
+    {
+     "nom": "Mobilenumber.ae : appels par internet",
+     "url": "https://mobilenumber.ae/news/internet-calling-uae-allowed-apps"
+    },
+    {
+     "nom": "UAE Explained : WhatsApp aux Émirats",
+     "url": "https://uaeexplained.com/whatsapp-banned-uae/"
+    },
+    {
+     "nom": "Simbye : régler une e-SIM",
+     "url": "https://simbye.com/fr/blogs/blog/install-esim-after-arriving-abroad"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "formalites",
+   "contenu": {
+    "visa": "Non, si moins de 3 mois",
+    "duree": "90 jours maximum sur 180 jours",
+    "a_savoir": "Passeport d'urgence (valable 1 an) refusé. L'entrée peut être refusée sans explication ni remboursement",
+    "passeport": "Valable 6 mois après l'arrivée",
+    "long_sejour": "Installation : visa de résidence à obtenir dans les 30 jours, par l'employeur",
+    "carte_identite": "Non : passeport obligatoire"
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-entree-sejour"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "se_deplacer",
+   "contenu": {
+    "taxis": "Au compteur, nombreux et sûrs.",
+    "applis": "Careem et Uber, à Dubaï et Abou Dabi.",
+    "en_ville": "Métro et tramway à Dubaï avec la carte Nol. Bus à Abou Dabi avec la carte Hafilat : les deux cartes ne sont pas compatibles.",
+    "aeroports": {
+     "Dubaï": "Métro, ligne rouge, terminaux 1 et 3 : 3 à 7,50 AED avec la carte Nol, environ 30 min jusqu'à Downtown. Pas de métro au terminal 2. Taxi : environ 55 à 80 AED jusqu'à Downtown, environ 100 AED jusqu'à la Marina.",
+     "Abou Dabi": "Bus A1 : 4 AED avec la carte Hafilat, 45 à 60 min, jour et nuit. Taxi : 70 à 100 AED, environ 30 min."
+    },
+    "entre_villes": "Bus E100 et E101 entre Dubaï et Abou Dabi.",
+    "location_voiture": "Le permis français est accepté. Sans permis international, vérifier avec le loueur que l'assurance couvre un accident. Aucune goutte d'alcool au volant. Accident : attendre la police."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Émirats arabes unis, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "The Better Vacation : se déplacer à Dubaï",
+     "url": "https://thebettervacation.com/dubai/getting-around-dubai/"
+    },
+    {
+     "nom": "Gett : transports à Dubaï",
+     "url": "https://gett.travel/en/blog/dubai-metro-careem-uber-2026",
+     "ville": "Dubaï"
+    },
+    {
+     "nom": "UAE Train : métro de l'aéroport de Dubaï",
+     "url": "https://uaetrain.ae/dubai-airport-metro/",
+     "ville": "Dubaï"
+    },
+    {
+     "nom": "Airport Transfer Portal : aéroport d'Abou Dabi",
+     "url": "https://www.airporttransferportal.com/airport-guides/auh/cost-to-city",
+     "ville": "Abou Dabi"
+    },
+    {
+     "nom": "DXB Navigator : transports aux Émirats",
+     "url": "https://dxbnavigator.com/travel-guide/",
+     "ville": "Abou Dabi"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Émirats arabes unis",
+   "rubrique": "quand_partir",
+   "contenu": {
+    "a_eviter": "Juin à septembre : souvent 40 °C et air très humide.",
+    "meilleure_periode": "Novembre à avril."
+   },
+   "sources": [
+    {
+     "nom": "Lonely Planet : quand partir aux Émirats",
+     "url": "https://www.lonelyplanet.fr/destinations/moyen-orient/eau/le-meilleur-moment"
+    },
+    {
+     "nom": "Partir.com : quand partir aux Émirats",
+     "url": "https://www.partir.com/Emirats-arabes-unis/quand-partir.html"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
   }
  ],
  "compagnies": [
