@@ -187,7 +187,7 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
 
           <form onSubmit={handleSubmit}>
             {mode === 'vols' ? (
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <AirportAutocomplete
                   label="Je pars de"
                   placeholder="Paris (CDG)"
@@ -241,7 +241,7 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
                 )}
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="Destination" required>
                   <input type="text" placeholder="New York, États-Unis" required className="search-input"
                     value={form.destination} onChange={(e) => update('destination', e.target.value)} />
