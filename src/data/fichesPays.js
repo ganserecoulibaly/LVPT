@@ -84,7 +84,9 @@ export function lireAnnee(quand, fetes) {
     note: bons.has(i) ? 'idéal' : mauvais.has(i) ? `à éviter ${precision}`.trim() : '',
     fetes: [],
   }))
-  for (const [nom, date] of Object.entries(fetes?.dates ?? {})) {
+  // L'année n'est pas écrite sur la fiche : les dates d'une année passée ne s'affichent donc plus.
+  const perimees = Number(fetes?.annee) < new Date().getFullYear()
+  for (const [nom, date] of Object.entries((!perimees && fetes?.dates) || {})) {
     const [m] = lireMois(date)
     if (m === undefined) continue
     const jour = date.replace(/\s*(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/gi, '').trim()

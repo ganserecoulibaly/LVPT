@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
-  Baby, Ban, Banknote, BookUser, Bus, CarTaxiFront, ChevronDown, Clock, CreditCard, Eye, HandCoins, Info, KeyRound,
+  Baby, Ban, Banknote, BookUser, Bus, CarTaxiFront, ChevronDown, ChevronLeft, ChevronRight, Clock, CreditCard, Eye, HandCoins, Info, KeyRound,
   Landmark, Languages, Luggage, MapPin, MessageCircle, Plane, PlaneTakeoff, Scale, Smartphone, Stamp, Sun, TrainFront, TramFront,
 } from 'lucide-react'
 import { RUBRIQUES, lignes, lireAeroports, lireAnnee, lireNumeros, listeDepart, phrases, premierePhrase, resumer } from '../../data/fichesPays'
@@ -136,15 +136,49 @@ function Convertisseur({ devise, monnaie }) {
   )
 }
 
+/** Rangée qui défile, avec une flèche de chaque côté quand tout ne tient pas dans la largeur. */
+function Rangee({ nom, actif, children }) {
+  const ref = useRef(null)
+  const [bords, setBords] = useState({ deborde: false, debut: true, fin: true })
+  const mesurer = () => {
+    const c = ref.current
+    if (!c) return
+    const reste = c.scrollWidth - c.clientWidth
+    setBords({ deborde: c.scrollWidth > c.parentElement.clientWidth + 8, debut: c.scrollLeft <= 2, fin: c.scrollLeft >= reste - 2 })
+  }
+  useEffect(() => {
+    mesurer()
+    const o = new ResizeObserver(mesurer)
+    o.observe(ref.current)
+    o.observe(ref.current.parentElement)
+    return () => o.disconnect()
+  }, [])
+  const douceur = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
+  // L'élément choisi est ramené au milieu : jamais coupé sur un bord.
+  useEffect(() => {
+    const c = ref.current
+    const b = c.children[actif]
+    if (b) c.scrollTo({ left: b.offsetLeft - c.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: douceur() })
+  }, [actif])
+  const glisser = (sens) => ref.current.scrollBy({ left: sens * ref.current.clientWidth * 0.7, behavior: douceur() })
+  return (
+    <div className="fp-rangee">
+      {bords.deborde && <button type="button" className="fp-fleche" aria-label="Villes précédentes" disabled={bords.debut} onClick={() => glisser(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>}
+      <div className="fp-villes" role="group" aria-label={nom} ref={ref} onScroll={mesurer}>{children}</div>
+      {bords.deborde && <button type="button" className="fp-fleche" aria-label="Villes suivantes" disabled={bords.fin} onClick={() => glisser(1)}><ChevronRight size={22} aria-hidden="true" /></button>}
+    </div>
+  )
+}
+
 function Aeroports({ trajets }) {
   const [choix, setChoix] = useState(0)
   const t = trajets[choix]
   return (
     <div className="fp-ligne">
       {trajets.length > 1 && (
-        <div className="fp-villes" role="group" aria-label="Ville d'arrivée">
+        <Rangee nom="Ville d'arrivée" actif={choix}>
           {trajets.map((x, i) => <button key={x.ville} type="button" aria-pressed={i === choix} onClick={() => setChoix(i)}>{x.ville}</button>)}
-        </div>
+        </Rangee>
       )}
       <div className="fp-trajet">
         <b>Aéroport</b>
@@ -282,7 +316,7 @@ function Contenu({ fiche, connecte, setConnexion }) {
           </div>
           <div className="fp-sous">
             {lignes('quand_partir', r.quand_partir, ['meilleure_periode']).map((l) => <p key={l.cle}><b>{l.nom} : </b>{l.texte}</p>)}
-            {r.fetes?.annee && <p><b>Fêtes : </b>dates de {r.fetes.annee}. {r.fetes.a_savoir}</p>}
+            {r.fetes?.a_savoir && <p><b>Fêtes : </b>{r.fetes.a_savoir}</p>}
           </div>
           <Sources de={['quand_partir', 'fetes']} sources={fiche.sources} />
         </div></section>

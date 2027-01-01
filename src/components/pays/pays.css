@@ -50,6 +50,8 @@
 .fp-rail { position:relative; height:44px; } .fp-rail::before { content:""; position:absolute; inset:50% 0 auto; border-top:3px dotted #8395a6; } .fp-rail::after { content:""; position:absolute; right:0; top:calc(50% - 5px); width:13px; height:13px; border-radius:50%; background:var(--coral); }
 .fp-train { position:absolute; top:0; z-index:1; width:44px; height:44px; border-radius:50%; background:var(--coral); color:var(--encre); display:grid; place-items:center; animation:fp-va 7s ease-in-out infinite alternate; }
 @keyframes fp-va { 0%,8% { left:0; } 92%,100% { left:calc(100% - 44px); } }
+.fp-rangee { display:flex; align-items:center; gap:8px; margin-bottom:20px; } .fp-rangee .fp-villes { flex:1; min-width:0; margin-bottom:0; }
+.fp-fleche { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff; color:var(--navy); } .fp-fleche:hover { background:#e9dfd2; } .fp-fleche:disabled { background:transparent; color:#6f8193; border:1px solid #4a5d70; cursor:default; }
 .fp-villes { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -4px 20px; padding:4px; } .fp-villes button { flex:none; min-height:44px; border-radius:99px; padding:0 18px; border:1px solid #6f8193; } .fp-villes button:hover { border-color:#fff; } .fp-villes [aria-pressed=true] { background:#fff; color:var(--navy); border-color:#fff; }
 .fp-etapes { display:grid; gap:6px; max-width:75ch; }
 .fp-trans { display:flex; flex-wrap:wrap; gap:12px; } .fp-trans > div { flex:1 1 300px; background:#fff; border-radius:18px; padding:20px; } .fp-trans svg { color:#c04f37; } .fp-trans h3 { margin:10px 0 6px; }
