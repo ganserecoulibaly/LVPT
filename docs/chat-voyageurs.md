@@ -27,6 +27,7 @@ Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme
 | `src/components/ChatVoyageurs.jsx` | Bulle, catégories, historique, invitation à s'inscrire, gestion des erreurs 429 |
 | `supabase/functions/chat-voyageurs/index.ts` | Edge Function : consignes, limites, appel Claude, mise en forme des sources |
 | `supabase/chat_voyageurs_limites.sql` | Compteurs quotidiens et fonctions `chat_consommer` / `chat_rendre` |
+| `supabase/chat_voyageurs_manques.sql` | Compteur des questions sans fiche et fonction `chat_noter_manques` |
 | `supabase/info_pays.sql` | Table des fiches pays, règles d'accès |
 
 ## Secrets et déploiement
@@ -34,7 +35,7 @@ Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme
 - Secret requis : `ANTHROPIC_API_KEY` (Supabase, Edge Functions, Secrets). `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis par Supabase.
 - La fonction est déployée avec la vérification JWT activée (valeur par défaut, rien dans `config.toml`). Un visiteur sans compte envoie la clé publique du site : la fonction ne trouve alors aucun utilisateur et le traite comme visiteur.
 - Origines autorisées (CORS) : `levoyagepourtous.com`, `www.levoyagepourtous.com` et `localhost:5173`. Pour un autre domaine, modifier `ALLOWED_ORIGINS`.
-- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 21) au 01/01/2027.
+- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 23) au 01/01/2027.
 
 ## Réglages dans le code
 
@@ -106,7 +107,7 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 ## Confidentialité
 
 - Le texte des questions n'est pas enregistré par LVPT. Il est envoyé à Anthropic pour produire la réponse.
-- Seuls les compteurs (clé, jour, nombre) sont stockés.
+- Seuls des compteurs sont stockés : les limites quotidiennes (clé, jour, nombre) et les questions sans fiche (mois, destination, sujet, nombre), sans lien avec le visiteur.
 - Le chat se base sur des informations publiques : il ne remplace pas les sources officielles, ce que ses réponses rappellent en cas de doute.
 
 ## Bouton vers la recherche de vols
@@ -146,3 +147,14 @@ Pour la rubrique `probleme`, le modèle cite chaque champ utilisé (`FICHES: Ég
 ## Accès par EVA (n8n)
 
 Le workflow « EVA - Outil Infos Voyage » lit les mêmes fiches (`actif` = true) en lecture seule, sans IA. EVA l'appelle avec l'outil `infos_voyage` (`pays`, `sujets`, `compagnie`) et écrit la réponse. Une fiche ajoutée ou corrigée dans Supabase sert donc au site et à EVA, sans rien changer dans n8n. Une nouvelle rubrique est à ajouter dans la liste `RUBRIQUES` du nœud « Choisir les fiches » et dans la description de `sujets` du nœud `infos_voyage`.
+
+## Compteur des questions sans fiche
+
+Table `s_chat_manque` (lecture réservée aux administrateurs) : `mois`, `destination` (pays ou compagnie), `sujet`, `repondu`, `nb`. `repondu` = true : le chat a répondu sans fiche (recherche ou information générale). false : il n'a pas pu répondre.
+
+Le modèle ajoute une ligne `MANQUE: Japon/formalites/oui`, retirée avant l'affichage. `lireManques()` ne garde que des noms de listes connues (pays du monde, `COMPAGNIES`, `SUJETS`), sinon « Autre » / `autre` : le texte d'un visiteur ne peut donc pas être enregistré. Les questions d'un administrateur ne sont pas comptées.
+
+```sql
+select destination, sujet, repondu, sum(nb) as questions
+from s_chat_manque group by 1, 2, 3 order by questions desc;
+```

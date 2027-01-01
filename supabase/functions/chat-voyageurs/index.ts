@@ -123,27 +123,32 @@ const normaliser = (texte: string) =>
 
 const contient = (phrase: string, nom: string) => nom !== "" && ` ${phrase} `.includes(` ${nom} `);
 
-// Tous les pays du monde, en français et en anglais, sauf la France (souvent le point de départ).
-let paysDuMonde: string[] | null = null;
-function listerPaysDuMonde() {
+// Tous les pays du monde : nom français ou anglais simplifié -> nom français.
+let paysDuMonde: Map<string, string> | null = null;
+function lirePaysDuMonde() {
   if (paysDuMonde) return paysDuMonde;
-  const noms = new Set<string>();
+  const noms = new Map<string, string>();
   try {
     const lettres = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-    for (const langue of ["fr", "en"]) {
-      const affichage = new Intl.DisplayNames([langue], { type: "region", fallback: "none" });
-      for (const a of lettres) {
-        for (const b of lettres) {
-          const nom = a + b === "FR" ? undefined : affichage.of(a + b);
-          if (nom) noms.add(normaliser(nom));
-        }
+    const francais = new Intl.DisplayNames(["fr"], { type: "region", fallback: "none" });
+    const anglais = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
+    for (const a of lettres) {
+      for (const b of lettres) {
+        const nom = francais.of(a + b);
+        if (!nom) continue;
+        noms.set(normaliser(nom), nom);
+        const nomAnglais = anglais.of(a + b);
+        if (nomAnglais && !noms.has(normaliser(nomAnglais))) noms.set(normaliser(nomAnglais), nom);
       }
     }
   } catch {
     // Liste indisponible : un pays sans fiche sera traité comme un pays non reconnu.
   }
-  return paysDuMonde = [...noms];
+  return paysDuMonde = noms;
 }
+
+// Sans la France, souvent le point de départ.
+const listerPaysDuMonde = () => [...lirePaysDuMonde().keys()].filter((nom) => nom !== "france");
 
 function nomsDuPays(pays: string, fiches: Fiche[]) {
   const villes = fiches
@@ -286,7 +291,10 @@ FIN DE RÉPONSE
 - Si tu as donné la réponse d'une ville du champ « aeroports », ajoute cette ville telle qu'écrite dans la fiche : FICHES: Pays1/rubrique/Ville
 - Pour une fiche de compagnie, écris le nom de la compagnie à la place du pays. Pour la rubrique bagages, ajoute le nom exact de chaque champ utilisé, avec une citation par champ : FICHES: Air France/bagages/cabine, Air France/bagages/soute
 - Pour la rubrique probleme d'un pays, ajoute de la même façon le nom exact de chaque champ utilisé dans ta réponse, et seulement ceux-là : FICHES: Pays1/probleme/passeport_vole, Pays1/probleme/consulat
-- Sinon, n'ajoute pas cette ligne.
+- Si tu n'as utilisé aucune fiche, n'ajoute pas de ligne FICHES.
+- Si l'information demandée dans le dernier message n'est pas dans les fiches ci-dessous, ajoute aussi, seule sur sa ligne et quelle que soit la langue : MANQUE: Pays/sujet/oui si tu as quand même donné la réponse (recherche ou information générale), ou MANQUE: Pays/sujet/non si tu n'as pas pu la donner. Écris le nom du pays en français. Le sujet est une des rubriques ci-dessus, ou nationalite (question pour un voyageur qui n'est pas français). Pour une compagnie, écris son nom à la place du pays, avec le sujet bagages ou xp.
+- Pas de ligne MANQUE si les fiches suffisent, si tu demandes une précision, pour un itinéraire ou pour une question hors voyage.
+- Ces lignes ne sont jamais montrées au visiteur : n'en parle pas.
 
 FICHES VÉRIFIÉES
 ${texteFiches || "(aucune fiche)"}`;
@@ -338,13 +346,54 @@ async function appelerClaude(cle: string, consignes: string, messages: Message[]
   return { blocs, fin: "pause_turn" };
 }
 
+const SUJETS = [
+  "formalites", "argent", "sante", "securite", "bebe", "telephone", "se_deplacer", "quand_partir", "fetes",
+  "pratique", "douane", "probleme", "nationalite", "bagages", "xp",
+];
+const COMPAGNIES = [
+  "Aegean", "Aer Lingus", "Air Algérie", "Air Arabia", "Air Austral", "Air Canada", "Air Caraïbes", "Air China",
+  "Air Corsica", "Air Europa", "Air France", "Air India", "Air Sénégal", "Air Tahiti Nui", "Air Transat",
+  "American Airlines", "ANA", "ASKY", "Austrian Airlines", "British Airways", "Brussels Airlines", "Cathay Pacific",
+  "Condor", "Corsair", "Delta", "easyJet", "EgyptAir", "El Al", "Emirates", "Ethiopian Airlines", "Etihad",
+  "Eurowings", "Finnair", "French bee", "Iberia", "Icelandair", "ITA Airways", "Japan Airlines", "Kenya Airways",
+  "KLM", "Korean Air", "LATAM", "LOT", "Lufthansa", "Middle East Airlines", "Norwegian", "Pegasus", "Qantas",
+  "Qatar Airways", "Royal Air Maroc", "Ryanair", "SAS", "Saudia", "Singapore Airlines", "SWISS", "TAP Air Portugal",
+  "Thai Airways", "Transavia", "Tunisair", "Turkish Airlines", "United", "Vietnam Airlines", "Volotea", "Vueling",
+  "Wizz Air",
+];
+
+type Manque = { destination: string; sujet: string; repondu: boolean };
+
+/**
+ * Lit les lignes « MANQUE: Japon/formalites/oui » écrites par le modèle.
+ * Seuls des noms de listes connues sont gardés : rien de ce qu'écrit le visiteur ne peut être enregistré.
+ */
+function lireManques(texte: string): Manque[] {
+  const manques: Manque[] = [];
+  for (const [, ligne] of texte.matchAll(/^[ \t]*MANQUE[ \t]*:(.*)$/gm)) {
+    for (const partie of ligne.split(",").slice(0, 3)) {
+      const [nom = "", sujet = "", repondu = ""] = partie.split("/").map(normaliser);
+      if (!nom) continue;
+      const cle = sujet.replaceAll(" ", "_");
+      manques.push({
+        destination: lirePaysDuMonde().get(nom) ?? COMPAGNIES.find((c) => normaliser(c) === nom) ?? "Autre",
+        sujet: SUJETS.includes(cle) ? cle : "autre",
+        repondu: repondu === "oui",
+      });
+    }
+  }
+  return manques;
+}
+
 // deno-lint-ignore no-explicit-any
 function mettreEnForme(blocs: any[], fiches: Fiche[]) {
   // On ignore le texte écrit avant une recherche (« je vais chercher… »).
   const derniereRecherche = blocs.map((b) => b.type).lastIndexOf("web_search_tool_result");
   const textes = blocs.slice(derniereRecherche + 1).filter((b) => b.type === "text");
 
-  let reponse = textes.map((b) => b.text).join("").trim();
+  const brut = textes.map((b) => b.text).join("");
+  const manques = lireManques(brut);
+  let reponse = brut.replace(/^[ \t]*MANQUE[ \t]*:.*$/gm, "").trim();
   const sources = new Map<string, Source>();
 
   const ligne = reponse.match(/\n?\s*FICHES\s*:\s*(.+)\s*$/i);
@@ -383,7 +432,7 @@ function mettreEnForme(blocs: any[], fiches: Fiche[]) {
       if (c.url && !sources.has(c.url)) sources.set(c.url, { titre: c.title ?? c.url, url: c.url });
     }
   }
-  return { reponse, sources: [...sources.values()] };
+  return { reponse, sources: [...sources.values()], manques };
 }
 
 Deno.serve(async (req) => {
@@ -485,12 +534,21 @@ Deno.serve(async (req) => {
       const utiles = choisirFiches(fiches, messages);
       console.log("chat-voyageurs fiches :", utiles.length, "sur", fiches.length, [...new Set(utiles.map((f) => f.pays))].join(", "));
       const { blocs, fin } = await appelerClaude(cle, construireConsignes(utiles), messages);
-      const { reponse, sources } = mettreEnForme(blocs, utiles);
+      const { reponse, sources, manques } = mettreEnForme(blocs, utiles);
 
       if (!reponse || fin === "max_tokens" || fin === "pause_turn") {
         console.error("chat-voyageurs : réponse incomplète, fin =", fin);
         await rendre();
         return repondre({ error: "Je n'ai pas réussi à répondre, réessaie dans un instant" }, 502);
+      }
+      // Les essais d'un admin ne comptent pas. Un compteur en panne n'empêche pas de répondre.
+      if (manques.length && !profil?.is_admin) {
+        const { error } = await supabaseAdmin.rpc("chat_noter_manques", {
+          p_destinations: manques.map((m) => m.destination),
+          p_sujets: manques.map((m) => m.sujet),
+          p_repondus: manques.map((m) => m.repondu),
+        });
+        if (error) console.error("chat-voyageurs : manque non compté", error);
       }
       return repondre({ reponse, sources });
     } catch (error) {
