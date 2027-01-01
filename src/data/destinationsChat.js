@@ -24,6 +24,13 @@ const VILLES = {
   'Marrakech (RAK)': ['marrakech'],
   'Casablanca (CMN)': ['casablanca'],
   'New York (JFK)': ['new york'],
+  'Los Angeles (LAX)': ['los angeles'],
+  'San Francisco (SFO)': ['san francisco'],
+  'Miami (MIA)': ['miami'],
+  'Washington (IAD)': ['washington'],
+  'Osaka (KIX)': ['osaka', 'kyoto'],
+  'Phuket (HKT)': ['phuket'],
+  'Chiang Mai (CNX)': ['chiang mai'],
   'Istanbul (IST)': ['istanbul'],
   'Ankara (ESB)': ['ankara'],
   'Dubaï (DXB)': ['dubai'],
@@ -79,7 +86,7 @@ const CAPITALES = {
   'Helsinki (HEL)': ['finlande', 'finland'],
   'Reykjavik (KEF)': ['islande', 'iceland'],
   'Istanbul (IST)': ['turquie', 'turkey'], // pas la capitale : la ville où l'on va le plus
-  'Washington (IAD)': ['etats unis', 'usa', 'united states'],
+  'New York (JFK)': ['etats unis', 'usa', 'united states'], // pas la capitale : la ville où l'on va le plus
   'Ottawa (YOW)': ['canada'],
   'Mexico (MEX)': ['mexique', 'mexico'],
   'La Havane (HAV)': ['cuba'],
@@ -118,7 +125,9 @@ const PAYS_DES_VILLES = {
   'Sénégal': ['DSS', 'CSK'],
   'Espagne': ['MAD', 'BCN', 'AGP', 'VLC', 'SVQ', 'PMI', 'ALC', 'IBZ', 'BIO', 'TFS', 'TFN'],
   'Maroc': ['RAK', 'CMN'],
-  'États-Unis': ['JFK'],
+  'États-Unis': ['JFK', 'LAX', 'SFO', 'MIA', 'IAD'],
+  'Japon': ['KIX'],
+  'Thaïlande': ['HKT', 'CNX'],
   'Turquie': ['IST', 'ESB'],
   'Émirats arabes unis': ['DXB', 'AUH'],
 }

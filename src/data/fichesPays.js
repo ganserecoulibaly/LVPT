@@ -6,7 +6,7 @@ export const normaliser = (texte) =>
 
 // Ordre des rubriques, titre et nom de chaque champ. Un champ inconnu s'affiche avec son propre nom.
 export const RUBRIQUES = {
-  formalites: { titre: 'Visa et papiers', champs: { visa: 'Visa', prix_visa: 'Prix du visa', duree: 'Durée', passeport: 'Passeport', carte_identite: "Carte d'identité", long_sejour: 'Long séjour', a_savoir: 'À savoir' } },
+  formalites: { titre: 'Visa et papiers', champs: { visa: 'Visa', prix_visa: 'Prix du visa', duree: 'Durée', en_ligne: 'À faire en ligne', passeport: 'Passeport', carte_identite: "Carte d'identité", long_sejour: 'Long séjour', a_savoir: 'À savoir' } },
   quand_partir: { titre: 'Quand partir', champs: { meilleure_periode: 'Meilleure période', a_eviter: 'À éviter', a_savoir: 'À savoir' } },
   fetes: { titre: 'Fêtes', champs: { annee: 'Année', a_savoir: 'À savoir' } },
   argent: { titre: 'Argent sur place', champs: { monnaie: 'Monnaie', carte_ou_especes: 'Carte ou espèces', retrait_change: 'Retraits et change', pourboire: 'Pourboire', a_savoir: 'À savoir' } },
@@ -130,6 +130,8 @@ export function listeDepart(r) {
     visa && !/^non\b/i.test(visa) && `Visa : ${sansPoint(visa).toLowerCase()}`,
     // Pas de visa, mais une autorisation à demander avant (ETA, ESTA…).
     /^non\b.*\b(ETA|ESTA|autorisation)\b/i.test(visa) && `Autorisation ${visa.match(/\b(ETA|ESTA)\b/)?.[0] ?? 'de voyage'} demandée avant le départ`,
+    // Formulaire à remplir en ligne (TDAC…). L'autorisation est déjà dans la ligne du dessus.
+    r.formalites?.en_ligne && !/\b(ETA|ESTA|autorisation)\b/i.test(visa) && sansPoint(r.formalites.en_ligne),
     (palu || vaccins) && `Rendez-vous chez le médecin${vaccins ? ' : vaccins' : ''}${palu ? (vaccins ? ' et paludisme' : ' : paludisme') : ''}`,
     r.sante?.assurance && (/carte européenne/i.test(r.sante.assurance) ? sansPoint(r.sante.assurance) : 'Assurance avec hospitalisation et rapatriement'),
     r.telephone?.reglage && 'Forfait vérifié ou e-SIM installée',

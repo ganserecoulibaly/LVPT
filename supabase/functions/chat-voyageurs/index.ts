@@ -138,6 +138,20 @@ const AUTRES_NOMS: Record<string, string[]> = {
     "uae", "united arab emirates", "emirats", "emirati", "dubai", "abou dabi", "abu dhabi", "abou dhabi", "charjah",
     "sharjah", "ras al khaimah", "fujairah", "ajman",
   ],
+  "Thaïlande": [
+    "thailand", "thai", "thais", "thailandais", "thailandaise", "bkk", "suvarnabhumi", "don mueang", "krabi", "koh samui", "koh phangan",
+    "koh tao", "koh lanta", "koh phi phi", "koh lipe", "koh chang", "pattaya", "ayutthaya", "sukhothai", "chiang rai", "hua hin", "khao lak", "tdac",
+  ],
+  "Japon": [
+    "japan", "japanese", "kyoto", "narita", "haneda", "hiroshima", "nara", "hokkaido", "sapporo", "okinawa", "fukuoka", "nagoya",
+    "yokohama", "kobe", "nagasaki", "hakone", "nikko", "kanazawa", "mont fuji", "visit japan web",
+  ],
+  "États-Unis": [
+    "usa", "united states", "etats unis d amerique", "amerique du nord", "americain", "americaine", "esta", "nyc", "manhattan", "brooklyn",
+    "jfk", "newark", "washington", "chicago", "boston", "las vegas", "hawai", "hawaii", "honolulu", "californie", "floride", "orlando",
+    "texas", "houston", "dallas", "san diego", "seattle", "philadelphie", "nouvelle orleans", "louisiane", "atlanta", "grand canyon",
+    "yellowstone", "yosemite", "alaska", "arizona", "colorado",
+  ],
 };
 
 const MOTS_BAGAGES =
