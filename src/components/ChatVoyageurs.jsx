@@ -6,7 +6,7 @@ import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
 import PricingModal from './PricingModal'
 import { saveReturnTo } from './returnTo'
-import { trouverComptoir, trouverDestination } from '../data/destinationsChat'
+import { demandeItineraire, trouverComptoir, trouverDestination } from '../data/destinationsChat'
 
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
 // Affichée sur l'accueil et /decouvrir pour les visiteurs, et sur le tableau de
@@ -96,7 +96,7 @@ export default function ChatVoyageurs() {
   const navigate = useNavigate()
   const [autorise, setAutorise] = useState(!MODE_TEST)
   const [ouvert, setOuvert] = useState(false)
-  const [messages, setMessages] = useState([]) // { role, content, sources?, vol? }
+  const [messages, setMessages] = useState([]) // { role, content, sources?, vol?, itineraires? }
   const [saisie, setSaisie] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
@@ -149,7 +149,8 @@ export default function ChatVoyageurs() {
   }, [ouvert])
 
   const nbReponses = messages.filter((m) => m.role === 'assistant').length
-  const invitation = nbReponses >= ECHANGES_AVANT_INVITATION
+  // Une seule invitation à la fois : l'encadré des itinéraires remplace les autres.
+  const invitation = nbReponses >= ECHANGES_AVANT_INVITATION && !messages[messages.length - 1]?.itineraires
 
   // Nombre de posts par pays (vue publique). Si elle ne répond pas, l'invitation générale reste.
   useEffect(() => {
@@ -193,10 +194,12 @@ export default function ChatVoyageurs() {
       else if (!data?.reponse) probleme = { texte: 'Je n\'ai pas réussi à répondre. Réessaie dans un instant.' }
       else {
         // Billet d'avion : proposé une seule fois par conversation.
-        const vol = avant.some((m) => m.vol)
+        // Demande d'itinéraire : l'encadré dédié passe avant.
+        const itineraires = demandeItineraire(question)
+        const vol = itineraires || avant.some((m) => m.vol)
           ? null
           : trouverDestination(suite.filter((m) => m.role === 'user').map((m) => m.content))
-        setMessages([...suite, { role: 'assistant', content: data.reponse, sources: data.sources, vol }])
+        setMessages([...suite, { role: 'assistant', content: data.reponse, sources: data.sources, vol, itineraires }])
       }
     } catch {
       probleme = { texte: 'Le chat ne répond pas. Réessaie dans un instant.' }
@@ -244,6 +247,17 @@ export default function ChatVoyageurs() {
       navigate(chemin)
     } else {
       saveReturnTo(chemin)
+      setInscription(true)
+    }
+  }
+
+  const ouvrirItineraires = () => {
+    window.gtag?.('event', 'chat_itineraires')
+    if (connecte) {
+      setOuvert(false)
+      navigate('/itineraires')
+    } else {
+      saveReturnTo('/itineraires')
       setInscription(true)
     }
   }
@@ -307,6 +321,22 @@ export default function ChatVoyageurs() {
                   >
                     <span aria-hidden="true">✈️</span> Je te cherche un billet pour {m.vol.replace(/ \([A-Z]{3}\)$/, '')} ? C'est gratuit
                   </button>
+                )}
+                {m.itineraires && (
+                  <div className="border border-coral/40 rounded-2xl px-4 py-3">
+                    <p>
+                      <span aria-hidden="true">🗺️</span> {connecte
+                        ? 'Retrouve les itinéraires jour par jour sur le site.'
+                        : 'Avec un compte gratuit, tu vois les 3 derniers itinéraires publiés. Pour les voir tous, il faut un abonnement.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={ouvrirItineraires}
+                      className="mt-2 font-medium text-coral underline underline-offset-4"
+                    >
+                      {connecte ? 'Voir les itinéraires' : 'Créer mon compte gratuit'}
+                    </button>
+                  </div>
                 )}
               </React.Fragment>
             ))}

@@ -143,6 +143,16 @@ function chercher(phrase, noms) {
   return trouve?.destination ?? null
 }
 
+// Demande d'itinéraire (et non de trajet depuis l'aéroport ou la gare).
+const ITINERAIRE = /\b(itineraires?|itinerary|itineraries|circuits? (de|touristique|en|au|a|dans|pour)|road ?trip|(programme|planning) (de (voyage|visites?|sejour)|sur \d+ jours|pour \d+ jours))\b/
+const TRAJET = /\b(aeroport|gare|airport|station)\b/
+
+/** Vrai si la question demande un itinéraire de voyage. */
+export function demandeItineraire(question) {
+  const phrase = normaliser(question)
+  return ITINERAIRE.test(phrase) && !TRAJET.test(phrase)
+}
+
 // Dernière destination citée, en remontant les questions.
 function derniereDestination(questions) {
   for (const phrase of questions.map(normaliser).reverse()) {

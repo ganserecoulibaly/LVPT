@@ -14,9 +14,12 @@ export function isShareablePath(path) {
     || /^\/voyage-commun\?pays=[^/&]+$/.test(path)
 }
 
+// Page Itinéraires, depuis le chat voyageurs : mémorisable, sans être un lien partageable.
+const estMemorisable = (path) => path === '/itineraires' || isShareablePath(path)
+
 export function saveReturnTo(path) {
   try {
-    if (!isShareablePath(path)) return
+    if (!estMemorisable(path)) return
     localStorage.setItem(KEY, JSON.stringify({ path, ts: Date.now() }))
   } catch { /* ignoré */ }
 }
@@ -28,7 +31,7 @@ export function consumeReturnTo() {
     if (!raw) return null
     localStorage.removeItem(KEY)
     const { path, ts } = JSON.parse(raw)
-    if (!isShareablePath(path) || Date.now() - ts > TTL_MS) return null
+    if (!estMemorisable(path) || Date.now() - ts > TTL_MS) return null
     return path
   } catch {
     return null
