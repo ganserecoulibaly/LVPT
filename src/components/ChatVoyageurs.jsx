@@ -7,13 +7,13 @@ import AuthModal from './AuthModal'
 import PricingModal from './PricingModal'
 
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
-// Affichée sur l'accueil pour les visiteurs, et sur le tableau de bord pour
-// les inscrits (l'accueil y renvoie les personnes connectées).
+// Affichée sur l'accueil et /decouvrir pour les visiteurs, et sur le tableau de
+// bord pour les inscrits (ces deux pages y renvoient les personnes connectées).
 //
 // MODE_TEST à true : seul un compte admin voit la bulle. À changer ici ET
 // dans l'Edge Function.
 const MODE_TEST = false
-const PAGES = ['/', '/dashboard']
+const PAGES = ['/', '/decouvrir', '/dashboard']
 
 // Variable posée par CookieConsent tant que son bandeau est affiché.
 const AU_DESSUS_DU_BANDEAU = { marginBottom: 'var(--bandeau-cookies, 0px)' }

@@ -1,6 +1,6 @@
 # Chat voyageurs — documentation technique
 
-Bulle de chat « infos pratiques » (visa, déplacements, santé, argent…) affichée sur l'accueil pour les visiteurs et sur le tableau de bord pour les inscrits.
+Bulle de chat « infos pratiques » (visa, déplacements, santé, argent…) affichée sur l'accueil et la page `/decouvrir` pour les visiteurs et sur le tableau de bord pour les inscrits.
 
 ## Vue d'ensemble
 
@@ -34,7 +34,7 @@ Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme
 - Secret requis : `ANTHROPIC_API_KEY` (Supabase, Edge Functions, Secrets). `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis par Supabase.
 - La fonction est déployée avec la vérification JWT activée (valeur par défaut, rien dans `config.toml`). Un visiteur sans compte envoie la clé publique du site : la fonction ne trouve alors aucun utilisateur et le traite comme visiteur.
 - Origines autorisées (CORS) : `levoyagepourtous.com`, `www.levoyagepourtous.com` et `localhost:5173`. Pour un autre domaine, modifier `ALLOWED_ORIGINS`.
-- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 12) au 24/12/2026.
+- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 18) au 31/12/2026.
 
 ## Réglages dans le code
 
@@ -51,7 +51,7 @@ Dans `index.ts` :
 | `MODELE` | `claude-haiku-5-5` | Modèle utilisé |
 | `MAX_MESSAGES` / `MAX_CARACTERES` | 20 / 1000 | Historique envoyé et longueur d'une question |
 
-Dans `ChatVoyageurs.jsx` : `MODE_TEST` (à garder identique à celui de la fonction), `PAGES` (`/` et `/dashboard`), `CATEGORIES` (boutons et pays proposés), `ECHANGES_AVANT_INVITATION`.
+Dans `ChatVoyageurs.jsx` : `MODE_TEST` (à garder identique à celui de la fonction), `PAGES` (`/`, `/decouvrir` et `/dashboard`), `CATEGORIES` (boutons et pays proposés), `ECHANGES_AVANT_INVITATION`.
 
 ## Limites quotidiennes
 
