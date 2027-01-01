@@ -3,7 +3,7 @@ import LegalPageLayout from './LegalPageLayout'
 
 export default function Confidentialite() {
   return (
-    <LegalPageLayout title="Politique de confidentialité" updatedAt="24 décembre 2026">
+    <LegalPageLayout title="Politique de confidentialité" updatedAt="1er janvier 2027">
       <p>La présente politique décrit les traitements de données personnelles mis en œuvre dans le cadre de Le Voyage Pour Tous (LVPT).</p>
       <h2>1. Responsable du traitement</h2>
       <p>Le responsable du traitement est <strong>COULIBALY GANSERE</strong>, entrepreneur individuel et éditeur de LVPT.</p>
@@ -16,7 +16,7 @@ export default function Confidentialite() {
         <li><strong>Interactions :</strong> favoris, votes, commentaires, propositions et signalements lorsqu'ils sont proposés par le service.</li>
         <li><strong>Abonnement et paiement :</strong> informations relatives au plan souscrit et à la transaction. Les coordonnées bancaires sont traitées par Stripe et ne sont pas stockées par LVPT.</li>
         <li><strong>Données techniques :</strong> informations nécessaires au fonctionnement, à la sécurité et à la prévention des abus, selon les services techniques utilisés.</li>
-        <li><strong>Assistant voyage :</strong> questions posées dans le chat, transmises à notre prestataire d'intelligence artificielle pour produire la réponse. LVPT n'enregistre pas le contenu des conversations. Pour limiter le nombre de questions par jour, un identifiant aléatoire est conservé dans votre navigateur et des compteurs anonymisés ou liés à votre compte sont conservés environ deux jours. N'indiquez pas de données personnelles ou de santé dans vos questions.</li>
+        <li><strong>Assistant voyage :</strong> questions posées dans le chat, transmises à notre prestataire d'intelligence artificielle pour produire la réponse. LVPT n'enregistre pas le contenu des conversations. Pour limiter le nombre de questions par jour, un identifiant aléatoire est conservé dans votre navigateur et des compteurs anonymisés ou liés à votre compte sont conservés environ deux jours. Le pays ou la compagnie et le sujet des questions sans réponse dans nos fiches sont comptés, sans lien avec vous. N'indiquez pas de données personnelles ou de santé dans vos questions.</li>
         <li><strong>Communications :</strong> données nécessaires à l'envoi des emails de service et, lorsque vous y avez consenti, des communications marketing.</li>
       </ul>
       <h2>3. Finalités et bases légales</h2>
