@@ -107,6 +107,8 @@ export default function ChatVoyageurs() {
   const filRef = useRef(null)
 
   const surLaPage = PAGES.includes(pathname)
+  // Sur mobile, /decouvrir garde une bulle ronde : elle cacherait sinon le bouton de recherche.
+  const compacte = pathname === '/decouvrir'
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_evenement, session) => {
@@ -210,10 +212,10 @@ export default function ChatVoyageurs() {
           type="button"
           onClick={() => setOuvert(true)}
           style={AU_DESSUS_DU_BANDEAU}
-          className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 h-14 px-5 rounded-full bg-navy text-white font-sans text-sm font-medium shadow-lg hover:bg-navy-light transition-colors flex items-center gap-2"
+          className={`fixed right-4 sm:bottom-6 sm:right-6 z-40 h-14 rounded-full bg-navy text-white font-sans text-sm font-medium shadow-lg hover:bg-navy-light transition-colors flex items-center justify-center gap-2 sm:w-auto sm:px-5 ${compacte ? 'bottom-4 w-14' : 'bottom-24 px-5'}`}
         >
           <MessageCircle size={20} aria-hidden="true" />
-          Une question sur ton voyage ?
+          <span className={compacte ? 'sr-only sm:not-sr-only' : ''}>Une question sur ton voyage ?</span>
         </button>
       )}
 
