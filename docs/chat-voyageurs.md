@@ -95,7 +95,7 @@ Table `d_info_compagnies`, accessible seulement aux administrateurs : `compagnie
 | `bagages` | `cabine`, `tarif_basic`, `soute`, `soute_par_destination` (départ de Paris, par ville, cabine et tarif), `flying_blue`, `bagage_en_plus`, `trop_lourd_ou_grand`, `bebe`, `poussette_cabine`, `liquides`, `batterie_externe`, `cigarette_electronique`, `bagage_manquant`, `bagage_abime`, `a_savoir` |
 | `xp` | `bareme` (par distance et cabine), `par_destination`, `tarif_economy`, `correspondance`, `statuts`, `a_savoir` |
 
-Compagnie en service : Air France. La fiche `xp` est désactivée (`actif` = false) : le chat ne répond pas sur les XP, le barème sert à EVA. Les sources sont uniquement les pages officielles de la compagnie. Une source avec `champs` ne s'affiche que si la réponse utilise un de ces champs. Le site d'Air France refuse les lectures automatiques : la mise à jour se fait depuis un vrai navigateur.
+Compagnies en service : Air France, easyJet, Emirates, Etihad, Iberia, Qatar Airways, Ryanair, Transavia, Vueling. La fiche `xp` est désactivée (`actif` = false) : le chat ne répond pas sur les XP, le barème sert à EVA. Les sources sont uniquement les pages officielles de la compagnie. Une source avec `champs` ne s'affiche que si la réponse utilise un de ces champs. Le site d'Air France refuse les lectures automatiques : la mise à jour se fait depuis un vrai navigateur.
 
 Dès qu'une fiche est utilisée, le modèle termine sa réponse par une ligne `FICHES: Pays/rubrique[/Ville]` (ou `Compagnie/rubrique[/champ]`). La fonction la retire du texte et affiche à la place les sources de la fiche sous la réponse.
 
@@ -138,3 +138,11 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 - Pays sans fiche (Japon…) : aucune fiche, recherche sur France Diplomatie.
 - Bagages sans compagnie citée : toutes les fiches compagnies.
 - Les journaux de la fonction indiquent les fiches envoyées à chaque question.
+
+## Sources de « En cas de problème »
+
+Pour la rubrique `probleme`, le modèle cite chaque champ utilisé (`FICHES: Égypte/probleme/passeport_vole`). Une source qui a des `champs` ne s'affiche que si l'un d'eux est cité. Si aucun champ n'est cité, toutes les sources s'affichent. Une source sans `champs` s'affiche quand aucune source précise ne correspond.
+
+## Accès par EVA (n8n)
+
+Le workflow « EVA - Outil Infos Voyage » lit les mêmes fiches (`actif` = true) en lecture seule, sans IA. EVA l'appelle avec l'outil `infos_voyage` (`pays`, `sujets`, `compagnie`) et écrit la réponse. Une fiche ajoutée ou corrigée dans Supabase sert donc au site et à EVA, sans rien changer dans n8n. Une nouvelle rubrique est à ajouter dans la liste `RUBRIQUES` du nœud « Choisir les fiches » et dans la description de `sujets` du nœud `infos_voyage`.

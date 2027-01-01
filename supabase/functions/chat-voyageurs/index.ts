@@ -285,6 +285,7 @@ FIN DE RÉPONSE
 - Si tu as utilisé une ou plusieurs fiches, termine par une dernière ligne exactement sous cette forme, avec le pays et la rubrique tels qu'écrits dans les fiches, quelle que soit la langue : FICHES: Pays1/rubrique, Pays2/rubrique
 - Si tu as donné la réponse d'une ville du champ « aeroports », ajoute cette ville telle qu'écrite dans la fiche : FICHES: Pays1/rubrique/Ville
 - Pour une fiche de compagnie, écris le nom de la compagnie à la place du pays. Pour la rubrique bagages, ajoute le nom exact de chaque champ utilisé, avec une citation par champ : FICHES: Air France/bagages/cabine, Air France/bagages/soute
+- Pour la rubrique probleme d'un pays, ajoute de la même façon le nom exact de chaque champ utilisé dans ta réponse, et seulement ceux-là : FICHES: Pays1/probleme/passeport_vole, Pays1/probleme/consulat
 - Sinon, n'ajoute pas cette ligne.
 
 FICHES VÉRIFIÉES
@@ -369,7 +370,10 @@ function mettreEnForme(blocs: any[], fiches: Fiche[]) {
         ? (f.sources ?? []).slice(0, 1)
         : f.source_url
         ? [{ nom: `France Diplomatie : ${f.pays}`, url: f.source_url }]
-        : [];
+        : precisions.length
+        ? []
+        // Aucun champ cité alors que toutes les sources en ont un : on les affiche toutes plutôt qu'aucune.
+        : (f.sources ?? []).filter((l) => l.champs);
       for (const l of liens) sources.set(l.url, { titre: l.nom, url: l.url, verifie_le: f.verifie_le });
     }
   }
