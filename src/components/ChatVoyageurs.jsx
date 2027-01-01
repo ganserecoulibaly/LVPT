@@ -273,9 +273,13 @@ export default function ChatVoyageurs() {
                   {m.role === 'assistant' && <Sources sources={m.sources} />}
                 </div>
                 {m.vol && (
-                  <Puce onClick={() => chercherVol(m.vol)}>
+                  <button
+                    type="button"
+                    onClick={() => chercherVol(m.vol)}
+                    className="w-full text-left bg-coral text-white font-medium rounded-2xl px-4 py-3 hover:bg-coral/90 transition-colors"
+                  >
                     <span aria-hidden="true">✈️</span> Je te cherche un billet pour {m.vol.replace(/ \([A-Z]{3}\)$/, '')} ? C'est gratuit
-                  </Puce>
+                  </button>
                 )}
               </React.Fragment>
             ))}
