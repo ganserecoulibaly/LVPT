@@ -25,7 +25,9 @@ const VILLES = {
   'Casablanca (CMN)': ['casablanca'],
   'New York (JFK)': ['new york'],
   'Istanbul (IST)': ['istanbul'],
+  'Ankara (ESB)': ['ankara'],
   'Dubaï (DXB)': ['dubai'],
+  'Abou Dabi (AUH)': ['abou dabi', 'abu dhabi', 'abou dhabi'],
 }
 
 const CAPITALES = {
@@ -76,7 +78,7 @@ const CAPITALES = {
   'Oslo (OSL)': ['norvege', 'norway'],
   'Helsinki (HEL)': ['finlande', 'finland'],
   'Reykjavik (KEF)': ['islande', 'iceland'],
-  'Ankara (ESB)': ['turquie', 'turkey'],
+  'Istanbul (IST)': ['turquie', 'turkey'], // pas la capitale : la ville où l'on va le plus
   'Washington (IAD)': ['etats unis', 'usa', 'united states'],
   'Ottawa (YOW)': ['canada'],
   'Mexico (MEX)': ['mexique', 'mexico'],
@@ -101,7 +103,7 @@ const CAPITALES = {
   'Colombo (CMB)': ['sri lanka'],
   'Katmandou (KTM)': ['nepal'],
   'Malé (MLE)': ['maldives'],
-  'Abou Dabi (AUH)': ['emirats arabes unis', 'emirats'],
+  'Dubaï (DXB)': ['emirats arabes unis', 'emirats'], // idem
   'Doha (DOH)': ['qatar'],
   'Mascate (MCT)': ['oman'],
   'Amman (AMM)': ['jordanie'],
@@ -117,8 +119,8 @@ const PAYS_DES_VILLES = {
   'Espagne': ['MAD', 'BCN', 'AGP', 'VLC', 'SVQ', 'PMI', 'ALC', 'IBZ', 'BIO', 'TFS', 'TFN'],
   'Maroc': ['RAK', 'CMN'],
   'États-Unis': ['JFK'],
-  'Turquie': ['IST'],
-  'Émirats arabes unis': ['DXB'],
+  'Turquie': ['IST', 'ESB'],
+  'Émirats arabes unis': ['DXB', 'AUH'],
 }
 
 // Papiers volés, accident, agression… : ce n'est pas le moment de proposer un billet.

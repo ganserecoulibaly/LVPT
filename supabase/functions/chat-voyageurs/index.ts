@@ -125,6 +125,19 @@ const AUTRES_NOMS: Record<string, string[]> = {
     "greece", "grec", "athenes", "athens", "santorin", "santorini", "mykonos", "crete", "heraklion", "rhodes", "corfou", "thessalonique",
     "paros", "naxos", "cyclades", "zakynthos", "zante", "kos", "milos", "meteores", "peloponnese", "chania", "la canee",
   ],
+  "Turquie": [
+    "turkey", "turkiye", "turc", "turque", "istanbul", "ankara", "antalya", "cappadoce", "cappadocia", "goreme", "izmir", "bodrum",
+    "pamukkale", "ephese", "marmaris", "fethiye", "alanya", "dalaman", "konya", "trabzon", "bosphore", "sabiha gokcen",
+  ],
+  "Royaume-Uni": [
+    "uk", "united kingdom", "angleterre", "england", "grande bretagne", "great britain", "britannique", "ecosse", "scotland",
+    "pays de galles", "wales", "irlande du nord", "londres", "london", "edimbourg", "edinburgh", "glasgow", "manchester", "liverpool",
+    "birmingham", "bristol", "oxford", "cambridge", "brighton", "belfast", "cardiff", "heathrow", "gatwick", "stansted", "luton",
+  ],
+  "Émirats arabes unis": [
+    "uae", "united arab emirates", "emirats", "emirati", "dubai", "abou dabi", "abu dhabi", "abou dhabi", "charjah",
+    "sharjah", "ras al khaimah", "fujairah", "ajman",
+  ],
 };
 
 const MOTS_BAGAGES =

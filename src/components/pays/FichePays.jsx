@@ -223,11 +223,13 @@ function Contenu({ fiche, connecte, setConnexion }) {
   const fixe = paysFixe(fiche.pays)
   const essentiel = resumer(r)
   const annee = useMemo(() => lireAnnee(r.quand_partir, r.fetes), [r])
-  const trajets = useMemo(() => lireAeroports(r.se_deplacer, fixe?.capitale), [r, fixe])
-  const liste = useMemo(() => listeDepart(r), [r])
-  const numeros = lireNumeros(r.probleme?.urgences ?? r.securite?.urgence)
   const destination = trouverDestination([fiche.pays])
   const ville = destination?.replace(/ \([A-Z]{3}\)$/, '')
+  // La ville du bouton « Chercher un vol » d'abord, sinon la capitale.
+  const premiere = ville && r.se_deplacer?.aeroports?.[ville] ? ville : fixe?.capitale
+  const trajets = useMemo(() => lireAeroports(r.se_deplacer, premiere), [r, premiere])
+  const liste = useMemo(() => listeDepart(r), [r])
+  const numeros = lireNumeros(r.probleme?.urgences ?? r.securite?.urgence)
   const horsEuro = fixe && fixe.devise !== 'EUR'
   const moisActuel = new Date().getMonth()
   const transports = lignes('se_deplacer', r.se_deplacer, ['aeroport'])

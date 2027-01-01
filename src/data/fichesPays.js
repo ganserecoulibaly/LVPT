@@ -11,7 +11,7 @@ export const RUBRIQUES = {
   fetes: { titre: 'Fêtes', champs: { annee: 'Année', a_savoir: 'À savoir' } },
   argent: { titre: 'Argent sur place', champs: { monnaie: 'Monnaie', carte_ou_especes: 'Carte ou espèces', retrait_change: 'Retraits et change', pourboire: 'Pourboire', a_savoir: 'À savoir' } },
   se_deplacer: { titre: 'Se déplacer', champs: { aeroport: "Depuis l'aéroport", taxis: 'Taxis', applis: 'Applis', en_ville: 'En ville', entre_villes: 'Entre les villes', location_voiture: 'Louer une voiture' } },
-  sante: { titre: 'Santé et vaccins', champs: { vaccins_obligatoires: 'Vaccins obligatoires', vaccins_conseilles: 'Vaccins conseillés', paludisme: 'Paludisme', moustiques: 'Moustiques', eau_repas: 'Eau et repas', assurance: 'Assurance', fievre: 'Fièvre', urgence: 'Urgence' } },
+  sante: { titre: 'Santé et vaccins', champs: { vaccins_obligatoires: 'Vaccins obligatoires', vaccins_conseilles: 'Vaccins conseillés', paludisme: 'Paludisme', moustiques: 'Moustiques', eau_repas: 'Eau et repas', assurance: 'Assurance', fievre: 'Fièvre', alcool: 'Alcool', tiques: 'Tiques', chaleur: 'Chaleur', soins: 'Se soigner sur place', soins_esthetiques: 'Soins esthétiques', animaux: 'Animaux', urgence: 'Urgence' } },
   securite: { titre: 'Sécurité', champs: { niveau: 'Vigilance', risques: 'Sur place', zones_a_eviter: 'Zones à éviter', lois: 'La loi', urgence: 'Urgence' } },
   telephone: { titre: 'Téléphone et internet', champs: { operateur: 'Ton forfait', esim: 'e-SIM', compatibilite: 'Ton téléphone', reglage: 'Réglage', sim_locale: 'SIM locale', appels: 'Appels' } },
   bebe: { titre: 'Avec un bébé', champs: { papiers: 'Papiers', sante: 'Santé', sur_place: 'Sur place', moustiques: 'Moustiques', chaleur: 'Chaleur', voiture: 'En voiture' } },
@@ -128,6 +128,8 @@ export function listeDepart(r) {
   return [
     r.formalites?.passeport && `${/^accept/i.test(r.formalites.carte_identite ?? '') ? "Carte d'identité ou passeport" : 'Passeport'} : ${sansPoint(r.formalites.passeport).toLowerCase()}`,
     visa && !/^non\b/i.test(visa) && `Visa : ${sansPoint(visa).toLowerCase()}`,
+    // Pas de visa, mais une autorisation à demander avant (ETA, ESTA…).
+    /^non\b.*\b(ETA|ESTA|autorisation)\b/i.test(visa) && `Autorisation ${visa.match(/\b(ETA|ESTA)\b/)?.[0] ?? 'de voyage'} demandée avant le départ`,
     (palu || vaccins) && `Rendez-vous chez le médecin${vaccins ? ' : vaccins' : ''}${palu ? (vaccins ? ' et paludisme' : ' : paludisme') : ''}`,
     r.sante?.assurance && (/carte européenne/i.test(r.sante.assurance) ? sansPoint(r.sante.assurance) : 'Assurance avec hospitalisation et rapatriement'),
     r.telephone?.reglage && 'Forfait vérifié ou e-SIM installée',
