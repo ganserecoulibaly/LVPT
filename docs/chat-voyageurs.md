@@ -35,7 +35,7 @@ Le front ne contient aucune clé : la clé de l'API Anthropic n'existe que comme
 - Secret requis : `ANTHROPIC_API_KEY` (Supabase, Edge Functions, Secrets). `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis par Supabase.
 - La fonction est déployée avec la vérification JWT activée (valeur par défaut, rien dans `config.toml`). Un visiteur sans compte envoie la clé publique du site : la fonction ne trouve alors aucun utilisateur et le traite comme visiteur.
 - Origines autorisées (CORS) : `levoyagepourtous.com`, `www.levoyagepourtous.com` et `localhost:5173`. Pour un autre domaine, modifier `ALLOWED_ORIGINS`.
-- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 23) au 01/01/2027.
+- Déploiement : `supabase functions deploy chat-voyageurs`, ou via l'outil MCP Supabase. Le fichier du dépôt est identique à la version en production (version 24) au 01/01/2027.
 
 ## Réglages dans le code
 
@@ -143,6 +143,8 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 ## Sources de « En cas de problème »
 
 Pour la rubrique `probleme`, le modèle cite chaque champ utilisé (`FICHES: Égypte/probleme/passeport_vole`). Une source qui a des `champs` ne s'affiche que si l'un d'eux est cité. Si aucun champ n'est cité, toutes les sources s'affichent. Une source sans `champs` s'affiche quand aucune source précise ne correspond.
+
+Pour `se_deplacer`, le champ `location_voiture` est cité quand la réponse parle de voiture : ses sources s'ajoutent alors aux sources générales du pays. Une source de ville, elle, les remplace.
 
 ## Accès par EVA (n8n)
 
