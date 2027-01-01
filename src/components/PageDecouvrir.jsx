@@ -4,6 +4,7 @@ import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
 import FlightHotelSearch from './FlightHotelSearch'
 import Footer from './Footer'
+import GlobePays from './pays/GlobePays'
 
 // Page publique unique pour le trafic des ads et des réseaux sociaux.
 // Le contenu vient de deux vues Supabase lisibles sans connexion :
@@ -170,6 +171,13 @@ export default function PageDecouvrir() {
             <FlightHotelSearch key={destination} source="decouvrir" destinationInitiale={destination} />
           </div>
         )}
+      </section>
+
+      {/* Infos par pays */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+        <h2 className="section-title text-3xl md:text-4xl text-center mb-2">L'essentiel, pays par pays</h2>
+        <p className="section-subtitle text-center max-w-xl mx-auto mb-8">Visa, monnaie, meilleure période : tape un pays, le globe t'y emmène.</p>
+        <GlobePays />
       </section>
 
       {/* Itinéraire */}

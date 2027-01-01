@@ -109,8 +109,13 @@ export const OUTILS = [
   },
   {
     nom: 'Boîte à outils',
-    acces: 'Menu de gauche > Boîte à outils',
+    acces: 'Menu de gauche > Outils > Boîte à outils',
     contenu: 'Des outils pratiques à portée de main, sans rien publier : ' + TOOLBOX_TOOLS.join(', ') + '.',
+  },
+  {
+    nom: 'Informations pays',
+    acces: 'Menu de gauche > Outils > Informations pays',
+    contenu: 'Une fiche par pays avec l’essentiel avant de partir : visa, argent, santé, sécurité, transports, fêtes et numéros d’urgence.',
   },
 ]
 

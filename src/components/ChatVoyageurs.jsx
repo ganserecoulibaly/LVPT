@@ -11,6 +11,7 @@ import { demandeItineraire, trouverComptoir, trouverDestination } from '../data/
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
 // Affichée sur l'accueil et /decouvrir pour les visiteurs, et sur le tableau de
 // bord pour les inscrits (ces deux pages y renvoient les personnes connectées).
+// Les pages /pays l'affichent pour tout le monde et l'ouvrent avec l'événement « lvpt:ouvrir-chat ».
 //
 // MODE_TEST à true : seul un compte admin voit la bulle. À changer ici ET
 // dans l'Edge Function.
@@ -110,9 +111,10 @@ export default function ChatVoyageurs() {
   const champRef = useRef(null)
   const filRef = useRef(null)
 
-  const surLaPage = PAGES.includes(pathname)
-  // Sur mobile, /decouvrir garde une bulle ronde : elle cacherait sinon le bouton de recherche.
-  const compacte = pathname === '/decouvrir'
+  const surPays = /^\/pays(\/|$)/.test(pathname)
+  const surLaPage = PAGES.includes(pathname) || surPays
+  // Sur mobile, /decouvrir et /pays gardent une bulle ronde : elle cacherait sinon le contenu.
+  const compacte = pathname === '/decouvrir' || surPays
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_evenement, session) => {
@@ -139,6 +141,12 @@ export default function ChatVoyageurs() {
       .catch(() => { if (!annule) setAutorise(false) })
     return () => { annule = true }
   }, [surLaPage])
+
+  useEffect(() => {
+    const ouvrir = () => setOuvert(true)
+    window.addEventListener('lvpt:ouvrir-chat', ouvrir)
+    return () => window.removeEventListener('lvpt:ouvrir-chat', ouvrir)
+  }, [])
 
   useEffect(() => {
     if (!ouvert) return undefined

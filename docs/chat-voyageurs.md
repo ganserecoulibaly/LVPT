@@ -146,6 +146,23 @@ Pour la rubrique `probleme`, le modèle cite chaque champ utilisé (`FICHES: Ég
 
 Pour `se_deplacer`, le champ `location_voiture` est cité quand la réponse parle de voiture : ses sources s'ajoutent alors aux sources générales du pays. Une source de ville, elle, les remplace.
 
+## Pages pays
+
+Les mêmes fiches alimentent le site, par la vue publique `v_public_info_pays` (`supabase/v_public_info_pays.sql`) : tout ce qui est `actif` dans `d_info_pays` est donc visible par tous.
+
+| Page | Fichier |
+| --- | --- |
+| `/pays` (liste) | `src/components/pays/ListePays.jsx` |
+| `/pays/:slug` (fiche) | `src/components/pays/FichePays.jsx` |
+| Globe de `/decouvrir` | `src/components/pays/GlobePays.jsx` (bibliothèque `cobe`) |
+| Version pour les moteurs de recherche et les aperçus de lien | `api/seo/pays.js`, `api/seo/sitemap.js`, `vercel.json` |
+
+- Un pays ajouté dans `d_info_pays` a sa page, sa place dans la liste, le globe et le plan du site sans toucher au code. Une rubrique absente ne s'affiche pas.
+- `src/data/fichesPays.js` lit les textes : mois de `quand_partir`, dates de `fetes`, numéros de `urgences`, durée des trajets. Garder la forme des fiches existantes (« Novembre à mars. », « Police : 17. »).
+- Données fixes des 196 pays : `src/data/pays.json` (capitale, fuseau, monnaie) et `public/formes-pays/` (contours, projet world-countries, licence ODbL).
+- Les 3 boutons sous le globe : `MIS_EN_AVANT` dans `GlobePays.jsx`.
+- Le bouton « Préparer mon voyage » (`NextTripCard.jsx`) s'affiche si le pays du vol a une fiche.
+
 ## Accès par EVA (n8n)
 
 Le workflow « EVA - Outil Infos Voyage » lit les mêmes fiches (`actif` = true) en lecture seule, sans IA. EVA l'appelle avec l'outil `infos_voyage` (`pays`, `sujets`, `compagnie`) et écrit la réponse. Une fiche ajoutée ou corrigée dans Supabase sert donc au site et à EVA, sans rien changer dans n8n. Une nouvelle rubrique est à ajouter dans la liste `RUBRIQUES` du nœud « Choisir les fiches » et dans la description de `sujets` du nœud `infos_voyage`.

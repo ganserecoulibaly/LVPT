@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
+import { Link } from 'react-router-dom'
 import { formatDate, daysUntil } from './dateUtils'
+import { ficheDuVol } from './pays/paysDuMonde'
 
 export default function NextTripCard() {
   const [vol, setVol] = useState(null)
   const [hebergement, setHebergement] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [fiche, setFiche] = useState(null) // fiche du pays de destination, s'il en a une
 
   useEffect(() => {
     async function loadTrip() {
@@ -20,6 +23,15 @@ export default function NextTripCard() {
     }
     loadTrip()
   }, [])
+
+  useEffect(() => {
+    if (!vol) return undefined
+    let annule = false
+    ficheDuVol(vol.aeroport_arrivee)
+      .then((f) => { if (!annule) setFiche(f) })
+      .catch((e) => console.error('Prochain voyage : fiche pays non lue', e))
+    return () => { annule = true }
+  }, [vol])
 
   if (loading) return null
 
@@ -61,6 +73,15 @@ export default function NextTripCard() {
           {hebergement ? '✓' : '○'} Hébergement {hebergement ? 'réservé' : 'à réserver'}
         </span>
       </div>
+
+      {fiche && (
+        <Link
+          to={`/pays/${fiche.slug}`}
+          className="mt-5 inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full bg-white text-[#8B2F1A] text-sm font-medium hover:bg-white/90 transition-colors"
+        >
+          Préparer mon voyage
+        </Link>
+      )}
     </div>
   )
 }
