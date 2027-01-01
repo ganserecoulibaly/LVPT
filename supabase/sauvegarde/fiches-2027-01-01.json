@@ -1758,6 +1758,705 @@
    "verifie_le": "2026-12-24",
    "nationalite": null,
    "source_maj_le": null
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "bebe",
+   "contenu": {
+    "sante": "Sa propre carte européenne d'assurance maladie.",
+    "chaleur": "Éviter les heures chaudes.",
+    "papiers": "Sa carte d'identité ou son passeport. Le livret de famille ne suffit pas.",
+    "voiture": "Siège auto obligatoire, même en location.",
+    "moustiques": "Pas de répulsif sur la peau avant 6 mois : moustiquaire et vêtements couvrants."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "France Diplomatie : Italie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Service-public : papiers d'un mineur à l'étranger",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35551/0_0?idFicheParent=F1922"
+    },
+    {
+     "nom": "Sante.fr : voyager avec un bébé",
+     "url": "https://www.sante.fr/node/1871307"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "fetes",
+   "contenu": {
+    "annee": "2027",
+    "dates": {
+     "Pâques": "28 mars",
+     "Toussaint": "1er novembre",
+     "Épiphanie": "6 janvier",
+     "Immaculée Conception": "8 décembre",
+     "Ferragosto (Assomption)": "15 août",
+     "Fête de la Libération": "25 avril",
+     "Fête de la République": "2 juin",
+     "Saint François d'Assise": "4 octobre"
+    }
+   },
+   "sources": [
+    {
+     "nom": "Visitaritalia : calendrier 2027",
+     "url": "https://visitaritalia.com/fr/blog/italy-2027-calendar-public-holidays-events-and-best-dates/"
+    },
+    {
+     "nom": "Vivere in Italien : jours fériés 2027",
+     "url": "https://vivereinitalien.de/fr/jours-feries-en-italie-en-2027-dates-et-ponts"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "sante",
+   "contenu": {
+    "urgence": "Ambulance : 118.",
+    "assurance": "Carte européenne d'assurance maladie, à demander 15 jours avant. Assurance avec hospitalisation et rapatriement en plus.",
+    "eau_repas": "Eau du robinet et des fontaines potable, sauf dans quelques régions reculées.",
+    "moustiques": "Ils peuvent transmettre le virus du Nil occidental (surtout dans le nord), le chikungunya et la dengue : se protéger des piqûres.",
+    "vaccins_conseilles": "Vaccins français à jour.",
+    "vaccins_obligatoires": "Aucun."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "France Diplomatie : Italie, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-contacts-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "argent",
+   "contenu": {
+    "monnaie": "Euro.",
+    "a_savoir": "Venise à la journée, entre le 26 mars et le 15 août 2027 : entrée payante certains jours (72 au total), de 8 h 30 à 16 h 30. 5 € en payant au moins 10 jours avant, sinon 10 €. Gratuit pour ceux qui dorment à Venise, avec un QR code à demander en ligne.",
+    "pourboire": "Pas obligatoire. Le couvert (coperto), souvent 1 à 3 € par personne, est déjà sur l'addition.",
+    "retrait_change": "Distributeurs des agences bancaires.",
+    "carte_ou_especes": "Carte presque partout, avec un peu d'espèces pour les petits commerces et la taxe de séjour."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Routard : argent en Italie",
+     "url": "https://www.routard.com/fr/guide/a/argent-et-budget/europe/italie"
+    },
+    {
+     "nom": "Italy Frontier : monnaie en Italie",
+     "url": "https://italyfrontier.com/fr/about-italy/currency/"
+    },
+    {
+     "nom": "Ville de Venise : contribution d'accès 2027",
+     "url": "https://live.comune.venezia.it/index.php/it/2026/11/contributo-di-accesso-2027-5-euro-chi-prenota-dieci-giorni-prima"
+    },
+    {
+     "nom": "Atterrir : visiter Venise",
+     "url": "https://www.atterrir.com/fr/visiter-venise"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "douane",
+   "contenu": {
+    "interdits": "Drogues et contrefaçons. Sable, galets et coquillages de Sardaigne.",
+    "medicaments": "Pour ses besoins personnels.",
+    "alcool_tabac": "Pas de limite fixe pour un usage personnel.",
+    "retour_france": "Achats pour usage personnel : rien à payer.",
+    "argent_liquide": "À déclarer à partir de 10 000 €."
+   },
+   "sources": [
+    {
+     "nom": "Douane française : quantités autorisées",
+     "url": "https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-valeur-et-en-quantites"
+    },
+    {
+     "nom": "Economie.gouv : règles de la douane",
+     "url": "https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/passer-les-frontieres-les-regles-de-la-douane"
+    },
+    {
+     "nom": "France Diplomatie : Italie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-informations-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "pratique",
+   "contenu": {
+    "langue": "Italien.",
+    "prises": "Les fiches plates à 2 broches passent. Pour les grosses fiches rondes, prévoir un adaptateur : beaucoup de prises italiennes ont 3 trous alignés.",
+    "decalage_horaire": "Même heure qu'en France."
+   },
+   "sources": [],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "probleme",
+   "contenu": {
+    "consulat": "En semaine, en journée. Rome : Via Giulia 252, +39 06 96 74 80 49. Milan : Via Privata Cesare Mangili 1, +39 02 38 59 40 17. Naples : Via Crispi 86, +39 081 080 80 12. Urgence grave : ambassade à Rome, +39 06 68 60 15 00.",
+    "urgences": "Numéro unique : 112. Ambulance : 118. Pompiers : 115. Police : 113.",
+    "carte_volee": "La bloquer tout de suite dans l'appli de la banque, ou appeler le numéro international inscrit au dos. Le 0 892 705 705 passe souvent mal depuis l'étranger.",
+    "passeport_vole": "Déclarer le vol à la police locale, puis aller au consulat avec la déclaration. Le consulat peut donner un laissez-passer, valable seulement pour rentrer en France.",
+    "avant_de_partir": "Garder une photo du passeport et le numéro de sa banque ailleurs que dans son portefeuille."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-contacts-utiles",
+     "champs": [
+      "urgences",
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Service-public : ambassade de France à Rome",
+     "url": "https://lannuaire.service-public.gouv.fr/ambassades/b864f0fb-97b4-44ec-84b3-8c6e84f31db4",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Milan",
+     "url": "https://it.diplomatie.gouv.fr/fr/consulat-general-de-france-milan",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Naples",
+     "url": "https://it.diplomatie.gouv.fr/fr/consulat-general-de-france-naples",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : papiers perdus ou volés",
+     "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+     "champs": [
+      "passeport_vole"
+     ]
+    },
+    {
+     "nom": "Service-public : carte bancaire volée",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2",
+     "champs": [
+      "carte_volee"
+     ]
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "securite",
+   "contenu": {
+    "lois": "Baignade dans les fontaines de Rome : 80 à 1 500 €. Sable, galets ou coquillages pris en Sardaigne : 500 à 3 000 €. Achat de contrefaçons : jusqu'à 10 000 €. Tenue correcte dans les églises.",
+    "niveau": "Vigilance normale partout.",
+    "risques": "Pickpockets dans les gares, les aéroports et les transports, surtout à Rome (métro B, bus 40 et 64) et dans le tramway de Florence. Vols dans les voitures, fausse crevaison près des grandes villes.",
+    "urgence": "112. Police : 113.",
+    "zones_a_eviter": "Aucune. Ne pas s'approcher de l'Etna et du Stromboli quand ils sont actifs."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "France Diplomatie : Italie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Italie, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-contacts-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "telephone",
+   "contenu": {
+    "esim": "Pas nécessaire en général.",
+    "appels": "Comme en France.",
+    "operateur": "Le forfait français marche sans frais en plus, dans la limite des gigas utilisables en Europe."
+   },
+   "sources": [
+    {
+     "nom": "Your Europe : téléphoner dans l'UE",
+     "url": "https://europa.eu/youreurope/citizens/consumers/telecoms-internet/mobile-roaming-costs/index_fr.htm"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "formalites",
+   "contenu": {
+    "visa": "Non",
+    "duree": "Jusqu'à 3 mois sans démarche",
+    "a_savoir": "Carte d'identité à la date dépassée, même si elle est prolongée de 5 ans : passeport conseillé",
+    "passeport": "En cours de validité",
+    "long_sejour": "Plus de 3 mois : inscription à demander sur place",
+    "carte_identite": "Acceptée, en cours de validité"
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Italie, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-entree-sejour"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "se_deplacer",
+   "contenu": {
+    "taxis": "Au compteur. Prix fixe depuis les aéroports de Rome, Milan, Florence et Naples.",
+    "applis": "Uber existe à Rome, Milan, Naples et Florence, mais avec des taxis ou des voitures avec chauffeur, plus chères. Pour un taxi : itTaxi ou FreeNow.",
+    "en_ville": "Métro à Rome, Milan et Naples, tramway à Florence. À Venise, bateau-bus (vaporetto).",
+    "aeroports": {
+     "Rome": "Depuis Fiumicino, train Leonardo Express : 14 €, 32 min jusqu'à Termini. Taxi, prix fixe jusqu'au centre : 55 € depuis Fiumicino, 40 € depuis Ciampino.",
+     "Milan": "Depuis Malpensa, train Malpensa Express : 15 €, 40 min jusqu'à la gare centrale. Taxi, prix fixe : 114 €.",
+     "Naples": "Taxi, prix fixe : 21 € jusqu'à la gare centrale ou au centre historique.",
+     "Florence": "Tramway T2 : 2 €, environ 20 min jusqu'à la gare Santa Maria Novella, de 5 h à minuit environ. Taxi, prix fixe jusqu'au centre : 28 €, 30 € les jours fériés, 32 € la nuit."
+    },
+    "entre_villes": "Trains rapides entre les grandes villes. Bateaux vers les îles, avec de l'attente en été pour les voitures.",
+    "location_voiture": "Le permis français suffit. Centres historiques souvent interdits aux voitures (ZTL), avec contrôle des plaques : demander à l'hôtel avant d'y entrer. Capri, Ischia et Procida : interdites en été aux voitures des non-résidents."
+   },
+   "sources": [
+    {
+     "nom": "Italy on Foot : Uber en Italie",
+     "url": "https://italyonfoot.com/italy/uber-in-italy/"
+    },
+    {
+     "nom": "Expat Focus : taxis en Italie",
+     "url": "https://www.expatfocus.com/italy/guide/italy-taxis-and-ride-hailing-services"
+    },
+    {
+     "nom": "France Diplomatie : Italie, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Alfredo Esposito : prix fixes des taxis d'aéroport",
+     "url": "https://www.alfredoesposito.eu/blog/airport-taxi-italy-fixed-fares/",
+     "ville": "Rome"
+    },
+    {
+     "nom": "Alfredo Esposito : prix fixes des taxis d'aéroport",
+     "url": "https://www.alfredoesposito.eu/blog/airport-taxi-italy-fixed-fares/",
+     "ville": "Milan"
+    },
+    {
+     "nom": "Alfredo Esposito : prix fixes des taxis d'aéroport",
+     "url": "https://www.alfredoesposito.eu/blog/airport-taxi-italy-fixed-fares/",
+     "ville": "Naples"
+    },
+    {
+     "nom": "Italy Planner : trains et taxis des aéroports",
+     "url": "https://italyplanner.com/italy-airport-transfers-guide.html",
+     "ville": "Rome"
+    },
+    {
+     "nom": "Italy Planner : trains et taxis des aéroports",
+     "url": "https://italyplanner.com/italy-airport-transfers-guide.html",
+     "ville": "Milan"
+    },
+    {
+     "nom": "Aéroport de Florence : rejoindre la ville",
+     "url": "https://www.aeroportodifirenze.com/en/transport.html",
+     "ville": "Florence"
+    },
+    {
+     "nom": "Florence Tourism : de l'aéroport au centre",
+     "url": "https://www.florencetourism.org/florence-airport-to-city-center/",
+     "ville": "Florence"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Italie",
+   "rubrique": "quand_partir",
+   "contenu": {
+    "a_eviter": "Juillet-août : forte chaleur et beaucoup de monde, surtout à Rome et Venise.",
+    "a_savoir": "À Venise, des marées hautes (acqua alta) peuvent inonder les rues. En automne et en hiver, tempêtes possibles sur les côtes.",
+    "meilleure_periode": "Mai-juin et septembre-octobre."
+   },
+   "sources": [
+    {
+     "nom": "Pack Lightly : Italie ou Grèce",
+     "url": "https://packlightly.fr/italie-vs-grece/"
+    },
+    {
+     "nom": "France Diplomatie : Italie, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/conseils-aux-voyageurs-securite"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "bebe",
+   "contenu": {
+    "sante": "Sa propre carte européenne d'assurance maladie.",
+    "chaleur": "Éviter les heures chaudes.",
+    "papiers": "Sa carte d'identité ou son passeport. Le livret de famille ne suffit pas.",
+    "moustiques": "Pas de répulsif sur la peau avant 6 mois : moustiquaire et vêtements couvrants."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-entree-sejour"
+    },
+    {
+     "nom": "Service-public : papiers d'un mineur à l'étranger",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35551/0_0?idFicheParent=F1922"
+    },
+    {
+     "nom": "Sante.fr : voyager avec un bébé",
+     "url": "https://www.sante.fr/node/1871307"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "fetes",
+   "contenu": {
+    "annee": "2027",
+    "dates": {
+     "Lundi pur": "15 mars",
+     "Assomption": "15 août",
+     "Épiphanie": "6 janvier",
+     "Jour du Non": "28 octobre",
+     "Fête nationale": "25 mars",
+     "Pâques orthodoxe": "2 mai",
+     "Vendredi saint orthodoxe": "30 avril"
+    },
+    "a_savoir": "En 2027, la Pâque orthodoxe tombe 5 semaines après la nôtre. C'est la plus grande fête du pays : réserver les bateaux à l'avance."
+   },
+   "sources": [
+    {
+     "nom": "Hellenica : jours fériés en Grèce 2027",
+     "url": "https://hellenica.fr/vivre-la-grece/fetes-et-jours-feries-en-grece/"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "sante",
+   "contenu": {
+    "urgence": "Ambulance : 166.",
+    "assurance": "Carte européenne d'assurance maladie, à demander 15 jours avant. Assurance avec rapatriement indispensable : sur les îles, un problème grave oblige souvent à aller à Athènes.",
+    "eau_repas": "Eau du robinet potable en général, sauf sur certaines îles et dans les régions reculées : demander sur place.",
+    "moustiques": "En été, ils peuvent transmettre le virus du Nil occidental, surtout autour d'Athènes et dans le nord : se protéger des piqûres.",
+    "vaccins_conseilles": "Vaccins français à jour.",
+    "vaccins_obligatoires": "Aucun."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, santé",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-sante"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-contacts-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "argent",
+   "contenu": {
+    "monnaie": "Euro.",
+    "pourboire": "Pas obligatoire, mais apprécié : 5 à 10 % au restaurant, en espèces.",
+    "retrait_change": "Souvent 2 à 4 € de frais par retrait, pris par la banque grecque. Peu de distributeurs sur les petites îles.",
+    "carte_ou_especes": "Carte presque partout en ville. Espèces utiles sur les petites îles et pour la taxe de séjour."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Vivre en Grèce : monnaie et paiement",
+     "url": "https://vivreengrece.fr/tourisme/monnaie-paiement-grece"
+    },
+    {
+     "nom": "The Greece Guides : argent en Grèce",
+     "url": "https://www.thegreeceguides.com/fr/practical/monnaie-grece/"
+    },
+    {
+     "nom": "Vacances.be : comment payer en Grèce",
+     "url": "https://vacances.be/pays/grece/comment-payer-grece"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "douane",
+   "contenu": {
+    "interdits": "Objets antiques : interdit d'en emporter ou d'en garder sans les déclarer. Drogues et contrefaçons.",
+    "medicaments": "Pour ses besoins personnels.",
+    "alcool_tabac": "Pas de limite fixe pour un usage personnel.",
+    "retour_france": "Achats pour usage personnel : rien à payer.",
+    "argent_liquide": "À déclarer à partir de 10 000 €."
+   },
+   "sources": [
+    {
+     "nom": "Douane française : quantités autorisées",
+     "url": "https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-valeur-et-en-quantites"
+    },
+    {
+     "nom": "Economie.gouv : règles de la douane",
+     "url": "https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/passer-les-frontieres-les-regles-de-la-douane"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-informations-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "pratique",
+   "contenu": {
+    "langue": "Grec. Anglais courant dans les lieux touristiques.",
+    "prises": "Pas besoin d'adaptateur.",
+    "decalage_horaire": "1 h de plus qu'en France, toute l'année."
+   },
+   "sources": [],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "probleme",
+   "contenu": {
+    "consulat": "Athènes : 6 rue Akadimias, +30 210 96 96 480. Thessalonique : Leoforos Stratou 2A, +30 210 96 96 483. En semaine, en journée. Urgence grave en dehors des horaires : ambassade à Athènes, +30 210 339 10 00, ou consulat de Thessalonique, +30 2310 244 030.",
+    "urgences": "Numéro unique : 112. Ambulance : 166. Pompiers : 199. Police : 100.",
+    "carte_volee": "La bloquer tout de suite dans l'appli de la banque, ou appeler le numéro international inscrit au dos. Le 0 892 705 705 passe souvent mal depuis l'étranger.",
+    "passeport_vole": "Déclarer le vol à la police locale, puis aller au consulat avec la déclaration. Le consulat peut donner un laissez-passer, valable seulement pour rentrer en France.",
+    "avant_de_partir": "Garder une photo du passeport et le numéro de sa banque ailleurs que dans son portefeuille."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-contacts-utiles",
+     "champs": [
+      "urgences",
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Consulat de France à Athènes",
+     "url": "https://gr.diplomatie.gouv.fr/fr/consulat-general-de-france-athenes",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "Service-public : consulat de France à Thessalonique",
+     "url": "https://lannuaire.service-public.gouv.fr/ambassades/e683a597-3320-4b52-962a-06e1b4519711",
+     "champs": [
+      "consulat"
+     ]
+    },
+    {
+     "nom": "France Diplomatie : papiers perdus ou volés",
+     "url": "https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/assistance-et-securite/vol-ou-perte-de-documents-a-l-etranger",
+     "champs": [
+      "passeport_vole"
+     ]
+    },
+    {
+     "nom": "Service-public : carte bancaire volée",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460/0_2",
+     "champs": [
+      "carte_volee"
+     ]
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "securite",
+   "contenu": {
+    "lois": "Pas de photos de sites militaires. Prendre un objet antique : jusqu'à 5 ans de prison. Couteaux et bombes lacrymogènes interdits dans la rue. Avoir ses papiers sur soi. Tenue couvrante dans les églises.",
+    "niveau": "Vigilance normale partout.",
+    "risques": "Pickpockets à Athènes (Acropole, Monastiraki, Omonia, métro de l'aéroport). Incendies et forte chaleur en été : regarder la carte du risque chaque jour. Séismes possibles. Courants dangereux sur certaines plages.",
+    "urgence": "112, réponse aussi en français. Police : 100.",
+    "zones_a_eviter": "Aucune. À Athènes et Thessalonique, rester loin des manifestations."
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-securite"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, contacts utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-contacts-utiles"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "telephone",
+   "contenu": {
+    "esim": "Pas nécessaire en général.",
+    "appels": "Comme en France.",
+    "operateur": "Le forfait français marche sans frais en plus, dans la limite des gigas utilisables en Europe."
+   },
+   "sources": [
+    {
+     "nom": "Your Europe : téléphoner dans l'UE",
+     "url": "https://europa.eu/youreurope/citizens/consumers/telecoms-internet/mobile-roaming-costs/index_fr.htm"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "formalites",
+   "contenu": {
+    "visa": "Non",
+    "duree": "Jusqu'à 3 mois sans démarche",
+    "a_savoir": "Carte d'identité à la date dépassée, même si elle est prolongée de 5 ans : passeport conseillé",
+    "passeport": "En cours de validité",
+    "long_sejour": "Plus de 3 mois : attestation d'inscription à demander sur place",
+    "carte_identite": "Acceptée, en cours de validité"
+   },
+   "sources": [
+    {
+     "nom": "France Diplomatie : Grèce, entrée et séjour",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-entree-sejour"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "se_deplacer",
+   "contenu": {
+    "taxis": "Au compteur. Prix fixe entre l'aéroport d'Athènes et le centre.",
+    "applis": "Uber envoie seulement des taxis : Athènes et Thessalonique toute l'année, Santorin, Mykonos, Rhodes et Corfou en saison. FreeNow marche bien à Athènes.",
+    "en_ville": "Métro, bus et tramway à Athènes. Bus dans les grandes villes et sur les grandes îles.",
+    "aeroports": {
+     "Athènes": "Métro ligne 3 : 9 €, environ 40 min, jusqu'à 23 h 30 environ. Bus X95 : 5,50 €, 60 à 90 min, jour et nuit. Taxi, prix fixe jusqu'au centre : 50 €, ou 65 € la nuit.",
+     "Thessalonique": "Taxi : environ 25 €, 35 € la nuit."
+    },
+    "entre_villes": "Cars KTEL sur tout le continent, peu de trains. Bateaux vers les îles, surtout depuis Le Pirée : ils peuvent être annulés quand il y a du vent.",
+    "location_voiture": "Le permis français suffit. Éviter les petites agences sans licence, surtout sur les îles. Scooter et quad : casque obligatoire, et beaucoup d'accidents graves en quad."
+   },
+   "sources": [
+    {
+     "nom": "Greek Trip Planner : Uber en Grèce",
+     "url": "https://greektriplanner.me/blog/uber-in-greece"
+    },
+    {
+     "nom": "Greek Trip Planner : se déplacer en Grèce",
+     "url": "https://greektriplanner.me/blog/transportation-in-greece"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, informations utiles",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-informations-utiles"
+    },
+    {
+     "nom": "Athens Tourism : de l'aéroport au centre",
+     "url": "https://www.athenstourism.org/athens-airport-to-city-center-transport/",
+     "ville": "Athènes"
+    },
+    {
+     "nom": "Todo Athens : de l'aéroport au centre",
+     "url": "https://todoathens.com/guides/athens-airport-to-city/",
+     "ville": "Athènes"
+    },
+    {
+     "nom": "Greecelogue : prix en Grèce",
+     "url": "https://www.greecelogue.com/information/costs-in-greece",
+     "ville": "Thessalonique"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
+  },
+  {
+   "pays": "Grèce",
+   "rubrique": "quand_partir",
+   "contenu": {
+    "a_eviter": "Juillet-août : plus de 40 °C possibles, beaucoup de monde et prix élevés.",
+    "a_savoir": "De novembre à mars, beaucoup d'îles tournent au ralenti et les bateaux sont plus rares. En juillet-août, le vent peut faire annuler des bateaux.",
+    "meilleure_periode": "Mai-juin et septembre-octobre."
+   },
+   "sources": [
+    {
+     "nom": "L'Heure du Voyage : quand partir en Grèce",
+     "url": "https://lheureduvoyage.com/destinations/grece/quand-partir/"
+    },
+    {
+     "nom": "The Ailleurs Trip : quand partir en Grèce",
+     "url": "https://www.the-ailleurs-trip.com/post/quand-partir-en-grece"
+    },
+    {
+     "nom": "France Diplomatie : Grèce, sécurité",
+     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/conseils-aux-voyageurs-securite"
+    }
+   ],
+   "verifie_le": "2027-01-01",
+   "actif": true
   }
  ],
  "compagnies": [
