@@ -53,9 +53,12 @@ function searchAirports(airports, query) {
  *                     Utile quand l'appelant a aussi besoin du pays
  *                     (ex: aéroport de départ favori), sans casser les
  *                     usages existants qui ne lisent que la valeur formatée.
+ * - onTexte       : optionnel — appelé à chaque frappe avec le texte saisi. Sans lui,
+ *                     une valeur pré-remplie resterait enregistrée quand la personne
+ *                     tape autre chose sans choisir dans la liste.
  * - required      : affiche l'astérisque rouge si vrai
  */
-export default function AirportAutocomplete({ label, placeholder, value, onChange, onSelectAirport, required }) {
+export default function AirportAutocomplete({ label, placeholder, value, onChange, onSelectAirport, onTexte, required }) {
   const [inputValue, setInputValue] = useState(value || '')
   const [suggestions, setSuggestions] = useState([])
   const [isOpen, setIsOpen] = useState(false)
@@ -81,6 +84,7 @@ export default function AirportAutocomplete({ label, placeholder, value, onChang
   async function handleInputChange(e) {
     const next = e.target.value
     setInputValue(next)
+    onTexte?.(next)
     setHighlightedIndex(-1)
 
     if (next.trim().length < 2) {

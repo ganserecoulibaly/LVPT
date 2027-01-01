@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { MessageCircle, Send, X } from 'lucide-react'
 import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
 import PricingModal from './PricingModal'
+import { trouverDestination } from '../data/destinationsChat'
 
 // Bulle de chat « infos pratiques » (Edge Function chat-voyageurs).
 // Affichée sur l'accueil et /decouvrir pour les visiteurs, et sur le tableau de
@@ -91,9 +92,10 @@ function Sources({ sources }) {
 
 export default function ChatVoyageurs() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const [autorise, setAutorise] = useState(!MODE_TEST)
   const [ouvert, setOuvert] = useState(false)
-  const [messages, setMessages] = useState([]) // { role, content, sources? }
+  const [messages, setMessages] = useState([]) // { role, content, sources?, vol? }
   const [saisie, setSaisie] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
@@ -177,7 +179,13 @@ export default function ChatVoyageurs() {
       })
       if (error) probleme = await lireErreur(error)
       else if (!data?.reponse) probleme = { texte: 'Je n\'ai pas réussi à répondre. Réessaie dans un instant.' }
-      else setMessages([...suite, { role: 'assistant', content: data.reponse, sources: data.sources }])
+      else {
+        // Billet d'avion : proposé une seule fois par conversation.
+        const vol = avant.some((m) => m.vol)
+          ? null
+          : trouverDestination(suite.filter((m) => m.role === 'user').map((m) => m.content))
+        setMessages([...suite, { role: 'assistant', content: data.reponse, sources: data.sources, vol }])
+      }
     } catch {
       probleme = { texte: 'Le chat ne répond pas. Réessaie dans un instant.' }
     }
@@ -192,6 +200,14 @@ export default function ChatVoyageurs() {
     }
     setEnvoi(false)
     champRef.current?.focus()
+  }
+
+  // Un visiteur va sur le formulaire de /decouvrir ; une personne connectée, qui en serait
+  // renvoyée, ouvre le même formulaire sur son tableau de bord.
+  const chercherVol = (destination) => {
+    window.gtag?.('event', 'chat_recherche_vol', { destination })
+    setOuvert(false)
+    navigate(connecte ? '/dashboard' : '/decouvrir', { state: { destinationVol: destination } })
   }
 
   const choisirCategorie = (c) => {
@@ -247,15 +263,21 @@ export default function ChatVoyageurs() {
             </p>
 
             {messages.map((m, i) => (
-              <div
-                key={i}
-                className={m.role === 'user'
-                  ? 'ml-auto w-fit max-w-[85%] bg-navy text-white rounded-2xl rounded-tr-sm px-4 py-3'
-                  : 'w-fit max-w-[85%] bg-white rounded-2xl rounded-tl-sm px-4 py-3'}
-              >
-                <p className="whitespace-pre-line break-words">{m.content}</p>
-                {m.role === 'assistant' && <Sources sources={m.sources} />}
-              </div>
+              <React.Fragment key={i}>
+                <div
+                  className={m.role === 'user'
+                    ? 'ml-auto w-fit max-w-[85%] bg-navy text-white rounded-2xl rounded-tr-sm px-4 py-3'
+                    : 'w-fit max-w-[85%] bg-white rounded-2xl rounded-tl-sm px-4 py-3'}
+                >
+                  <p className="whitespace-pre-line break-words">{m.content}</p>
+                  {m.role === 'assistant' && <Sources sources={m.sources} />}
+                </div>
+                {m.vol && (
+                  <Puce onClick={() => chercherVol(m.vol)}>
+                    <span aria-hidden="true">✈️</span> Je te cherche un billet pour {m.vol.replace(/ \([A-Z]{3}\)$/, '')} ? C'est gratuit
+                  </Puce>
+                )}
+              </React.Fragment>
             ))}
 
             {envoi && (

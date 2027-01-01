@@ -108,3 +108,11 @@ Elles sont dans `construireConsignes()` : tutoiement, réponse dans la langue du
 - Le texte des questions n'est pas enregistré par LVPT. Il est envoyé à Anthropic pour produire la réponse.
 - Seuls les compteurs (clé, jour, nombre) sont stockés.
 - Le chat se base sur des informations publiques : il ne remplace pas les sources officielles, ce que ses réponses rappellent en cas de doute.
+
+## Bouton vers la recherche de vols
+
+- Affiché une seule fois par conversation, sous la première réponse où une destination est reconnue (`src/data/destinationsChat.js`, sans appel à Claude).
+- Ville citée : cette ville. Pays seul : sa capitale, sauf si elle n'a presque pas de vols internationaux (Abidjan, Genève, Dar es Salaam, Johannesburg).
+- Pas de bouton après une question sur un vol de papiers, une perte, un accident, une urgence.
+- Visiteur : formulaire de `/decouvrir` déplié. Personne connectée : même formulaire dans le tableau de bord. La destination passe par `location.state.destinationVol`.
+- Pour un nouveau pays, l'ajouter dans `destinationsChat.js`.

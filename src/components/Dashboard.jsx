@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import { formatDate } from './dateUtils'
 import { DEFAULT_ITINERAIRE_COVER, formatDuree } from './Itineraires'
@@ -330,6 +330,8 @@ function ItineraireRow({ itineraires, userId, favoriteIds, onToggleFavorite, ref
 export default function Dashboard() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
+  const location = useLocation()
+  const destinationDuChat = location.state?.destinationVol
   const [user, setUser] = useState(null)
   const [isAdmin, setIsAdmin] = useState(false)
   const [currentPlan, setCurrentPlan] = useState('free')
@@ -346,6 +348,7 @@ export default function Dashboard() {
   const [quickAddPlatOpen, setQuickAddPlatOpen] = useState(false)
   const [quickAddLieuOpen, setQuickAddLieuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [searchDestination, setSearchDestination] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
   const [firstTimeProfileOpen, setFirstTimeProfileOpen] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
@@ -367,6 +370,15 @@ export default function Dashboard() {
       setUser(session?.user ?? null)
     })
   }, [])
+
+  // Bouton « billet » du chat voyageurs : ouvre la recherche avec la destination remplie,
+  // puis retire l'information de l'historique pour ne pas rouvrir au rechargement.
+  useEffect(() => {
+    if (!destinationDuChat) return
+    setSearchDestination(destinationDuChat)
+    setSearchOpen(true)
+    navigate(location.pathname + location.search, { replace: true, state: null })
+  }, [destinationDuChat])
 
   // Ajout de searchParams aux dépendances : après une redirection Stripe
   // (?paiement=succes suite à un changement de plan ou une souscription),
@@ -570,7 +582,7 @@ export default function Dashboard() {
                 onClose={() => setQuickAddOpen(false)}
                 onCreateItineraire={() => { setQuickAddOpen(false); setQuickCreateItineraireOpen(true) }}
                 onCreateVoyageCommun={() => { setQuickAddOpen(false); setQuickCreateVoyageCommunOpen(true) }}
-                onSearchFlights={() => { setQuickAddOpen(false); setSearchOpen(true) }}
+                onSearchFlights={() => { setQuickAddOpen(false); setSearchDestination(''); setSearchOpen(true) }}
                 onAddMusique={() => { setQuickAddOpen(false); setQuickAddMusiqueOpen(true) }}
                 onAddPlat={() => { setQuickAddOpen(false); setQuickAddPlatOpen(true) }}
                 onAddLieu={() => { setQuickAddOpen(false); setQuickAddLieuOpen(true) }}
@@ -777,7 +789,7 @@ export default function Dashboard() {
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
-            <FlightHotelSearch hideIntro source="dashboard" />
+            <FlightHotelSearch hideIntro source="dashboard" destinationInitiale={searchDestination} />
           </div>
         </div>
       )}

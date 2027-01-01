@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import AuthModal from './AuthModal'
 import FlightHotelSearch from './FlightHotelSearch'
@@ -34,6 +34,11 @@ export default function PageDecouvrir() {
   const [check, setCheck] = useState(hasStoredSession() ? 'checking' : 'guest')
   const [authMode, setAuthMode] = useState(null) // null | 'signup' | 'login'
   const [showForm, setShowForm] = useState(false)
+  const [destination, setDestination] = useState('')
+  const rechercheRef = useRef(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const destinationDuChat = location.state?.destinationVol
   const [itineraire, setItineraire] = useState(null)
   const [posts, setPosts] = useState([])
 
@@ -46,6 +51,19 @@ export default function PageDecouvrir() {
     }).catch(() => { if (!cancelled) setCheck('guest') })
     return () => { cancelled = true }
   }, [check])
+
+  // Arrivée depuis le bouton « billet » du chat : formulaire déplié et destination remplie.
+  // L'information est ensuite retirée de l'historique, pour ne pas rouvrir au rechargement.
+  useEffect(() => {
+    if (check !== 'guest' || !destinationDuChat) return
+    setDestination(destinationDuChat)
+    setShowForm(true)
+    navigate(location.pathname + location.search, { replace: true, state: null })
+  }, [check, destinationDuChat])
+
+  useEffect(() => {
+    if (destination && showForm) rechercheRef.current?.scrollIntoView({ block: 'start' })
+  }, [destination, showForm])
 
   useEffect(() => {
     let cancelled = false
@@ -148,8 +166,8 @@ export default function PageDecouvrir() {
           </svg>
         </button>
         {showForm && (
-          <div id="decouvrir-recherche" className="mt-6 text-left">
-            <FlightHotelSearch source="decouvrir" />
+          <div id="decouvrir-recherche" ref={rechercheRef} className="mt-6 text-left">
+            <FlightHotelSearch key={destination} source="decouvrir" destinationInitiale={destination} />
           </div>
         )}
       </section>

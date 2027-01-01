@@ -42,9 +42,12 @@ const emptyForm = {
 // marketing destiné aux visiteurs de la landing page publique, ET masque
 // les champs identité (prénom/nom/email/téléphone) puisqu'on les récupère
 // directement depuis son profil lvpt plutôt que de les lui redemander.
-export default function FlightHotelSearch({ hideIntro = false, source = 'accueil' }) {
+//
+// destinationInitiale : destination déjà remplie (ex: « Dakar (DSS) ») quand la
+// personne arrive depuis le chat voyageurs. Elle reste modifiable.
+export default function FlightHotelSearch({ hideIntro = false, source = 'accueil', destinationInitiale = '' }) {
   const [mode, setMode] = useState('vols')
-  const [form, setForm] = useState(emptyForm)
+  const [form, setForm] = useState({ ...emptyForm, destination: destinationInitiale })
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [showModal, setShowModal] = useState(false)
   const [showSignup, setShowSignup] = useState(false) // inscription proposée aux visiteurs
@@ -197,6 +200,7 @@ export default function FlightHotelSearch({ hideIntro = false, source = 'accueil
                   placeholder="New York (JFK)"
                   value={form.destination}
                   onChange={(val) => update('destination', val)}
+                  onTexte={destinationInitiale ? (texte) => update('destination', texte) : undefined}
                   required
                 />
                 <Field label="Aller" required>
