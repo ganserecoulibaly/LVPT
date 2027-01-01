@@ -113,6 +113,18 @@ const AUTRES_NOMS: Record<string, string[]> = {
     "minorque", "canaries", "baleares", "andalousie", "catalogne", "marbella", "saint sebastien", "saragosse",
     "lanzarote", "fuerteventura", "gran canaria", "benidorm", "salou", "tolede", "gerone",
   ],
+  "Maroc": [
+    "morocco", "marocain", "marocaine", "marrakesh", "casa", "fez", "tangier", "essaouira", "ouarzazate", "merzouga", "chefchaouen",
+    "meknes", "taghazout", "atlas", "dakhla", "oujda", "nador", "tetouan", "zagora", "el jadida", "ifrane",
+  ],
+  "Italie": [
+    "italy", "roma", "rome", "milan", "venise", "venice", "florence", "naples", "sicile", "palerme", "catane", "sardaigne", "toscane",
+    "pouilles", "bari", "brindisi", "turin", "bologne", "pise", "verone", "amalfi", "positano", "capri", "cinque terre", "lac de come",
+  ],
+  "Grèce": [
+    "greece", "grec", "athenes", "athens", "santorin", "santorini", "mykonos", "crete", "heraklion", "rhodes", "corfou", "thessalonique",
+    "paros", "naxos", "cyclades", "zakynthos", "zante", "kos", "milos", "meteores", "peloponnese", "chania", "la canee",
+  ],
 };
 
 const MOTS_BAGAGES =
@@ -161,7 +173,8 @@ function nomsDuPays(pays: string, fiches: Fiche[]) {
 
 /**
  * Ne garde que les fiches utiles à la conversation : Claude est payé à la longueur de ce qu'il lit.
- * Mieux vaut une fiche de trop qu'une fiche qui manque : dans le doute, on garde tout.
+ * Aucun pays reconnu : aucune fiche pays n'est envoyée, seulement la liste « enReserve » des pays qui en ont une.
+ * Le modèle demande alors le pays, ou nomme celui du lieu cité (voir PAYS NON RECONNU).
  */
 function choisirFiches(fiches: Fiche[], messages: Message[]) {
   const phrases = messages.filter((m) => m.role === "user").map((m) => normaliser(m.content));
@@ -193,14 +206,25 @@ function choisirFiches(fiches: Fiche[], messages: Message[]) {
     ...fichesPays.filter((f) => pays.has(f.pays)),
     ...fichesCompagnies.filter((f) => compagnies.size ? compagnies.has(f.pays) : bagages),
   ];
-  // Aucun pays reconnu : soit la question s'en passe (bagages, pays sans fiche), soit on a un doute.
   const paysSansFiche = !pays.size &&
     phrases.some((phrase) => listerPaysDuMonde().some((nom) => contient(phrase, nom)));
   const doute = !pays.size && !paysSansFiche && !compagnies.size && !bagages;
-  return doute ? [...fichesPays, ...gardees] : gardees;
+  return { utiles: gardees, enReserve: doute ? [...new Set(fichesPays.map((f) => f.pays))] : [] };
 }
 
-function construireConsignes(fiches: Fiche[]) {
+function consignesSansPays(enReserve: string[]) {
+  if (!enReserve.length) return "";
+  return `
+PAYS NON RECONNU (cette partie passe avant les autres)
+Aucun pays n'a été reconnu dans la conversation. Tu as des informations sur ces pays, mais elles ne sont pas affichées ici : ${enReserve.join(", ")}.
+- Si la personne parle d'un lieu, d'une ville ou d'une région qui se trouve dans l'un de ces pays : écris seulement la ligne « PAYS: » suivie du nom de ce pays tel qu'écrit dans la liste, sans recherche et sans rien d'autre. Ses informations te seront alors données.
+- Si le lieu se trouve dans un autre pays : réponds comme d'habitude pour un pays sans fiche.
+- Si aucun lieu n'est donné et que la réponse change selon le pays : écris seulement « Tu pars dans quel pays ? », traduit dans la langue de la personne, sans recherche.
+- Si la réponse ne dépend pas du pays (salutation, remerciement, question générale) : réponds directement.
+`;
+}
+
+function construireConsignes(fiches: Fiche[], enReserve: string[] = []) {
   const texteFiches = fiches
     .map((f) =>
       (f.compagnie
@@ -298,7 +322,7 @@ FIN DE RÉPONSE
 - Si l'information demandée dans le dernier message n'est pas dans les fiches ci-dessous, ajoute aussi, seule sur sa ligne et quelle que soit la langue : MANQUE: Pays/sujet/oui si tu as quand même donné la réponse (recherche ou information générale), ou MANQUE: Pays/sujet/non si tu n'as pas pu la donner. Écris le nom du pays en français. Le sujet est une des rubriques ci-dessus, ou nationalite (question pour un voyageur qui n'est pas français). Pour une compagnie, écris son nom à la place du pays, avec le sujet bagages ou xp.
 - Pas de ligne MANQUE si les fiches suffisent, si tu demandes une précision, pour un itinéraire ou pour une question hors voyage.
 - Ces lignes ne sont jamais montrées au visiteur : n'en parle pas.
-
+${consignesSansPays(enReserve)}
 FICHES VÉRIFIÉES
 ${texteFiches || "(aucune fiche)"}`;
 }
@@ -536,9 +560,21 @@ Deno.serve(async (req) => {
     };
 
     try {
-      const utiles = choisirFiches(fiches, messages);
+      const choix = choisirFiches(fiches, messages);
+      let utiles = choix.utiles;
       console.log("chat-voyageurs fiches :", utiles.length, "sur", fiches.length, [...new Set(utiles.map((f) => f.pays))].join(", "));
-      const { blocs, fin } = await appelerClaude(cle, construireConsignes(utiles), messages);
+      let { blocs, fin } = await appelerClaude(cle, construireConsignes(utiles, choix.enReserve), messages);
+
+      // Le modèle a situé le lieu cité dans un pays qui a des fiches : on lui repose la question avec elles.
+      if (choix.enReserve.length) {
+        const nomme = blocs.filter((b) => b.type === "text").map((b) => b.text).join("").match(/^[ \t]*PAYS[ \t]*:(.+)$/m)?.[1];
+        const pays = nomme && choix.enReserve.find((p) => contient(normaliser(nomme), normaliser(p)));
+        if (nomme) {
+          utiles = pays ? [...fiches.filter((f) => !f.compagnie && f.pays === pays), ...utiles] : utiles;
+          console.log("chat-voyageurs pays nommé par le modèle :", pays ?? "inconnu");
+          ({ blocs, fin } = await appelerClaude(cle, construireConsignes(utiles), messages));
+        }
+      }
       const { reponse, sources, manques } = mettreEnForme(blocs, utiles);
 
       if (!reponse || fin === "max_tokens" || fin === "pause_turn") {

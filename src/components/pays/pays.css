@@ -97,7 +97,7 @@
 }
 @media (max-width:800px) { .fp-g2 { grid-template-columns:1fr; } .fp-liste { position:static; } .fp-trans > div,.fp-cartes > div { display:grid; grid-template-columns:auto 1fr; column-gap:14px; } .fp-trans > div { padding:16px; } .fp-trans svg,.fp-cartes svg { grid-row:1/3; margin-top:2px; } .fp-trans h3,.fp-cartes h3 { margin:0 0 4px; } }
 @media (max-width:700px) {
-  .fp-hero { padding-bottom:110px; } .fp-duo { grid-template-columns:1fr; padding-top:18px; gap:26px; } .fp-timbre { width:220px; }
+  .fp-hero { padding-bottom:110px; } .fp-hero .fp-acts { justify-content:center; } .fp-duo { grid-template-columns:1fr; padding-top:18px; gap:26px; } .fp-timbre { width:220px; }
   .fp-annee { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; } .fp-mois { padding:10px; min-height:112px; } .fp-sous { grid-template-columns:1fr; }
   .fp-tiroir dl { grid-template-columns:1fr; padding-left:0; } .fp-tiroir .fp-src { margin-left:0; } .fp-rangs > div { grid-template-columns:1fr; gap:2px; }
   .fp-nums { grid-template-columns:1fr 1fr; }
